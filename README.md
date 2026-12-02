@@ -46,10 +46,12 @@ tools/                only the scripts that produce a table, figure or number re
 data/                 README.md (the licensed data needed and where each file goes) and data/_build/ (aggregate
                       optimisation results: tables, figures and JSON summaries; regrade_20261125/: the code
                       generation programs regraded against the reference pipeline, with their grades)
-results/              extraction: the nine runs (full record, specification, settings, assessments) and their consensus
-                      specification; reference pipeline summary and monthly portfolio returns; code generation
-                      outcome table and the programs written by the model (results/stage2/l1 to l4);
-                      optimisation search records and later-period evaluations
+results/
+  stage1/             extraction: the nine runs (full record, specification, settings, assessments) and their
+                      consensus specification
+  stage2/             code generation: outcome table and the programs written by the model (l1 to l4)
+  stage3/             optimisation: search records and later-period evaluations
+  reference_run_full.json, reference_run_full_monthly.csv   reference pipeline summary and monthly portfolio returns
 output/.../analysis_evidence/stage3_evidence.json   index of the optimisation search records (read by a tools/ script)
 supplementary/        supplementary results and the task texts at both levels
 MANIFEST.txt          every file in the repository with the reason it is included
@@ -103,7 +105,7 @@ All commands run from the repository root.
 | Optimisation: later-period table | `python tools/stage3_later_eleven_2026_12_02.py` | Yes |
 | Optimisation: later-period check against the reference pipeline's monthly returns | `python tools/stage3_later_vs_reference_2026_12_02.py` | Yes |
 | Optimisation: supplementary tables (`supplementary/app_stage3_details_eleven.tex`) | `mkdir -p output/pdf/dissertation_stage3_2026-12-01/source && : > output/pdf/dissertation_stage3_2026-12-01/source/main.tex && python tools/make_app_stage3_eleven_2026_12_02.py` (the script also edits the dissertation's main file, so an empty one is put in its place) | Yes |
-| Extraction results section | `python tools/make_results_tex_2026_11_18.py` | No: it checks every quoted number against the project's working records and the paper, which are not published |
+| Extraction results section | `python tools/make_results_tex_2026_11_18.py` | No: it checks every quoted number against files that are not in this repository |
 | Code generation figures (outcomes, performance) | `python tools/make_results_figures_2026_11_17.py` | No: it reads per-round performance summaries and recount files that are not in this repository |
 
 The five optimisation commands were rerun on a copy of this repository before publication and reproduced the published files, apart from the creation-date field inside the two figure PDFs and one paragraph of `supplementary/app_stage3_details_eleven.tex` (on the shrinkage covariance estimator of Ledoit and Wolf), which was added by hand and is not written by the script.
@@ -117,11 +119,10 @@ The optimisation searches themselves (`llm_pipeline/stage3_search/v46/runner.py`
 - **Model requests and replies** of the optimisation searches (`requests/`, `replies/`, `intents/`, `dispatch_journal/`): the trial configurations and scores are kept; the message bodies are not.
 - **Code generation program output**: the files that the generated programs wrote (about 2,900 parquet and 180 csv files), computed from licensed data. The programs themselves and their grades are included.
 - **Per-round performance summaries of the code generation stage**, from which its performance figure was drawn: they were not found among the project's files when this repository was built.
-- **Working records**: research log, decision and error registers, notes, logs, drafts of the dissertation, handover files, backups and archives, scratch folders, mutation-testing output and caches.
 - **Vendored third-party code** (PyBondLab, the IPCA code of Pruitt, the OSBAP pipeline repository): available from their authors.
 - **Exploratory and diagnostic scripts** in `tools/` that produce no reported number.
 - Absolute paths of the working computer were rewritten to repository-relative paths in three copied files (listed in `MANIFEST.txt`).
 
-## Note on archived checksums
+## Notes on this release
 
-Comments and docstrings were tidied before publication without changing any code; `tools/check_syntax_tree_unchanged.py` confirms this. The SHA-256 checksums of source files stored in the archived optimisation records therefore refer to the revision before that tidy-up.
+Comments and docstrings were tidied before publication without changing any code; `tools/check_syntax_tree_unchanged.py` confirms this. The SHA-256 checksums of source files stored in the archived optimisation records therefore refer to the revision before that tidy-up. The extraction results were moved into `results/stage1/` for this release, and the folder named in the extraction code (and in `spec_server/server.py` and `tools/make_results_tex_2026_11_18.py`) was changed with them; the runs themselves wrote to `results/`.
