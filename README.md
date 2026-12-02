@@ -81,7 +81,7 @@ The extraction stage needs the heavier packages listed in `requirements.txt` (do
 python -m pytest -q -p no:cacheprovider -m "not integration and not system" $(grep -v '^#' tests/NO_DATA_TESTS.txt)
 ```
 
-These 75 test files passed (1,301 tests) on the repository as published, without any file under `data/` except `data/_build/`. The other 81 test files fail, error or are skipped here; most of them read the licensed data, the built characteristic files or project records that are not published (see below).
+Run on the repository as published, without any file under `data/` except `data/_build/`, these 75 test files gave 1,305 passed tests and 91 skipped ones (the skipped tests need data). The other 81 test files fail, error or are skipped here; most of them read the licensed data, the built characteristic files or project records that are not published (see below).
 
 ## Licensed data
 
@@ -110,7 +110,50 @@ All commands run from the repository root.
 
 The five optimisation commands were rerun on a copy of this repository before publication and reproduced the published files, apart from the creation-date field inside the two figure PDFs and one paragraph of `supplementary/app_stage3_details_eleven.tex` (on the shrinkage covariance estimator of Ledoit and Wolf), which was added by hand and is not written by the script.
 
-The optimisation searches themselves (`llm_pipeline/stage3_search/v46/runner.py`) and the code generation runs call the Anthropic API and need the licensed data; their saved aggregate records are in `results/`.
+The language-model runs themselves call the Anthropic API and need the licensed data; the next section gives their commands.
+
+## Rerunning the pipeline
+
+Every step needs the licensed data (section "Licensed data"); the language-model steps also need `ANTHROPIC_API_KEY`. Commands run from the repository root. The options are those of the reported runs: the settings of each extraction run are in `results/stage1/config_v37*.json`, and the code generation and optimisation launchers below fix theirs in the code.
+
+**1. Reference pipeline.** Build the characteristic files in the order given in `data/README.md` ("Build order"), then fit the model and write the results, the out-of-sample frame and the prepared panel that the later stages read:
+
+```sh
+python -m reference_pipeline.pipeline --dump-oos --dump-prepared
+```
+
+**2. Extraction.** Obtain the paper (Kelly, Palhares and Pruitt, 2023, *Journal of Finance* 78(4), 1967 to 2008, doi:10.1111/jofi.13233) and its internet appendix from the journal, and join them, paper first, into `papers/kpp_combined.pdf`. The SHA-256 of the file used is recorded in `results/stage1/config_v37.json`. Then run the nine extractions (the settings recorded for the reported runs are the defaults of `extract.py`) and build their consensus:
+
+```sh
+for v in v37 v37b v37c v37d v37e v37f v37g v37h v37i; do
+  python -m llm_pipeline.stage1_extraction.extract --pdf papers/kpp_combined.pdf --output results/stage1/strategy_spec_$v.json
+done
+python -m llm_pipeline.stage1_extraction.consensus v37 v37b v37c v37d v37e v37f v37g v37h v37i \
+  --output results/stage1/consensus_spec_v37_measurement.json
+```
+
+**3. Code generation.** Build the sandbox image in which the generated programs run, then the inputs and grading targets of the tasks, then run the ten rounds at both levels:
+
+```sh
+docker build -t stage2-sandbox:2 llm_pipeline/stage2_codegen/sandbox
+python3 llm_pipeline/stage2_codegen/make_l1_inputs.py
+python3 llm_pipeline/stage2_codegen/make_level_inputs.py --oracle oracle_1
+python3 tools/pilot_frozen2_2026_11_12.py --runs 10
+```
+
+The last script first requires an offline check record (`data/_build/frozen2_design_20261112/preflight.json`) that is not in this repository. Each task it runs is one call of `llm_pipeline/stage2_codegen/run_l1.py` (characteristics) or `run_levels.py generate` (levels L2 to L4); the exact arguments are in the script (function `run_batch`), and these commands can be run directly.
+
+**4. Optimisation.** The searches read a precomputed table of every configuration's search-period score. Build and release it, then run the searches and evaluate the selected configurations on the later period:
+
+```sh
+python -m llm_pipeline.stage3_search.evaluator.sweep run     data/_build/stage3_table_mac_2026-11-26 --job full
+python -m llm_pipeline.stage3_search.evaluator.sweep verify  data/_build/stage3_table_mac_2026-11-26
+python -m llm_pipeline.stage3_search.evaluator.sweep release data/_build/stage3_table_mac_2026-11-26
+python -B -m llm_pipeline.stage3_search.feedback_pilot.sharpe_only_runs --check
+python -B -m llm_pipeline.stage3_search.later.all_repetitions --opening random --repetitions 1 2 3 4 5 6 --check
+```
+
+The paid searches are started by `feedback_pilot/recoverable_live.py` (from repetition 2) and `feedback_pilot/sharpe_only_runs.py` (from repetition 7). The docstring of `sharpe_only_runs.py` gives its full command and spending limit; `recoverable_live.py` takes the options `--paid --opening --repetition --portfolio both --max-usd --purpose`. A `--check` run makes no request; `--evaluate` in place of `--check` in the last command evaluates the later period. The acceptance checks of the released table used for the reported searches are in `results/stage3/full_2026_11_26b_audits/`.
 
 ## What is not included, and why
 
@@ -125,4 +168,4 @@ The optimisation searches themselves (`llm_pipeline/stage3_search/v46/runner.py`
 
 ## Notes on this release
 
-Comments and docstrings were tidied before publication without changing any code; `tools/check_syntax_tree_unchanged.py` confirms this. The SHA-256 checksums of source files stored in the archived optimisation records therefore refer to the revision before that tidy-up. The extraction results were moved into `results/stage1/` for this release, and the folder named in the extraction code (and in `spec_server/server.py` and `tools/make_results_tex_2026_11_18.py`) was changed with them; the runs themselves wrote to `results/`.
+Comments and docstrings were tidied before publication without changing any code (checked with `tools/check_syntax_tree_unchanged.py`). The SHA-256 checksums of source files stored in the archived optimisation records therefore refer to the revision before that tidy-up. The extraction results were moved into `results/stage1/` for this release, and the folder named in the extraction code (and in `spec_server/server.py` and `tools/make_results_tex_2026_11_18.py`) was changed with them; the runs themselves wrote to `results/`.

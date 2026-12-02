@@ -16,8 +16,8 @@ margin, every override, and every free-text field's source.
 
 Usage:
     python -m llm_pipeline.stage1_extraction.consensus v31 v31b v31c \
-        --overrides results/consensus_overrides_kpp.json \
-        --output results/consensus_spec_kpp.json
+        --overrides results/stage1/consensus_overrides_kpp.json \
+        --output results/stage1/consensus_spec_kpp.json
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ from pathlib import Path
 from llm_pipeline.stage1_extraction.reporting import CONSUMED_FIELDS
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_DIR = PROJECT_ROOT / "results"
+RESULTS_DIR = PROJECT_ROOT / "results" / "stage1"
 
 # Free-text fields excluded from voting (differ across runs by construction);
 # taken from the first version tag and recorded as such in provenance.

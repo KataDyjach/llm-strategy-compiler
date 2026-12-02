@@ -1,0 +1,58 @@
+{
+ "evaluator_version": "stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+ "coverage_complete": true,
+ "files_clean": true,
+ "verification_agrees": true,
+ "coverage": {
+  "spread": {
+   "catalogue": 103680,
+   "finite_scores": 103680,
+   "reproducible_failures": {},
+   "not_computed": 0,
+   "damaged_lines": 0,
+   "rejected_records": 0,
+   "duplicate_lines": 0,
+   "conflicting_records": 0,
+   "records_outside_catalogue": 0,
+   "files_outside_catalogue": 0,
+   "outstanding_technical_incidents": 0,
+   "files_with_unconfirmed_writes": 0,
+   "files_failing_flush_check": 0,
+   "coverage_complete": true,
+   "files_clean": true,
+   "complete": true
+  },
+  "tangency": {
+   "catalogue": 21600,
+   "finite_scores": 21600,
+   "reproducible_failures": {},
+   "not_computed": 0,
+   "damaged_lines": 0,
+   "rejected_records": 0,
+   "duplicate_lines": 0,
+   "conflicting_records": 0,
+   "records_outside_catalogue": 0,
+   "files_outside_catalogue": 0,
+   "outstanding_technical_incidents": 0,
+   "files_with_unconfirmed_writes": 0,
+   "files_failing_flush_check": 0,
+   "coverage_complete": true,
+   "files_clean": true,
+   "complete": true
+  }
+ },
+ "verification": {
+  "evaluator_version": "stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+  "model_paths_sampled": 3,
+  "settings_checked": 48,
+  "missing_or_invalid_in_table": 0,
+  "public_results_equal": 48,
+  "raw_values_within_tolerance": 48,
+  "unrounded_scores_identical": 40,
+  "fits_recomputed": 267,
+  "seed": 1,
+  "all_equal": true
+ },
+ "rows_carry_monthly_series": true,
+ "accepted": true
+}

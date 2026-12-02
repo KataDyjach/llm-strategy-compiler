@@ -1,0 +1,63 @@
+{
+ "evaluator_version": "stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+ "fingerprints": {
+  "code": "22380307d2c578a7a63304e3227ae07ff92f40b9af499ea3ed30148e7a088721",
+  "model_code": "e61d3f8e1bf1e0033775b8b94e43ddadcbe4d4f54abfd64b3ee529dd8c339bb9",
+  "data": "86baf6a90f07b8d40d2e77f7a1140fe1c9a58ca78769871ca98e2d9fe4e6627e",
+  "domain": "f974bc072a0e4a7ba27bb2c30fae1363a7a13583704ae9a5cafd185ea0a68d30",
+  "calendar": "Calendar(first_month='2003-08', n_init=36, warmup=12, scored=76)",
+  "als": [
+   0.0001,
+   2000
+  ],
+  "environment": {
+   "system": "Darwin",
+   "machine": "x86_64",
+   "python": "3.12.3",
+   "numpy": "2.2.6",
+   "pandas": "2.3.1"
+  }
+ },
+ "portfolios": {
+  "spread": {
+   "catalogue": 103680,
+   "finite_scores": 103680,
+   "reproducible_failures": {},
+   "not_computed": 0,
+   "damaged_lines": 0,
+   "rejected_records": 0,
+   "duplicate_lines": 0,
+   "conflicting_records": 0,
+   "records_outside_catalogue": 0,
+   "files_outside_catalogue": 0,
+   "outstanding_technical_incidents": 0,
+   "files_with_unconfirmed_writes": 0,
+   "files_failing_flush_check": 0,
+   "coverage_complete": true,
+   "files_clean": true,
+   "complete": true
+  },
+  "tangency": {
+   "catalogue": 21600,
+   "finite_scores": 21600,
+   "reproducible_failures": {},
+   "not_computed": 0,
+   "damaged_lines": 0,
+   "rejected_records": 0,
+   "duplicate_lines": 0,
+   "conflicting_records": 0,
+   "records_outside_catalogue": 0,
+   "files_outside_catalogue": 0,
+   "outstanding_technical_incidents": 0,
+   "files_with_unconfirmed_writes": 0,
+   "files_failing_flush_check": 0,
+   "coverage_complete": true,
+   "files_clean": true,
+   "complete": true
+  }
+ },
+ "model_paths_with_results": 192,
+ "model_paths_total": 192,
+ "coverage_complete": true,
+ "table_complete": true
+}

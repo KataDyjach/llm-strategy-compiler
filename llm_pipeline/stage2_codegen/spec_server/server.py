@@ -40,7 +40,7 @@ if SOURCE == "extraction" and ORACLE != "oracle_1":
     raise SystemExit("the extraction source describes KPP's paper only; it has no Oracle 2 view")
 SERVED = ROOT / "reference_pipeline" / "strategy_served.json"
 REPORT = ROOT / "data" / "_build" / "served_ledger_report_2026-10-20.json"
-EXTRACTION = ROOT / "results" / "consensus_spec_v36_adjudicated.json"
+EXTRACTION = ROOT / "results" / "stage1" / "consensus_spec_v36_adjudicated.json"
 SCHEMA = ROOT / "data" / "stage2_l1" / "schema.json"
 
 served_text = SERVED.read_text(encoding="utf-8")

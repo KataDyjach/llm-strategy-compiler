@@ -1,9 +1,7 @@
 # Static analysis configuration.
 #
 # Rule selection is deliberately narrow: correctness classes that catch real
-# defects, not style. Ruff found a vacuous test assertion (`X or True`, which
-# can never fail) and several dead imports on its first run, so it is retained
-# as a pre-commit gate rather than a one-off cleanup.
+# defects, not style.
 line-length = 100
 
 [lint]

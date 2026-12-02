@@ -50,12 +50,14 @@ ALLOW = [
     ("tools/stage3_settings_changed_2026_12_01.py", "counts the settings changed by each search (supplementary table)"),
     ("tools/make_app_stage3_eleven_2026_12_02.py", "writes the optimisation supplementary results (app_stage3_details_eleven.tex)"),
     ("tools/build_stage2_ab.py", "imported by llm_pipeline/stage2_codegen/ab_spec.py"),
+    ("tools/pilot_frozen2_2026_11_12.py", "runs the reported code generation rounds (both levels, all tasks)"),
     ("tools/regrade_2026_11_02.py", "imported by tests/test_portfolio_weights_2026_11_04.py"),
     ("data/_build/stage3_eleven_20261202/", "aggregate optimisation results (eleven repetitions): tables, figures, report JSON"),
         (DISS.replace("/source", "/analysis_evidence/stage3_evidence.json"), "index of optimisation search records read by stage3_eleven_report_2026_12_02.py"),
     (S3, "optimisation search records: trial configurations and scores per search (request and reply bodies left out)"),
     ("results/stage3/later_period_by_repetition/", "later-period evaluation of the selected configurations, per repetition"),
     ("results/stage3/claude_opening_runs_1_6_heldout/", "later-period evaluation of repetitions 1 to 6 with a Claude opening"),
+    ("results/stage3/full_2026_11_26b_audits/", "acceptance checks of the precomputed evaluation table, read by feedback_pilot/table.py"),
     ("results/reference_run_full.json", "reference pipeline summary statistics (aggregates)"),
     ("results/reference_run_full_monthly.csv", "reference pipeline monthly portfolio returns (one row per month, no bond rows)"),
     ("results/stage2/frozen2_pilot_20261112/outcomes.json", "code generation outcomes per task, level and round"),
@@ -96,6 +98,14 @@ KEYS = re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}|api_key\s*=\s*[\"'][A-Za-z0-9_-]{2
 
 
 LEFT_OUT = ("llm_pipeline/evaluation/", "tests/test_bootstrap_recoverability.py")
+STAGE1_FILE = re.compile(r"^results/((strategy_spec|config|run_metadata|assessment_summary|characteristic_coverage|section_completeness|"
+                         r"consistency_issues|citations|calibration_sheet|consensus_spec|extraction_result)_v37[^/]*)$")
+
+
+def destination(rel: str) -> str:
+    """Path of a copied file in the repository: the extraction results go to results/stage1/."""
+    m = STAGE1_FILE.match(rel)
+    return f"results/stage1/{m.group(1)}" if m else rel
 
 
 def wanted(rel: str) -> bool:
@@ -214,7 +224,7 @@ def main():
         elif rel.startswith("results/") and Path(rel).suffix in {".parquet", ".pkl", ".feather", ".h5"}:
             refused.append(f"{rel}: binary data table under results/")
             continue
-        put(rel, raw, why, manifest, refused)
+        put(destination(rel), raw, why, manifest, refused)
 
     # supplementary/: the two appendices, their figure and bibliography, task texts at both levels
     sup = "supplementary/"

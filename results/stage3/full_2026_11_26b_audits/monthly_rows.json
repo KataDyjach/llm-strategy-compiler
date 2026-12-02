@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "scope": "full",
+  "version": "stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+  "series_length": 88,
+  "first_month": "2006-08",
+  "scored_from": 12,
+  "scored_months": 76,
+  "strategies": {
+    "spread": {
+      "rows": 103680,
+      "unique_expected_keys_observed": 103680,
+      "expected_keys": 103680,
+      "finite": 103680,
+      "financial_failures": {},
+      "issues": {}
+    },
+    "tangency": {
+      "rows": 21600,
+      "unique_expected_keys_observed": 21600,
+      "expected_keys": 21600,
+      "finite": 21600,
+      "financial_failures": {},
+      "issues": {}
+    }
+  }
+}

@@ -350,9 +350,9 @@ def read_sheet(path: Path) -> Optional[dict]:
 # commands rather than a Python session:
 #
 #   python -m llm_pipeline.stage1_extraction.consensus v36 v36b ... \
-#       --output results/consensus_spec_v36.json
+#       --output results/stage1/consensus_spec_v36.json
 #   python -m llm_pipeline.stage1_extraction.adjudication build v36
-#   [human edits results/adjudication_v36.json]
+#   [human edits results/stage1/adjudication_v36.json]
 #   python -m llm_pipeline.stage1_extraction.adjudication apply v36
 #
 # `build` is idempotent over human edits: re-running it after consensus is
@@ -364,7 +364,7 @@ if __name__ == "__main__":
     import sys
 
     _PROJECT_ROOT = Path(__file__).resolve().parents[2]
-    _RESULTS = _PROJECT_ROOT / "results"
+    _RESULTS = _PROJECT_ROOT / "results" / "stage1"
 
     ap = argparse.ArgumentParser(
         description="Build or apply the human adjudication sheet for a "
@@ -374,14 +374,14 @@ if __name__ == "__main__":
     p_build = sub.add_parser("build", help="collect flagged items into a sheet")
     p_build.add_argument("tag", help="consensus tag, e.g. v36")
     p_build.add_argument("--provenance", type=Path, default=None,
-                         help="default: results/consensus_spec_<tag>_provenance.json")
+                         help="default: results/stage1/consensus_spec_<tag>_provenance.json")
 
     p_apply = sub.add_parser("apply", help="apply resolved decisions to the spec")
     p_apply.add_argument("tag", help="consensus tag, e.g. v36")
     p_apply.add_argument("--spec", type=Path, default=None,
-                         help="default: results/consensus_spec_<tag>.json")
+                         help="default: results/stage1/consensus_spec_<tag>.json")
     p_apply.add_argument("--output", type=Path, default=None,
-                         help="default: results/consensus_spec_<tag>_adjudicated.json")
+                         help="default: results/stage1/consensus_spec_<tag>_adjudicated.json")
 
     args = ap.parse_args()
     sheet_path = _RESULTS / f"adjudication_{args.tag}.json"

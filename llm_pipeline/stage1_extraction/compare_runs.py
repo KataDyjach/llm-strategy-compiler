@@ -8,10 +8,10 @@ Usage
     python -m llm_pipeline.stage1_extraction.compare_runs v36 v36b v36c v36d v36e --save
     python -m llm_pipeline.stage1_extraction.compare_runs v36 v36b v36c --enforced
 
-Two versions  → pairwise field diff (results/field_diff_vXX_vYY.json).
+Two versions  → pairwise field diff (results/stage1/field_diff_vXX_vYY.json).
 Three or more → stability report: per-field agreement across all runs, for
                 characterising run-to-run variability of identical code under
-                hosted-LLM sampling.  Writes results/field_stability_<tags>.json.
+                hosted-LLM sampling.  Writes results/stage1/field_stability_<tags>.json.
 
 --enforced switches both modes to the post-enforcement specification.
 
@@ -23,7 +23,7 @@ pairwise diff would accumulate files quadratically while the number actually
 read stays small; a utility script is cleaner.
 
 This module is an INSTRUMENT, not a pipeline stage.  Nothing it produces is
-consumed by Stage 2, which reads results/consensus_spec.json.  Its output goes
+consumed by Stage 2, which reads results/stage1/consensus_spec.json.  Its output goes
 into the evaluation chapter, which means a defect here does not crash anything:
 it puts a wrong number in a results table.  That is why absence is never
 rendered as agreement anywhere below, and why the family-identity checks exist.
@@ -40,7 +40,7 @@ from pathlib import Path
 from llm_pipeline.stage1_extraction.reporting import CONSUMED_FIELDS
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_DIR = PROJECT_ROOT / "results"
+RESULTS_DIR = PROJECT_ROOT / "results" / "stage1"
 
 #: Metadata keys compared side by side across runs.
 _METADATA_KEYS = (
@@ -862,7 +862,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("versions", nargs="+",
                         help="Version tags, e.g. 'v35 v36' or 'v36 v36b v36c v36d v36e'")
-    parser.add_argument("--save", action="store_true", help="Write output JSON to results/")
+    parser.add_argument("--save", action="store_true", help="Write output JSON to results/stage1/")
     parser.add_argument("--enforced", action="store_true",
                         help="Compare post-enforcement specs instead of raw specs")
     args = parser.parse_args(argv)

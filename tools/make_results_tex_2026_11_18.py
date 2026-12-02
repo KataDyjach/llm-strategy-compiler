@@ -43,7 +43,7 @@ HAS = [(RL, "16 of the 27 are a merge error of the data library"), (RL, "5.0 aga
        (RL, "108 of 119 flags reviewed-and-"), (RL, "Unanimous null across nine runs"),
        (L2C, "| tangency turnover (implied) | 1.95 | 19.83 | 10.2 |"), (L3C, "| tol + order + start (three_rules, 14 Nov) | 1.0000 | 1.0000 | 1.0000 |"),
        (LEAK, "The other 26 are narrowed by which columns or files are offered"), (LEAK, "row 28 uses a minimum of 12 months where the paper states 24"),
-       ("../Claude outputs/dissertation/ch4_system_design.tex", "Claude Sonnet~4.6"), ("results/consensus_spec_v37_measurement.json", "Free-text fields taken from v37"), (LEAK, "state three things not in the paper"), (LEAK, "the cost 0.00189 (L4), the signed logarithm of row 26")]
+       ("../Claude outputs/dissertation/ch4_system_design.tex", "Claude Sonnet~4.6"), ("results/stage1/consensus_spec_v37_measurement.json", "Free-text fields taken from v37"), (LEAK, "state three things not in the paper"), (LEAK, "the cost 0.00189 (L4), the signed logarithm of row 26")]
 _cache = {}
 def text_of(f):
     if f not in _cache:
@@ -203,7 +203,7 @@ def attempts(x, n):
             c[int(m.group(1)) > 0] += 1
     if c[True] + c[False] != n: stop(f"level {x}: {c[True] + c[False]} characteristic programs in the performance runs, expected {n}")
     return c[True]
-CONS = L(ROOT / "results/consensus_spec_v37_measurement.json")
+CONS = L(ROOT / "results/stage1/consensus_spec_v37_measurement.json")
 if CONS["evaluation_specification"]["oos_start_date"] is not None or len(S1["differing"]["return_construction_specification.scaling_method"]) != 3 \
    or "estimation_specification.factor_mean_spec" not in S1["null_in_all_nine"]: stop("a statement of the extraction section on the consensus does not hold")
 attr = [k for k in EX["by_field"] if k != "(strategy field)"]
@@ -214,7 +214,7 @@ tg, tn = by["L1 A"]["tangency_gross_sharpe"]["interval_excludes_zero"], by["L1 A
 import subprocess
 kpp = subprocess.run(["pdftotext", "-layout", str(ROOT / "papers/kpp_combined.pdf"), "-"], capture_output=True, text=True).stdout
 if "36 months, with a minimum of 24 months" not in re.sub(r"\s+", " ", kpp): stop("the paper's minimum of 24 months for Value-at-risk is not in papers/kpp_combined.pdf")
-PROV = L(ROOT / "results/consensus_spec_v37_measurement_provenance.json")
+PROV = L(ROOT / "results/stage1/consensus_spec_v37_measurement_provenance.json")
 if len(PROV["votes"]) != S1["consensus"]["votes"] or any(v["margin"].split("/")[0] == v["margin"].split("/")[1] for v in PROV["votes"]): stop("the record of the vote is not as described")
 dd = [g for g in groups["23"] if g["sample_differ"] / N < 0.5]
 if sorted(r for g in dd for r in g["rounds"]) != [1, 5, 7]: stop("Distance-to-default: the rounds with the default point of the reference are not the rounds with a small difference")

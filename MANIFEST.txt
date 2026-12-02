@@ -1267,91 +1267,109 @@ reference_pipeline/utils.py	reference pipeline: builders, estimation, metrics, r
 reference_pipeline/validate_bond_firm_link.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
 requirements-dev.txt	pip requirements of the tests
 requirements.txt	pip requirements of the code
-results/assessment_summary_v37.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37b.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37c.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37d.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37e.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37f.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37g.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37h.csv	extraction: per-field assessment of each of the nine runs
-results/assessment_summary_v37i.csv	extraction: per-field assessment of each of the nine runs
-results/calibration_sheet_v37.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37b.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37c.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37d.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37e.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37f.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37g.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37h.md	extraction: calibration sheet of each of the nine runs
-results/calibration_sheet_v37i.md	extraction: calibration sheet of each of the nine runs
-results/characteristic_coverage_v37.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37b.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37c.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37d.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37e.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37f.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37g.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37h.csv	extraction: characteristic coverage of each of the nine runs
-results/characteristic_coverage_v37i.csv	extraction: characteristic coverage of each of the nine runs
-results/citations_v37.json	extraction: citations of each of the nine runs
-results/citations_v37b.json	extraction: citations of each of the nine runs
-results/citations_v37c.json	extraction: citations of each of the nine runs
-results/citations_v37d.json	extraction: citations of each of the nine runs
-results/citations_v37e.json	extraction: citations of each of the nine runs
-results/citations_v37f.json	extraction: citations of each of the nine runs
-results/citations_v37g.json	extraction: citations of each of the nine runs
-results/citations_v37h.json	extraction: citations of each of the nine runs
-results/citations_v37i.json	extraction: citations of each of the nine runs
-results/config_v37.json	extraction: settings of each of the nine runs
-results/config_v37b.json	extraction: settings of each of the nine runs
-results/config_v37c.json	extraction: settings of each of the nine runs
-results/config_v37d.json	extraction: settings of each of the nine runs
-results/config_v37e.json	extraction: settings of each of the nine runs
-results/config_v37f.json	extraction: settings of each of the nine runs
-results/config_v37g.json	extraction: settings of each of the nine runs
-results/config_v37h.json	extraction: settings of each of the nine runs
-results/config_v37i.json	extraction: settings of each of the nine runs
-results/consensus_spec_v37_measurement.json	extraction: consensus specification of the nine runs
-results/consensus_spec_v37_measurement_provenance.json	extraction: vote record of the consensus specification
-results/consistency_issues_v37.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37b.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37c.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37d.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37e.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37f.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37g.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37h.csv	extraction: consistency issues found in each of the nine runs
-results/consistency_issues_v37i.csv	extraction: consistency issues found in each of the nine runs
-results/extraction_result_v37.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37b.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37c.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37d.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37e.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37f.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37g.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37h.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
-results/extraction_result_v37i.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
 results/reference_run_full.json	reference pipeline summary statistics (aggregates)
 results/reference_run_full_monthly.csv	reference pipeline monthly portfolio returns (one row per month, no bond rows)
-results/run_metadata_v37.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37b.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37c.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37d.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37e.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37f.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37g.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37h.json	extraction: coverage and attribution counts of each of the nine runs
-results/run_metadata_v37i.json	extraction: coverage and attribution counts of each of the nine runs
-results/section_completeness_v37.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37b.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37c.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37d.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37e.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37f.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37g.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37h.csv	extraction: section completeness of each of the nine runs
-results/section_completeness_v37i.csv	extraction: section completeness of each of the nine runs
+results/stage1/assessment_summary_v37.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37b.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37c.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37d.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37e.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37f.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37g.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37h.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/assessment_summary_v37i.csv	extraction: per-field assessment of each of the nine runs
+results/stage1/calibration_sheet_v37.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37b.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37c.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37d.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37e.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37f.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37g.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37h.md	extraction: calibration sheet of each of the nine runs
+results/stage1/calibration_sheet_v37i.md	extraction: calibration sheet of each of the nine runs
+results/stage1/characteristic_coverage_v37.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37b.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37c.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37d.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37e.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37f.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37g.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37h.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/characteristic_coverage_v37i.csv	extraction: characteristic coverage of each of the nine runs
+results/stage1/citations_v37.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37b.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37c.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37d.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37e.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37f.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37g.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37h.json	extraction: citations of each of the nine runs
+results/stage1/citations_v37i.json	extraction: citations of each of the nine runs
+results/stage1/config_v37.json	extraction: settings of each of the nine runs
+results/stage1/config_v37b.json	extraction: settings of each of the nine runs
+results/stage1/config_v37c.json	extraction: settings of each of the nine runs
+results/stage1/config_v37d.json	extraction: settings of each of the nine runs
+results/stage1/config_v37e.json	extraction: settings of each of the nine runs
+results/stage1/config_v37f.json	extraction: settings of each of the nine runs
+results/stage1/config_v37g.json	extraction: settings of each of the nine runs
+results/stage1/config_v37h.json	extraction: settings of each of the nine runs
+results/stage1/config_v37i.json	extraction: settings of each of the nine runs
+results/stage1/consensus_spec_v37_measurement.json	extraction: consensus specification of the nine runs
+results/stage1/consensus_spec_v37_measurement_provenance.json	extraction: vote record of the consensus specification
+results/stage1/consistency_issues_v37.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37b.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37c.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37d.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37e.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37f.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37g.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37h.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/consistency_issues_v37i.csv	extraction: consistency issues found in each of the nine runs
+results/stage1/extraction_result_v37.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37b.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37c.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37d.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37e.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37f.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37g.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37h.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/extraction_result_v37i.json	extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)
+results/stage1/run_metadata_v37.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37b.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37c.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37d.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37e.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37f.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37g.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37h.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/run_metadata_v37i.json	extraction: coverage and attribution counts of each of the nine runs
+results/stage1/section_completeness_v37.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37b.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37c.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37d.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37e.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37f.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37g.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37h.csv	extraction: section completeness of each of the nine runs
+results/stage1/section_completeness_v37i.csv	extraction: section completeness of each of the nine runs
+results/stage1/strategy_spec_v37.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37b.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37b_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37c.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37c_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37d.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37d_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37e.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37e_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37f.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37f_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37g.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37g_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37h.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37h_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37i.json	extraction: specification of each of the nine runs, as extracted and after enforcement
+results/stage1/strategy_spec_v37i_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
 results/stage2/frozen2_pilot_20261112/outcomes.json	code generation outcomes per task, level and round
 results/stage2/l1/claude-sonnet-5-5/oracle_1/frozen2_a/row02/run1/attempt0/module.py	code generation: program written by the model (first submission) for a characteristic task, by level and round
 results/stage2/l1/claude-sonnet-5-5/oracle_1/frozen2_a/row02/run10/attempt0/module.py	code generation: program written by the model (first submission) for a characteristic task, by level and round
@@ -2351,6 +2369,11 @@ results/stage3/financial_feedback_cost_pilot_20261127/tangency/financial.json	op
 results/stage3/financial_feedback_cost_pilot_20261127/tangency/random_llm_start.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
 results/stage3/financial_feedback_cost_pilot_20261127/tangency/scalar.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
 results/stage3/financial_feedback_cost_pilot_20261127/tangency/tpe_llm_start.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/full_2026_11_26b_audits/coverage.json	acceptance checks of the precomputed evaluation table, read by feedback_pilot/table.py
+results/stage3/full_2026_11_26b_audits/decimal_scores.json	acceptance checks of the precomputed evaluation table, read by feedback_pilot/table.py
+results/stage3/full_2026_11_26b_audits/monthly_rows.json	acceptance checks of the precomputed evaluation table, read by feedback_pilot/table.py
+results/stage3/full_2026_11_26b_audits/numerical_screen.json	acceptance checks of the precomputed evaluation table, read by feedback_pilot/table.py
+results/stage3/full_2026_11_26b_audits/release.json	acceptance checks of the precomputed evaluation table, read by feedback_pilot/table.py
 results/stage3/later_period_by_repetition/llm/rep_007_later_report.json	later-period evaluation of the selected configurations, per repetition
 results/stage3/later_period_by_repetition/llm/rep_007_selection_lock.json	later-period evaluation of the selected configurations, per repetition
 results/stage3/later_period_by_repetition/llm/rep_008_later_report.json	later-period evaluation of the selected configurations, per repetition
@@ -2387,24 +2410,6 @@ results/stage3/later_period_by_repetition/random/rep_011_selection_lock.json	lat
 results/stage3/later_period_by_repetition/random/trial_64_results_reps_1-2-3-4-5-6-7-8-9-10-11.json	later-period evaluation of the selected configurations, per repetition
 results/stage3/random_financial_live_20261130/rep_002/random/spread/financial.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
 results/stage3/random_financial_live_20261130/rep_002/random/tangency/financial.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
-results/strategy_spec_v37.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37b.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37b_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37c.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37c_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37d.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37d_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37e.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37e_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37f.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37f_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37g.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37g_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37h.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37h_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37i.json	extraction: specification of each of the nine runs, as extracted and after enforcement
-results/strategy_spec_v37i_enforced.json	extraction: specification of each of the nine runs, as extracted and after enforcement
 ruff.toml	lint settings
 supplementary/README.md	what the supplementary folder holds
 supplementary/app_stage2_details.tex	supplementary results (replaces an appendix)
@@ -2569,6 +2574,7 @@ tools/make_app_stage3_eleven_2026_12_02.py	writes the optimisation supplementary
 tools/make_results_figures_2026_11_17.py	draws the code generation figures fig_stage2_outcomes.pdf and fig_stage2_performance.pdf
 tools/make_results_tex_2026_11_18.py	writes the extraction-stage results section and its numbers
 tools/make_submission_repo_2026_12_02.py	builds this repository from the allow-list
+tools/pilot_frozen2_2026_11_12.py	runs the reported code generation rounds (both levels, all tasks)
 tools/regrade_2026_11_02.py	imported by tests/test_portfolio_weights_2026_11_04.py
 tools/stage3_eleven_report_2026_12_02.py	optimisation results over eleven repetitions: search table, contrast table, curve and contrast figures (absolute paths rewritten)
 tools/stage3_later_eleven_2026_12_02.py	optimisation later-period table (tab_stage3_later_eleven.tex)

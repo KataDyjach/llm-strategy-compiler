@@ -1,0 +1,8 @@
+{
+  "shard": "full",
+  "records": 125280,
+  "finite": 125280,
+  "errors": 0,
+  "annualized_abs_sharpe_above_100000": 0,
+  "relative_net_range_at_or_below_1e_minus_8": 0
+}

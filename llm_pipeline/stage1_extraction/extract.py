@@ -30,7 +30,7 @@ Usage
     conda activate llm-compiler
     python -m llm_pipeline.stage1_extraction.extract \\
         --pdf papers/kelly_palhares_pruitt_2023.pdf \\
-        --output results/strategy_spec.json
+        --output results/stage1/strategy_spec.json
 
 Environment
 -----------
@@ -867,7 +867,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--output",
         type=Path,
-        default=PROJECT_ROOT / "results" / "strategy_spec.json",
+        default=PROJECT_ROOT / "results" / "stage1" / "strategy_spec.json",
         help=(
             "Output path for strategy_spec.json. "
             "The ExtractionResult is written alongside it as extraction_result_*.json "

@@ -636,7 +636,7 @@ def extract_json_block(llm_response: str) -> dict:
     if not match:
         raise ValueError(
             "No ```json ... ``` block found in LLM response. "
-            "Full response saved to results/llm_raw_response.txt for inspection."
+            "Full response saved to results/stage1/llm_raw_response.txt for inspection."
         )
     raw = match.group(1).strip()
     return json.loads(raw)
