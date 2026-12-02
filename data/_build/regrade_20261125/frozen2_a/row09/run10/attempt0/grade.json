@@ -1,0 +1,32 @@
+{
+ "bond_months_in_oracle_column": 1261235,
+ "oracle_non_missing": 1128229,
+ "result_rows": 1859546,
+ "differ": 83614,
+ "differ_value": 15337,
+ "missing_in_result_where_oracle_has_value": 68277,
+ "value_in_result_where_oracle_missing": 0,
+ "share_within_tolerance": 0.933705,
+ "coverage_ratio": 0.9395,
+ "median_relative_deviation_where_differ": 0.1617062581407981,
+ "spearman_within_month_median": 0.9996,
+ "first_months_differing": [
+  "2003-07",
+  "2003-08",
+  "2003-09",
+  "2003-10",
+  "2003-11"
+ ],
+ "months_differing": 206,
+ "max_differ": 1261,
+ "passes_at_99": false,
+ "passes_at_127": false,
+ "outcome": "ran_but_wrong",
+ "check": "values",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 0,
+  "stderr_tail": "",
+  "seconds": 10.8
+ }
+}

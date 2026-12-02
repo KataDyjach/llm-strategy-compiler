@@ -52,14 +52,31 @@ ALLOW = [
     ("tools/build_stage2_ab.py", "imported by llm_pipeline/stage2_codegen/ab_spec.py"),
     ("tools/regrade_2026_11_02.py", "imported by tests/test_portfolio_weights_2026_11_04.py"),
     ("data/_build/stage3_eleven_20261202/", "aggregate optimisation results (eleven repetitions): tables, figures, report JSON"),
-    ("data/_build/stage3_all_six_20261201/*.json", "aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py"),
-    (DISS.replace("/source", "/analysis_evidence/stage3_evidence.json"), "index of optimisation search records read by stage3_eleven_report_2026_12_02.py"),
+        (DISS.replace("/source", "/analysis_evidence/stage3_evidence.json"), "index of optimisation search records read by stage3_eleven_report_2026_12_02.py"),
     (S3, "optimisation search records: trial configurations and scores per search (request and reply bodies left out)"),
     ("results/stage3/later_period_by_repetition/", "later-period evaluation of the selected configurations, per repetition"),
     ("results/stage3/claude_opening_runs_1_6_heldout/", "later-period evaluation of repetitions 1 to 6 with a Claude opening"),
     ("results/reference_run_full.json", "reference pipeline summary statistics (aggregates)"),
     ("results/reference_run_full_monthly.csv", "reference pipeline monthly portfolio returns (one row per month, no bond rows)"),
     ("results/stage2/frozen2_pilot_20261112/outcomes.json", "code generation outcomes per task, level and round"),
+    ("results/strategy_spec_v37*.json", "extraction: specification of each of the nine runs, as extracted and after enforcement"),
+    ("results/config_v37*.json", "extraction: settings of each of the nine runs"),
+    ("results/run_metadata_v37*.json", "extraction: coverage and attribution counts of each of the nine runs"),
+    ("results/assessment_summary_v37*.csv", "extraction: per-field assessment of each of the nine runs"),
+    ("results/characteristic_coverage_v37*.csv", "extraction: characteristic coverage of each of the nine runs"),
+    ("results/section_completeness_v37*.csv", "extraction: section completeness of each of the nine runs"),
+    ("results/consistency_issues_v37*.csv", "extraction: consistency issues found in each of the nine runs"),
+    ("results/citations_v37*.json", "extraction: citations of each of the nine runs"),
+    ("results/calibration_sheet_v37*.md", "extraction: calibration sheet of each of the nine runs"),
+    ("results/consensus_spec_v37_measurement.json", "extraction: consensus specification of the nine runs"),
+    ("results/consensus_spec_v37_measurement_provenance.json", "extraction: vote record of the consensus specification"),
+    ("results/extraction_result_v37*.json", "extraction: full record of each of the nine runs (retrieved passages, field evidence, agent trace)"),
+    ("results/stage2/l1/claude-sonnet-5-5/oracle_1/frozen2_*/row*/run*/attempt0/module.py", "code generation: program written by the model (first submission) for a characteristic task, by level and round"),
+    ("results/stage2/l[234]/claude-sonnet-5-5/oracle_1/frozen2_*/run*/attempt0/module.py", "code generation: program written by the model (first submission) for a data preparation, estimation or portfolio task, by level and round"),
+    ("data/_build/regrade_20261125/frozen2_*/row*/run*/attempt*/*.py", "code generation: program regraded against the reference pipeline"),
+    ("data/_build/regrade_20261125/frozen2_*/row*/run*/attempt*/grade.json", "code generation: grade of each regraded program (counts only)"),
+    ("data/_build/regrade_20261125/regrade_report.json", "code generation: report of the regrade"),
+    ("data/_build/regrade_20261125/regrade_summary.txt", "code generation: summary of the regrade"),
     ("results/stage2/substitution/oracle_1_L1_a_all_r*_2026*/summary.json", "code generation performance statistics per round (aggregates)"),
 ]
 
@@ -78,9 +95,13 @@ EXTRA = re.compile(r"(?i)\x64yjach|\x6batarzyna|\x6bd1323|\x6batka")
 KEYS = re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}|api_key\s*=\s*[\"'][A-Za-z0-9_-]{20,}|ANTHROPIC_API_KEY\s*=\s*[\"']?[A-Za-z0-9_-]{20,}")
 
 
+LEFT_OUT = ("llm_pipeline/evaluation/", "tests/test_bootstrap_recoverability.py")
+
+
 def wanted(rel: str) -> bool:
     parts = rel.split("/")
-    return not (SKIP_PARTS & set(parts[:-1])) and not SKIP_NAME.search(parts[-1])
+    return (not (SKIP_PARTS & set(parts[:-1])) and not SKIP_NAME.search(parts[-1])
+            and not rel.startswith(LEFT_OUT))
 
 
 def sources():

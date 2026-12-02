@@ -1,0 +1,11 @@
+{
+ "outcome": "crashed",
+ "check": "execution",
+ "message": "  File \"/work/module.py\", line 8, in mi_from_dt\n    return (s.dt.year * 12 + s.dt.month - 1).astype(\"int64\")\n...\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/accessor.py\", line 224, in __get__\n    accessor_obj = self._accessor(obj)\n                   ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/indexes/accessors.py\", line 643, in __new__\n    raise AttributeError(\"Can only use .dt accessor with datetimelike values\")\nAttributeError: Can only use .dt accessor with datetimelike values. Did you mean: 'at'?",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/work/module.py\", line 177, in <module>\n    main()\n  File \"/work/module.py\", line 95, in main\n    ann = combine_annual(\n          ^^^^^^^^^^^^^^^\n  File \"/work/module.py\", line 28, in combine_annual\n    res[\"a_avail\"] = mi_from_dt(res[\"datadate\"]) + 6\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/module.py\", line 8, in mi_from_dt\n    return (s.dt.year * 12 + s.dt.month - 1).astype(\"int64\")\n            ^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/generic.py\", line 6318, in __getattr__\n    return object.__getattribute__(self, name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/accessor.py\", line 224, in __get__\n    accessor_obj = self._accessor(obj)\n                   ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/indexes/accessors.py\", line 643, in __new__\n    raise AttributeError(\"Can only use .dt accessor with datetimelike values\")\nAttributeError: Can only use .dt accessor with datetimelike values. Did you mean: 'at'?",
+  "seconds": 25.0
+ }
+}

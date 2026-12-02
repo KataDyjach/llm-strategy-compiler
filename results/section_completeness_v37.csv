@@ -1,0 +1,32 @@
+section,n_fields,found,not_found,not_stated,consumed,consumed_found,consumed_found_pct
+characteristic[Bond age],3,2,1,0,0,0,
+characteristic[Bond skewness],3,3,0,0,0,0,
+characteristic[Bond volatility],3,3,0,0,0,0,
+characteristic[Book leverage],3,2,1,0,0,0,
+characteristic[Book-to-price],3,2,1,0,0,0,
+characteristic[Constant],3,2,1,0,0,0,
+characteristic[Coupon],3,2,1,0,0,0,
+characteristic[Debt-to-EBITDA],3,2,1,0,0,0,
+characteristic[Distance-to-default],3,2,1,0,0,0,
+characteristic[Duration],3,2,1,0,0,0,
+characteristic[Earnings-to-price],3,2,1,0,0,0,
+characteristic[Equity market cap,3,2,1,0,0,0,
+characteristic[Equity volatility],3,2,1,0,0,0,
+characteristic[Face value],3,2,1,0,0,0,
+characteristic[Firm total debt],3,2,1,0,0,0,
+characteristic[Market leverage],3,2,1,0,0,0,
+characteristic[Mom,15,15,0,0,0,0,
+characteristic[Operating leverage],3,2,1,0,0,0,
+characteristic[Profitability change],3,3,0,0,0,0,
+characteristic[Profitability],3,2,1,0,0,0,
+characteristic[Rating],3,2,1,0,0,0,
+characteristic[Spread-to-D2D],3,2,1,0,0,0,
+characteristic[Spread],3,2,1,0,0,0,
+characteristic[Turnover volatility],3,3,0,0,0,0,
+characteristic[VIX beta],3,3,0,0,0,0,
+characteristic[Value-at-risk],3,3,0,0,0,0,
+data_specification,6,4,0,2,3,3,100.0
+estimation_specification,11,6,0,5,10,6,60.0
+evaluation_specification,5,5,0,0,4,4,100.0
+portfolio_construction_specification,7,5,0,2,7,5,71.4
+return_construction_specification,6,5,0,1,5,5,100.0

@@ -1,0 +1,2050 @@
+{
+  "versions": [
+    "v37",
+    "v37b",
+    "v37c",
+    "v37d",
+    "v37e",
+    "v37f",
+    "v37g",
+    "v37h",
+    "v37i"
+  ],
+  "votes": [
+    {
+      "field": "document_metadata.authors",
+      "consumed_by_stage2": false,
+      "values": {
+        "v37": [
+          "Kelly, B.",
+          "Palhares, D.",
+          "Pruitt, S."
+        ],
+        "v37b": [
+          "Kelly, B.",
+          "Palhares, D.",
+          "Pruitt, S."
+        ],
+        "v37c": [
+          "Bryan Kelly",
+          "Diogo Palhares",
+          "Seth Pruitt"
+        ],
+        "v37d": [
+          "Kelly, B.",
+          "Palhares, D.",
+          "Pruitt, S."
+        ],
+        "v37e": [
+          "Bryan Kelly",
+          "Diogo Palhares",
+          "Seth Pruitt"
+        ],
+        "v37f": [
+          "Kelly, B.",
+          "Palhares, D.",
+          "Pruitt, S."
+        ],
+        "v37g": [
+          "Bryan Kelly",
+          "Diogo Palhares",
+          "Seth Pruitt"
+        ],
+        "v37h": [
+          "Bryan Kelly",
+          "Diogo Palhares",
+          "Seth Pruitt"
+        ],
+        "v37i": [
+          "Kelly, B.",
+          "Palhares, D.",
+          "Pruitt, S."
+        ]
+      },
+      "winner": [
+        "Kelly, B.",
+        "Palhares, D.",
+        "Pruitt, S."
+      ],
+      "margin": "5/9"
+    },
+    {
+      "field": "data_specification.date_range_start",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "1999-01",
+        "v37b": "1999-01",
+        "v37c": "1999-12",
+        "v37d": "1999-01",
+        "v37e": "1999-01",
+        "v37f": "1999-01",
+        "v37g": "1999-01",
+        "v37h": "1999-01",
+        "v37i": "1999-01"
+      },
+      "winner": "1999-01",
+      "margin": "8/9"
+    },
+    {
+      "field": "data_specification.universe_rules",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": [
+          "discard bond-month observations with OAS < 50 bps at beginning of period",
+          "discard bond-month observations with OAS > 2000 bps at beginning of period"
+        ],
+        "v37b": [
+          "discard bond-month observations with OAS < 50 bps at beginning of period",
+          "discard bond-month observations with OAS > 2000 bps at beginning of period"
+        ],
+        "v37c": [
+          "bonds belonging to the Bank of America High Yield Index (H0A0)",
+          "bonds belonging to the Bank of America Investment Grade Index (C0A0)",
+          "discard bond-month observations with OAS less than 50 bps at beginning of period",
+          "discard bond-month observations with OAS greater than 2000 bps at beginning of period"
+        ],
+        "v37d": [
+          "discard bond-month observations with OAS < 50 bps at beginning of period",
+          "discard bond-month observations with OAS > 2000 bps at beginning of period"
+        ],
+        "v37e": [
+          "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+          "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+        ],
+        "v37f": [
+          "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+          "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+        ],
+        "v37g": [
+          "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+          "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+        ],
+        "v37h": [
+          "discard bond-month observations with OAS less than 50 bps at beginning of period",
+          "discard bond-month observations with OAS greater than 2000 bps at beginning of period"
+        ],
+        "v37i": [
+          "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+          "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+        ]
+      },
+      "winner": [
+        "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+        "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+      ],
+      "margin": "4/9"
+    },
+    {
+      "field": "return_construction_specification.scaling_method",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "dts_scaling",
+        "v37b": "dts_scaling",
+        "v37c": "DtS_scaling",
+        "v37d": "DtS_scaling",
+        "v37e": "dts",
+        "v37f": "DtS_scaling",
+        "v37g": "DtS_scaling",
+        "v37h": "DtS_scaling",
+        "v37i": "DtS_scaling"
+      },
+      "winner": "DtS_scaling",
+      "margin": "6/9"
+    },
+    {
+      "field": "return_construction_specification.hedging_approach",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "duration_matched",
+        "v37b": "duration_matched",
+        "v37c": "duration_matched_treasury_hedge",
+        "v37d": "duration_matched",
+        "v37e": "duration_matched",
+        "v37f": "duration_matched_interest_rate_hedge",
+        "v37g": "duration_matched",
+        "v37h": "duration_matched",
+        "v37i": "duration_matched_interest_rate_hedge"
+      },
+      "winner": "duration_matched",
+      "margin": "6/9"
+    },
+    {
+      "field": "evaluation_specification.oos_start_date",
+      "consumed_by_stage2": false,
+      "values": {
+        "v37": "1999-01",
+        "v37b": null,
+        "v37c": null,
+        "v37d": null,
+        "v37e": null,
+        "v37f": null,
+        "v37g": null,
+        "v37h": null,
+        "v37i": null
+      },
+      "winner": null,
+      "margin": "8/9"
+    },
+    {
+      "field": "evaluation_specification.performance_metrics",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "OOS_net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37b": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37c": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37d": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "OOS_net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37e": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "OOS_net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37f": [
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37g": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "OOS_net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37h": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "OOS_net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ],
+        "v37i": [
+          {
+            "name": "IS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "IS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_total_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_time_series_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_cross_section_R2",
+            "metric_type": "prediction_accuracy"
+          },
+          {
+            "name": "OOS_relative_pricing_error",
+            "metric_type": "pricing"
+          },
+          {
+            "name": "OOS_gross_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          },
+          {
+            "name": "OOS_net_sharpe_ratio",
+            "metric_type": "portfolio_performance"
+          }
+        ]
+      },
+      "winner": [
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "IS_total_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "IS_time_series_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "IS_cross_section_R2"
+        },
+        {
+          "metric_type": "pricing",
+          "name": "IS_relative_pricing_error"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "OOS_total_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "OOS_time_series_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "OOS_cross_section_R2"
+        },
+        {
+          "metric_type": "pricing",
+          "name": "OOS_relative_pricing_error"
+        },
+        {
+          "metric_type": "portfolio_performance",
+          "name": "OOS_gross_sharpe_ratio"
+        },
+        {
+          "metric_type": "portfolio_performance",
+          "name": "OOS_net_sharpe_ratio"
+        }
+      ],
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Bond age].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Bond age].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Coupon].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Coupon].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Face value].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Face value].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Book-to-price].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Debt-to-EBITDA].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Debt-to-EBITDA].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Duration].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Duration].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "derivative of the bond value to the credit spread divided by the bond value",
+        "v37b": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37c": "derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37d": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37e": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37f": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37g": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37h": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "v37i": "derivative of the bond value to the credit spread divided by the bond value"
+      },
+      "winner": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Duration].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m equity].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m equity].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Earnings-to-price].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "rank",
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "8/9"
+    },
+    {
+      "field": "characteristic[Earnings-to-price].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Equity market cap.].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Equity market cap.].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Equity volatility].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Equity volatility].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Firm total debt].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Firm total debt].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m industry].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "industry adjustment",
+        "v37b": "rank",
+        "v37c": "industry adjustment",
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "industry adjustment"
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m industry].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m \u00d7 ratings].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m \u00d7 ratings].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "Mom. 6m \u00d7 Rating",
+        "v37b": "mom. 6m \u00d7 ratings",
+        "v37c": "Mom. 6m \u00d7 Rating",
+        "v37d": "bond return momentum \u00d7 numerical rating",
+        "v37e": "mom. 6m \u00d7 ratings (bond return momentum times the numerical rating)",
+        "v37f": "Mom. 6m \u00d7 Rating",
+        "v37g": "Mom. 6m \u00d7 Rating",
+        "v37h": "bond return momentum \u00d7 numerical rating",
+        "v37i": "Mom. 6m \u00d7 Rating"
+      },
+      "winner": "Mom. 6m \u00d7 Rating",
+      "margin": "5/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m \u00d7 ratings].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Book leverage].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Market leverage].derived_from",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": [
+          "Equity market cap.",
+          "Firm total debt"
+        ],
+        "v37b": null,
+        "v37c": null,
+        "v37d": null,
+        "v37e": null,
+        "v37f": null,
+        "v37g": null,
+        "v37h": null,
+        "v37i": null
+      },
+      "winner": null,
+      "margin": "8/9"
+    },
+    {
+      "field": "characteristic[Market leverage].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Market leverage].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Turnover volatility].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Turnover volatility].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "quarterly std(sales / assets)",
+        "v37b": "quarterly std(sales / assets)",
+        "v37c": "quarterly std(sales / assets)",
+        "v37d": "quarterly std(sales / assets)",
+        "v37e": "quarterly std(sales / assets)",
+        "v37f": "quarterly std(sales / assets)",
+        "v37g": "quarterly std(sales/assets)",
+        "v37h": "quarterly std(sales / assets)",
+        "v37i": "quarterly std(sales/assets)"
+      },
+      "winner": "quarterly std(sales / assets)",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Turnover volatility].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Spread].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Spread].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Operating leverage].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Operating leverage].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Profitability].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Profitability].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (shareholder equity - preferred stock) [financials]",
+        "v37b": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "v37c": "nonfinancials: (sales - COGS) / assets; financials: (sales - total expenses + depreciation) / (shareholder equity - preferred stock)",
+        "v37d": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "v37e": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "v37f": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "v37g": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "v37h": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "v37i": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]"
+      },
+      "winner": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Profitability].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Profitability change].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "change",
+        "v37b": "rank",
+        "v37c": "change",
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "change",
+        "v37g": "rank",
+        "v37h": "change",
+        "v37i": "change"
+      },
+      "winner": "change",
+      "margin": "5/9"
+    },
+    {
+      "field": "characteristic[Profitability change].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Rating].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37b": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37c": "number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37d": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37e": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37f": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37g": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37h": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "v37i": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default"
+      },
+      "winner": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+      "margin": "8/9"
+    },
+    {
+      "field": "characteristic[Rating].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Distance-to-default].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "defined by Shumway (2001)",
+        "v37b": "defined by Shumway (2001)",
+        "v37c": "defined by Shumway (2001)",
+        "v37d": "defined by Shumway (2001)",
+        "v37e": "defined by Shumway (2001)",
+        "v37f": null,
+        "v37g": "defined by Shumway (2001)",
+        "v37h": null,
+        "v37i": null
+      },
+      "winner": "defined by Shumway (2001)",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Distance-to-default].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Bond skewness].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Bond skewness].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m log(Spread)].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "log then momentum",
+        "v37b": "rank",
+        "v37c": "log",
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "log then change",
+        "v37i": "log"
+      },
+      "winner": "rank",
+      "margin": "5/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m log(Spread)].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Mom. 6m log(Spread)].lag_months",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": 2,
+        "v37b": 2,
+        "v37c": 6,
+        "v37d": 6,
+        "v37e": 6,
+        "v37f": 6,
+        "v37g": 1,
+        "v37h": 6,
+        "v37i": 2
+      },
+      "winner": 6,
+      "margin": "5/9"
+    },
+    {
+      "field": "characteristic[Spread-to-D2D].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "6/9"
+    },
+    {
+      "field": "characteristic[Spread-to-D2D].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "OAS / (1 - N(D2D))",
+        "v37b": "OAS / (1 - N(D2D))",
+        "v37c": "spread / distance-to-default",
+        "v37d": "OAS / (1 - N(D2D))",
+        "v37e": "OAS / (1 - N(D2D))",
+        "v37f": "OAS / (1 - N(D2D))",
+        "v37g": "OAS / (1 - N(D2D))",
+        "v37h": "OAS / (1 - N(D2D))",
+        "v37i": "OAS / (1 - N(D2D))"
+      },
+      "winner": "OAS / (1 - N(D2D))",
+      "margin": "8/9"
+    },
+    {
+      "field": "characteristic[Spread-to-D2D].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Bond volatility].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": null,
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": "rank"
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Bond volatility].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Value-at-risk].transformation",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": "rank",
+        "v37c": "rank",
+        "v37d": "rank",
+        "v37e": "rank",
+        "v37f": "rank",
+        "v37g": "rank",
+        "v37h": "rank",
+        "v37i": null
+      },
+      "winner": "rank",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Value-at-risk].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "the second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37b": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37c": "the second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37d": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37e": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37f": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37g": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37h": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "v37i": "second lowest credit excess return over the past 36 months, with a minimum of 24 months"
+      },
+      "winner": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+      "margin": "7/9"
+    },
+    {
+      "field": "characteristic[Value-at-risk].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[VIX beta].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37b": "cross-sectional rank normalized to [-0.5, 0.5]: rank/(N+1) - 0.5",
+        "v37c": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37d": "cross-sectional rank normalized to [-0.5, 0.5]",
+        "v37e": "rank/(N+1) - 0.5, cross-sectionally",
+        "v37f": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37g": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "v37h": "rank/(N+1) - 0.5",
+        "v37i": "rank/(N+1) - 0.5"
+      },
+      "winner": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+      "margin": "4/9"
+    },
+    {
+      "field": "characteristic[Constant].formula",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": null,
+        "v37b": null,
+        "v37c": null,
+        "v37d": "z = 1 for all i, t",
+        "v37f": null,
+        "v37g": null,
+        "v37h": "z_{i,t} includes a constant"
+      },
+      "winner": null,
+      "margin": "5/7",
+      "restricted_electorate": [
+        "v37",
+        "v37b",
+        "v37c",
+        "v37d",
+        "v37f",
+        "v37g",
+        "v37h"
+      ]
+    },
+    {
+      "field": "characteristic[Constant].scale",
+      "consumed_by_stage2": true,
+      "values": {
+        "v37": "fixed value of 1; no standardisation applied",
+        "v37b": "fixed value of 1 for all bonds in all periods",
+        "v37c": "fixed value of 1 for all bonds in all periods; no standardisation",
+        "v37d": "none",
+        "v37f": "none",
+        "v37g": "fixed value of 1 for all bonds in all periods; no standardisation",
+        "v37h": "fixed value of 1"
+      },
+      "winner": "fixed value of 1 for all bonds in all periods; no standardisation",
+      "margin": "2/7",
+      "restricted_electorate": [
+        "v37",
+        "v37b",
+        "v37c",
+        "v37d",
+        "v37f",
+        "v37g",
+        "v37h"
+      ]
+    }
+  ],
+  "overrides": [],
+  "name_alignments": [
+    {
+      "normalised": "constant",
+      "raw_names": {
+        "v37": "Constant",
+        "v37b": "Constant",
+        "v37c": "Constant",
+        "v37d": "Constant",
+        "v37f": "constant",
+        "v37g": "constant",
+        "v37h": "Constant"
+      }
+    }
+  ],
+  "minority_characteristics": [
+    {
+      "characteristic": "Constant",
+      "support": "7/9",
+      "present_in": [
+        "v37",
+        "v37b",
+        "v37c",
+        "v37d",
+        "v37f",
+        "v37g",
+        "v37h"
+      ],
+      "absent_from": [
+        "v37e",
+        "v37i"
+      ],
+      "minority_supported": false,
+      "absent_from_base_run": false
+    }
+  ],
+  "unanimous_uncited": [
+    {
+      "field": "estimation_specification.intercept",
+      "value": false,
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "estimation_specification.min_training_periods",
+      "value": 36,
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "estimation_specification.n_factors_K",
+      "value": 5,
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "estimation_specification.strategy_family",
+      "value": "latent_factor",
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "evaluation_specification.oos_window_type",
+      "value": "expanding",
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "portfolio_construction_specification.long_fraction",
+      "value": 0.2,
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "portfolio_construction_specification.short_fraction",
+      "value": 0.2,
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    },
+    {
+      "field": "return_construction_specification.prediction_horizon_months",
+      "value": 1,
+      "consumed_by_stage2": true,
+      "evidence_status": {
+        "v37": "FOUND",
+        "v37b": "FOUND",
+        "v37c": "FOUND",
+        "v37d": "FOUND",
+        "v37e": "FOUND",
+        "v37f": "FOUND",
+        "v37g": "FOUND",
+        "v37h": "FOUND",
+        "v37i": "FOUND"
+      },
+      "note": "agreed by every run, cited by none; consistent with a value produced by convention or by prompt instruction rather than read from the document"
+    }
+  ],
+  "unverifiable_consumed": [
+    {
+      "field": "data_specification.universe_rules",
+      "value": [
+        "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+        "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+      ],
+      "reason": "no claim template and no lexical anchor"
+    },
+    {
+      "field": "evaluation_specification.performance_metrics",
+      "value": [
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "IS_total_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "IS_time_series_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "IS_cross_section_R2"
+        },
+        {
+          "metric_type": "pricing",
+          "name": "IS_relative_pricing_error"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "OOS_total_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "OOS_time_series_R2"
+        },
+        {
+          "metric_type": "prediction_accuracy",
+          "name": "OOS_cross_section_R2"
+        },
+        {
+          "metric_type": "pricing",
+          "name": "OOS_relative_pricing_error"
+        },
+        {
+          "metric_type": "portfolio_performance",
+          "name": "OOS_gross_sharpe_ratio"
+        },
+        {
+          "metric_type": "portfolio_performance",
+          "name": "OOS_net_sharpe_ratio"
+        }
+      ],
+      "reason": "no claim template and no lexical anchor"
+    }
+  ],
+  "evidence_conflicts": [
+    {
+      "field": "data_specification.date_range_end",
+      "candidates": [
+        "1999-01",
+        "1999-12",
+        "2004-07",
+        "2020-12"
+      ],
+      "chunks": [
+        46,
+        76,
+        84,
+        92,
+        103
+      ],
+      "runs_reporting": 9,
+      "committed_values": [
+        "2020-12"
+      ]
+    },
+    {
+      "field": "data_specification.date_range_start",
+      "candidates": [
+        "1999-01",
+        "1999-12",
+        "2004-07",
+        "2020-12"
+      ],
+      "chunks": [
+        46,
+        76,
+        84,
+        92,
+        103
+      ],
+      "runs_reporting": 9,
+      "committed_values": [
+        "1999-01",
+        "1999-12"
+      ]
+    },
+    {
+      "field": "evaluation_specification.oos_start_date",
+      "candidates": [
+        "1999-01",
+        "1999-12",
+        "2020-12"
+      ],
+      "chunks": [
+        46,
+        84
+      ],
+      "runs_reporting": 8,
+      "committed_values": [
+        "1999-01",
+        "2002-01"
+      ]
+    },
+    {
+      "field": "evaluation_specification.transaction_cost_bps",
+      "candidates": [
+        "19.0",
+        "25.0"
+      ],
+      "chunks": [
+        122,
+        229
+      ],
+      "runs_reporting": 9,
+      "committed_values": [
+        "19.0"
+      ]
+    }
+  ],
+  "null_consumed": [
+    {
+      "field": "estimation_specification.convergence_tol"
+    },
+    {
+      "field": "estimation_specification.factor_mean_spec"
+    },
+    {
+      "field": "estimation_specification.hyperparameters"
+    },
+    {
+      "field": "estimation_specification.max_iter"
+    },
+    {
+      "field": "portfolio_construction_specification.portfolio_constraints"
+    },
+    {
+      "field": "portfolio_construction_specification.signal_definition"
+    },
+    {
+      "field": "return_construction_specification.return_definition"
+    }
+  ],
+  "free_text_source": "v37"
+}

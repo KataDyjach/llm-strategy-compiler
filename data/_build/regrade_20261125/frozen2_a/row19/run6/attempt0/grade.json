@@ -1,0 +1,11 @@
+{
+ "outcome": "crashed",
+ "check": "execution",
+ "message": "  File \"/work/module.py\", line 40, in <module>\n    m = pd.merge_asof(l, a, left_on=\"per\", right_on=\"start\", by=\"gvkey\",\n...\n    self._maybe_require_matching_dtypes(self.left_join_keys, self.right_join_keys)\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 2125, in _maybe_require_matching_dtypes\n    _check_dtype_match(lk, rk, i)\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 2121, in _check_dtype_match\n    raise MergeError(msg)\npandas.errors.MergeError: incompatible merge keys [1] dtype('int64') and dtype('int32'), must be the same type",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/work/module.py\", line 40, in <module>\n    m = pd.merge_asof(l, a, left_on=\"per\", right_on=\"start\", by=\"gvkey\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 691, in merge_asof\n    op = _AsOfMerge(\n         ^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 2000, in __init__\n    _OrderedMerge.__init__(\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 1912, in __init__\n    _MergeOperation.__init__(\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 802, in __init__\n    self._maybe_require_matching_dtypes(self.left_join_keys, self.right_join_keys)\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 2125, in _maybe_require_matching_dtypes\n    _check_dtype_match(lk, rk, i)\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 2121, in _check_dtype_match\n    raise MergeError(msg)\npandas.errors.MergeError: incompatible merge keys [1] dtype('int64') and dtype('int32'), must be the same type",
+  "seconds": 7.5
+ }
+}

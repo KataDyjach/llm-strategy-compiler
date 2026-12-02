@@ -1,0 +1,2 @@
+code,severity,drives_repair,fields,description
+TRAINING_WINDOW_MISMATCH,ERROR,True,evaluation_specification.oos_start_date; data_specification.date_range_start; estimation_specification.min_training_periods,oos_start_date '1999-01' is before the earliest possible OOS date '2002-01' (date_range_start '1999-01' + min_training_periods 36 months). The evaluation window starts before burn-in is complete.

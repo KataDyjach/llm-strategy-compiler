@@ -1,0 +1,3 @@
+code,severity,drives_repair,fields,description
+HORIZON_MISMATCH,WARNING,False,characteristic[Mom. 6m log(Spread)].lag_months; characteristic[Mom. 6m log(Spread)].lookback_months,'Mom. 6m log(Spread)' has lag_months equal to lookback_months (6). This is the signature of the window/lag conflation (a window length recorded as a lag); verify against the paper's stated timing.
+TRAINING_WINDOW_MISMATCH,ERROR,True,evaluation_specification.oos_start_date; data_specification.date_range_start; estimation_specification.min_training_periods,oos_start_date '2002-01' is before the earliest possible OOS date '2003-00' (date_range_start '1999-12' + min_training_periods 36 months). The evaluation window starts before burn-in is complete.

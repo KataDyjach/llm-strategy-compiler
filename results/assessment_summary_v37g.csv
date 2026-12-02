@@ -1,0 +1,126 @@
+field_path,evidence_status,source_quality,source_quality_name,cited_source_types,confidence,retrieved_count,cited_count,evidence_complete,consumed_by_stage2
+characteristic[Bond age],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Bond age].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Bond age].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Bond skewness],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Bond skewness].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Bond skewness].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,3,True,False
+characteristic[Bond volatility],FOUND,4,TABLE,BODY;FOOTNOTE;TABLE,HIGH,71,25,True,False
+characteristic[Bond volatility].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Bond volatility].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,2,True,False
+characteristic[Book leverage],FOUND,4,TABLE,BODY;TABLE,HIGH,71,16,True,False
+characteristic[Book leverage].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Book leverage].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Book-to-price],FOUND,4,TABLE,BODY;TABLE,HIGH,71,17,True,False
+characteristic[Book-to-price].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Book-to-price].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Coupon],FOUND,4,TABLE,BODY;TABLE,HIGH,71,18,True,False
+characteristic[Coupon].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Coupon].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Debt-to-EBITDA],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Debt-to-EBITDA].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Debt-to-EBITDA].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Distance-to-default],FOUND,4,TABLE,BODY;TABLE,HIGH,71,18,True,False
+characteristic[Distance-to-default].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Distance-to-default].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Duration],FOUND,4,TABLE,BODY;FOOTNOTE;TABLE,HIGH,71,30,True,False
+characteristic[Duration].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Duration].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Earnings-to-price],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Earnings-to-price].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Earnings-to-price].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Equity market cap.],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Equity market cap.].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Equity market cap.].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Equity volatility],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Equity volatility].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Equity volatility].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Face value],FOUND,4,TABLE,BODY;TABLE,HIGH,71,18,True,False
+characteristic[Face value].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Face value].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Firm total debt],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Firm total debt].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Firm total debt].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Market leverage],FOUND,4,TABLE,BODY;TABLE,HIGH,71,17,True,False
+characteristic[Market leverage].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Market leverage].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Mom. 6m equity],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Mom. 6m equity].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Mom. 6m equity].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,1,True,False
+characteristic[Mom. 6m industry],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Mom. 6m industry].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Mom. 6m industry].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,1,True,False
+characteristic[Mom. 6m log(Spread)],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Mom. 6m log(Spread)].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Mom. 6m log(Spread)].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,1,True,False
+characteristic[Mom. 6m × ratings],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Mom. 6m × ratings].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Mom. 6m × ratings].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,1,True,False
+characteristic[Mom. 6m],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Mom. 6m].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Mom. 6m].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,1,True,False
+characteristic[Operating leverage],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Operating leverage].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Operating leverage].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Profitability change],FOUND,4,TABLE,BODY;TABLE,HIGH,71,15,True,False
+characteristic[Profitability change].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Profitability change].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,3,True,False
+characteristic[Profitability],FOUND,4,TABLE,BODY;TABLE,HIGH,71,17,True,False
+characteristic[Profitability].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Profitability].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Rating],FOUND,4,TABLE,BODY;FOOTNOTE;TABLE,HIGH,71,22,True,False
+characteristic[Rating].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Rating].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Spread-to-D2D],FOUND,4,TABLE,BODY;FOOTNOTE;TABLE,HIGH,71,20,True,False
+characteristic[Spread-to-D2D].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Spread-to-D2D].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Spread],FOUND,4,TABLE,BODY;FOOTNOTE;TABLE,HIGH,71,32,True,False
+characteristic[Spread].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Spread].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Turnover volatility],FOUND,4,TABLE,BODY;TABLE,HIGH,71,16,True,False
+characteristic[Turnover volatility].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Turnover volatility].lookback_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[VIX beta],FOUND,4,TABLE,BODY;TABLE,HIGH,71,17,True,False
+characteristic[VIX beta].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[VIX beta].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,3,True,False
+characteristic[Value-at-risk],FOUND,4,TABLE,BODY;TABLE,HIGH,71,14,True,False
+characteristic[Value-at-risk].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[Value-at-risk].lookback_months,FOUND,2,BODY,BODY,MEDIUM,71,6,True,False
+characteristic[constant],FOUND,4,TABLE,BODY;FOOTNOTE;TABLE,HIGH,71,12,True,False
+characteristic[constant].lag_months,FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+characteristic[constant].lookback_months,NOT_FOUND,0,INFERENCE,NONE,LOW,71,0,False,False
+data_specification.country_filter,NOT_STATED,0,INFERENCE,NONE,LOW,11,0,False,False
+data_specification.data_source,FOUND,2,BODY,BODY,MEDIUM,70,1,True,False
+data_specification.date_range_end,FOUND,2,BODY,BODY,MEDIUM,17,2,True,True
+data_specification.date_range_start,FOUND,2,BODY,BODY,MEDIUM,16,2,True,True
+data_specification.missing_data_policy,NOT_STATED,0,INFERENCE,NONE,LOW,11,0,False,False
+data_specification.universe_rules,FOUND,0,INFERENCE,NONE,LOW,11,0,False,True
+estimation_specification.convergence_tol,NOT_STATED,0,INFERENCE,NONE,LOW,6,0,False,True
+estimation_specification.covariance_window_months,NOT_STATED,0,INFERENCE,NONE,LOW,6,0,False,False
+estimation_specification.estimation_window,FOUND,2,BODY,BODY,MEDIUM,6,1,True,True
+estimation_specification.factor_mean_spec,NOT_STATED,0,INFERENCE,NONE,LOW,6,0,False,True
+estimation_specification.hyperparameters,NOT_STATED,0,INFERENCE,NONE,LOW,6,0,False,True
+estimation_specification.intercept,FOUND,0,INFERENCE,NONE,LOW,6,0,False,True
+estimation_specification.max_iter,NOT_STATED,0,INFERENCE,NONE,LOW,6,0,False,True
+estimation_specification.min_training_periods,FOUND,0,INFERENCE,NONE,LOW,12,0,False,True
+estimation_specification.model_type,FOUND,2,BODY,BODY,MEDIUM,6,4,True,True
+estimation_specification.n_factors_K,FOUND,0,INFERENCE,NONE,LOW,6,0,False,True
+estimation_specification.strategy_family,FOUND,0,INFERENCE,NONE,LOW,6,0,False,True
+evaluation_specification.benchmark,FOUND,2,BODY,BODY,MEDIUM,6,2,True,True
+evaluation_specification.oos_start_date,FOUND,0,INFERENCE,NONE,LOW,70,0,False,False
+evaluation_specification.oos_window_type,FOUND,0,INFERENCE,NONE,LOW,6,0,False,True
+evaluation_specification.performance_metrics,FOUND,0,INFERENCE,NONE,LOW,6,0,False,True
+evaluation_specification.transaction_cost_bps,FOUND,2,BODY,BODY,MEDIUM,9,3,True,True
+portfolio_construction_specification.formation_type,FOUND,2,BODY,BODY,MEDIUM,8,1,True,True
+portfolio_construction_specification.long_fraction,FOUND,0,INFERENCE,NONE,LOW,8,0,False,True
+portfolio_construction_specification.portfolio_constraints,NOT_STATED,0,INFERENCE,NONE,LOW,8,0,False,True
+portfolio_construction_specification.rebalancing_freq,FOUND,2,BODY,BODY,MEDIUM,8,1,True,True
+portfolio_construction_specification.short_fraction,FOUND,0,INFERENCE,NONE,LOW,8,0,False,True
+portfolio_construction_specification.signal_definition,NOT_STATED,0,INFERENCE,NONE,LOW,8,0,False,True
+portfolio_construction_specification.weighting,FOUND,2,BODY,BODY,MEDIUM,8,2,True,True
+return_construction_specification.hedging_approach,FOUND,2,BODY,BODY,MEDIUM,7,1,True,True
+return_construction_specification.prediction_horizon_months,FOUND,0,INFERENCE,NONE,LOW,7,0,False,True
+return_construction_specification.return_type,FOUND,2,BODY,BODY,MEDIUM,7,1,True,True
+return_construction_specification.scaling_floor,FOUND,2,BODY,BODY,MEDIUM,12,2,True,True
+return_construction_specification.scaling_method,FOUND,2,BODY,BODY,MEDIUM,7,1,True,True
+return_construction_specification.scaling_window_months,NOT_STATED,0,INFERENCE,NONE,LOW,7,0,False,False

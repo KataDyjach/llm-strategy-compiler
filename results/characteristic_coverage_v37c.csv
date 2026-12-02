@@ -1,0 +1,31 @@
+name,representation,lookback_months,lag_months,derived_from,has_formula,status
+Bond age,continuous,,1,,False,complete
+Coupon,continuous,,1,,False,complete
+Face value,continuous,,1,,False,complete
+Book-to-price,continuous,,1,Equity market cap.,True,complete
+Debt-to-EBITDA,continuous,,1,Firm total debt,True,complete
+Duration,continuous,,1,,True,complete
+Mom. 6m equity,continuous,6,2,,True,complete
+Earnings-to-price,continuous,,1,,False,complete
+Equity market cap.,continuous,,1,,False,complete
+Equity volatility,continuous,,1,,False,complete
+Firm total debt,continuous,,1,,False,complete
+Mom. 6m,continuous,6,2,,True,complete
+Mom. 6m industry,continuous,6,2,Mom. 6m,False,complete
+Mom. 6m × ratings,continuous,6,2,Mom. 6m;Rating,True,complete
+Book leverage,continuous,,1,,True,complete
+Market leverage,continuous,,1,,True,complete
+Turnover volatility,continuous,3,1,,True,complete
+Spread,continuous,,1,,True,complete
+Operating leverage,continuous,,1,,True,complete
+Profitability,continuous,,1,,True,complete
+Profitability change,continuous,60,1,Profitability,True,complete
+Rating,ordinal,,1,,True,complete
+Distance-to-default,continuous,,1,,True,complete
+Bond skewness,continuous,60,1,,True,complete
+Mom. 6m log(Spread),continuous,6,6,Spread,True,complete
+Spread-to-D2D,continuous,,1,Spread;Distance-to-default,True,complete
+Bond volatility,continuous,24,1,,True,complete
+Value-at-risk,continuous,36,1,,True,complete
+VIX beta,continuous,60,1,,True,complete
+Constant,constant,,0,,False,complete

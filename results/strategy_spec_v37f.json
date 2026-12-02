@@ -1,0 +1,544 @@
+{
+  "strategy_name": "IPCA Corporate Bond Factor Model",
+  "source_paper": "Kelly, B., Palhares, D., and Pruitt, S. (2023). Modeling Corporate Bond Returns. Journal of Finance, 78(4).",
+  "document_metadata": {
+    "title": "Modeling Corporate Bond Returns",
+    "authors": [
+      "Kelly, B.",
+      "Palhares, D.",
+      "Pruitt, S."
+    ],
+    "year": 2023,
+    "doi": "10.1111/jofi.13233"
+  },
+  "extraction_notes": "UNMAPPED: The paper also studies a tangency portfolio strategy (mean-variance efficient portfolio of IPCA factors) in addition to the quintile spread portfolio. The tangency portfolio uses an expanding history of IPCA factor returns to estimate the covariance matrix and means (chunk 042). The portfolio_construction_specification captures only the quintile spread strategy as the primary described strategy. UNMAPPED: The paper applies exponential weight smoothing to reduce turnover: w̃_t = (1-γ)w_t + γw̃_{t-1}, with γ tested from 0 to 0.9 (chunk 122). UNMAPPED: DtS scaling formula is r_{i,t+1} = r̃_{i,t+1} / max(DtS_{i,t}, 0.25) where DtS = duration × spread (chunk 057). UNMAPPED: The paper also constructs characteristic-managed portfolios (x_t) as test assets, and 25 size/maturity-sorted portfolios and 28 industry portfolios following FF 1997 30-industry classification (chunk 058). UNMAPPED: For the comparative analysis (Tables V and VI), the evaluation period is restricted to July 2004 to December 2019 (chunk 100). UNMAPPED: The instrument vector z_{i,t} includes a constant as the 30th element (chunk 020), making the total number of characteristics 30 (29 bond/firm characteristics + 1 constant), consistent with chunk 133 which mentions '30 characteristics'. UNMAPPED: Net portfolio returns calculated as r_{p,t+1} = Σ_i w_{i,t} r_{i,t+1} - 19bps × Σ_i |w_{i,t} - w_{i,t-1}| (chunk 120). NOTE: The oos_start_date of 2002-04 is derived from '36 months after January 1999' as stated in chunk 084; this is an arithmetic derivation from an explicitly stated rule, not a directly stated date. NOTE: Profitability change lookback of 60 months is inferred from truncated text 'Profitability change is the fiv[e-year change]' in chunk 182; confidence is MEDIUM. [Agentic iter 1 updated: data_specification.data_source: None → 'Bank of America High Yield (H0A0) and Investment Grade (C0A0) Indices'; char[Mom. 6m equity].lag_months: 1 → 2; char[Mom. 6m].lag_months: 1 → 2; char[Mom. 6m industry].lag_months: 1 → 2; char[Mom. 6m × ratings].lag_months: 1 → 2; char[Bond skewness].lookback_months: None → 60; char[Bond volatility].lookback_months: None → 24; char[Value-at-risk].lookback_months: None → 36; char[VIX beta].lookback_months: None → 60.] [Agentic iter 2 updated: char[Mom. 6m log(Spread)].lag_months: 1 → 6.] [Char pass filled 21 field(s) across 29 focused call(s).]",
+  "data_specification": {
+    "data_source": "Bank of America High Yield (H0A0) and Investment Grade (C0A0) Indices",
+    "missing_data_policy": null,
+    "country_filter": null,
+    "date_range_start": "1999-01",
+    "date_range_end": "2020-12",
+    "universe_rules": [
+      "discard bond-month observations with OAS less than 50 bps at the beginning of the period",
+      "discard bond-month observations with OAS greater than 2000 bps at the beginning of the period"
+    ]
+  },
+  "characteristic_specification": {
+    "characteristics": [
+      {
+        "name": "Bond age",
+        "representation": "continuous",
+        "encoding_notes": "Lag defaulted to 1 from model time subscripts (z_{i,t} predicts r_{i,t+1})",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "1. Bond age-Israel, Palhares, and Richardson (2018)"
+      },
+      {
+        "name": "Coupon",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "2. Coupon-Chung, Wang, and Wu (2019)"
+      },
+      {
+        "name": "Face value",
+        "representation": "continuous",
+        "encoding_notes": "Total face value of issue; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "3. Face value-Israel, Palhares, and Richardson (2018)"
+      },
+      {
+        "name": "Book-to-price",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": [
+          "Equity market cap."
+        ],
+        "transformation": "rank",
+        "formula": "(shareholders' equity + preferred stock) / equity market capitalization",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "4. Book-to-price-Bartram, Grinblatt, and Nozawa (2020)"
+      },
+      {
+        "name": "Debt-to-EBITDA",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": [
+          "Firm total debt"
+        ],
+        "transformation": "rank",
+        "formula": "total debt / EBITDA",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "5. Debt-to-EBITDA"
+      },
+      {
+        "name": "Duration",
+        "representation": "continuous",
+        "encoding_notes": "Spread duration; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "the derivative of the bond value to the credit spread divided by the bond value, calculated by the data vendor's proprietary pricing model",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "6. Duration-Israel, Palhares, and Richardson (2018)"
+      },
+      {
+        "name": "Mom. 6m equity",
+        "representation": "continuous",
+        "encoding_notes": "6-month equity return momentum; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "6-2 momentum of the firm's stock returns",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 6,
+        "lag_months": 2,
+        "confidence": "HIGH",
+        "evidence_snippet": "7. Mom. 6m equity-Gebhardt, Hvidkjaer, and Swaminathan (2005b)"
+      },
+      {
+        "name": "Earnings-to-price",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "8. Earnings-to-price-Correia, Richardson, and Tuna (2012)"
+      },
+      {
+        "name": "Equity market cap.",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "9. Equity market cap.-Choi and Kim (2018)"
+      },
+      {
+        "name": "Equity volatility",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "10. Equity volatility-Campbell and Taksler (2003)"
+      },
+      {
+        "name": "Firm total debt",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "11. Firm total debt"
+      },
+      {
+        "name": "Mom. 6m",
+        "representation": "continuous",
+        "encoding_notes": "6-month bond return momentum; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "6-2 momentum of bond returns",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 6,
+        "lag_months": 2,
+        "confidence": "HIGH",
+        "evidence_snippet": "12. Mom. 6m-Gebhardt, Hvidkjaer, and Swaminathan (2005b)"
+      },
+      {
+        "name": "Mom. 6m industry",
+        "representation": "continuous",
+        "encoding_notes": "6-month industry-level bond return momentum; lag derived from model time subscripts",
+        "derived_from": [
+          "Mom. 6m"
+        ],
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 6,
+        "lag_months": 2,
+        "confidence": "HIGH",
+        "evidence_snippet": "13. Mom. 6m industry-Jorion and Zhang (2009)"
+      },
+      {
+        "name": "Mom. 6m × ratings",
+        "representation": "continuous",
+        "encoding_notes": "Interaction of 6-month bond momentum and credit rating; lag derived from model time subscripts",
+        "derived_from": [
+          "Mom. 6m",
+          "Rating"
+        ],
+        "transformation": "rank",
+        "formula": "Mom. 6m × Rating",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 6,
+        "lag_months": 2,
+        "confidence": "HIGH",
+        "evidence_snippet": "14. Mom. 6m × ratings-Avramov et al. (2007)"
+      },
+      {
+        "name": "Book leverage",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "(shareholder's equity + long-/short-term debt + minority interest - cash - inventories) / (shareholder's equity - preferred stock)",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "15. Book leverage-Asness, Frazzini, and Pedersen (2019)"
+      },
+      {
+        "name": "Market leverage",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "(market cap + long-/short-term debt + minority interest + preferred stock - cash - inventories) / market cap",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "16. Market leverage-Asness, Frazzini, and Pedersen (2019)"
+      },
+      {
+        "name": "Turnover volatility",
+        "representation": "continuous",
+        "encoding_notes": "Quarterly standard deviation of sales divided by assets; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "quarterly std(sales / assets)",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 3,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "Turnover volatility is the quarterly standard deviation of sales divided by assets."
+      },
+      {
+        "name": "Spread",
+        "representation": "continuous",
+        "encoding_notes": "Option-adjusted spread (OAS); lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "option-adjusted spread of the bond",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "18. Spread-Israel, Palhares, and Richardson (2018)"
+      },
+      {
+        "name": "Operating leverage",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "(sales - EBITDA) / EBITDA",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "Operating leverage is sales minus EBITDA, divided by EBITDA."
+      },
+      {
+        "name": "Profitability",
+        "representation": "continuous",
+        "encoding_notes": "Sales minus COGS divided by assets for nonfinancials; different formula for financials; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "(sales - COGS) / assets [nonfinancials]; (sales - total expenses + depreciation) / (equity - preferred stock) [financials]",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "20. Profitability-Choi and Kim (2018)"
+      },
+      {
+        "name": "Profitability change",
+        "representation": "continuous",
+        "encoding_notes": "Five-year change in profitability (text truncated but implies 5-year window); lag derived from model time subscripts",
+        "derived_from": [
+          "Profitability"
+        ],
+        "transformation": "change",
+        "formula": "five-year change in profitability",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 60,
+        "lag_months": 1,
+        "confidence": "MEDIUM",
+        "evidence_snippet": "21. Profitability change-Asness, Frazzini, and Pedersen (2019)"
+      },
+      {
+        "name": "Rating",
+        "representation": "ordinal",
+        "encoding_notes": "Credit rating; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "a number from 1 to 22, where 1 is S&P AAA and 22 is already in default",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "22. Rating"
+      },
+      {
+        "name": "Distance-to-default",
+        "representation": "continuous",
+        "encoding_notes": "Also referred to as D2D; Merton-model based; lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": null,
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "23. Distance-to-default-Israel, Palhares, and Richardson (2018)"
+      },
+      {
+        "name": "Bond skewness",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "bond return skewness over the past 60 months",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 60,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "24. Bond skewness-Bai, Bali, and Wen (2019)"
+      },
+      {
+        "name": "Mom. 6m log(Spread)",
+        "representation": "continuous",
+        "encoding_notes": "6-month momentum of log(OAS); lag derived from model time subscripts",
+        "derived_from": [
+          "Spread"
+        ],
+        "transformation": "rank",
+        "formula": "log(Spread_{t-6}) - log(Spread_{t})",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 6,
+        "lag_months": 6,
+        "confidence": "HIGH",
+        "evidence_snippet": "25. Mom. 6m log(Spread)-Israel, Palhares, and Richardson (2018)"
+      },
+      {
+        "name": "Spread-to-D2D",
+        "representation": "continuous",
+        "encoding_notes": "Spread divided by (a transform of) distance-to-default; lag derived from model time subscripts",
+        "derived_from": [
+          "Spread",
+          "Distance-to-default"
+        ],
+        "transformation": "rank",
+        "formula": "OAS / (1 - N(D2D))",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": null,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "26. Spread-to-D2D-Correia, Richardson, and Tuna (2012)"
+      },
+      {
+        "name": "Bond volatility",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "bond return volatility over the past 24 months",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 24,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "27. Bond volatility-Bai, Bali, and Wen (2019)"
+      },
+      {
+        "name": "Value-at-risk",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "second lowest credit excess return over the past 36 months, with a minimum of 24 months",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 36,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "28. Value-at-risk-Bai, Bali, and Wen (2019)"
+      },
+      {
+        "name": "VIX beta",
+        "representation": "continuous",
+        "encoding_notes": "Lag derived from model time subscripts",
+        "derived_from": null,
+        "transformation": "rank",
+        "formula": "sum of coefficients on current and lagged VIX in a regression of bond returns on Mkt-RF, HML, SMB, DEF, TERM, VIX, and lagged VIX, run over the past 60 months",
+        "scale": "cross-sectional rank standardization: rank/(N+1) - 0.5",
+        "scale_type": "rank_normalized_half",
+        "lookback_months": 60,
+        "lag_months": 1,
+        "confidence": "HIGH",
+        "evidence_snippet": "29. VIX beta-Chung, Wang, and Wu (2019)"
+      },
+      {
+        "name": "constant",
+        "representation": "constant",
+        "encoding_notes": "Intercept term included in the instrument vector z_{i,t}; fixed value of 1 for all bonds at all times",
+        "derived_from": null,
+        "transformation": null,
+        "formula": null,
+        "scale": "none",
+        "scale_type": "none",
+        "lookback_months": null,
+        "lag_months": 0,
+        "confidence": "HIGH",
+        "evidence_snippet": "The L × 1 instrument vector z_{i,t} (which includes a constant)."
+      }
+    ]
+  },
+  "estimation_specification": {
+    "model_type": "IPCA",
+    "strategy_family": "latent_factor",
+    "n_factors_K": 5,
+    "intercept": false,
+    "convergence_tol": null,
+    "max_iter": null,
+    "estimation_window": "expanding",
+    "min_training_periods": 36,
+    "covariance_window_months": null,
+    "hyperparameters": null,
+    "factor_mean_spec": null
+  },
+  "return_construction_specification": {
+    "return_type": "credit_excess_return",
+    "scaling_method": "DtS_scaling",
+    "scaling_window_months": null,
+    "scaling_floor": 0.25,
+    "hedging_approach": "duration_matched_interest_rate_hedge",
+    "prediction_horizon_months": 1
+  },
+  "portfolio_construction_specification": {
+    "signal_definition": null,
+    "formation_type": "quintile_spread",
+    "long_fraction": 0.2,
+    "short_fraction": 0.2,
+    "rebalancing_freq": "monthly",
+    "weighting": "equal",
+    "portfolio_constraints": null
+  },
+  "evaluation_specification": {
+    "oos_start_date": "2002-04",
+    "oos_window_type": "expanding",
+    "performance_metrics": [
+      {
+        "name": "OOS_total_R2",
+        "metric_type": "prediction_accuracy"
+      },
+      {
+        "name": "IS_total_R2",
+        "metric_type": "prediction_accuracy"
+      },
+      {
+        "name": "OOS_time_series_R2",
+        "metric_type": "prediction_accuracy"
+      },
+      {
+        "name": "IS_time_series_R2",
+        "metric_type": "prediction_accuracy"
+      },
+      {
+        "name": "OOS_cross_section_R2",
+        "metric_type": "prediction_accuracy"
+      },
+      {
+        "name": "IS_cross_section_R2",
+        "metric_type": "prediction_accuracy"
+      },
+      {
+        "name": "OOS_relative_pricing_error",
+        "metric_type": "pricing"
+      },
+      {
+        "name": "IS_relative_pricing_error",
+        "metric_type": "pricing"
+      },
+      {
+        "name": "gross_sharpe_ratio",
+        "metric_type": "portfolio_performance"
+      },
+      {
+        "name": "net_sharpe_ratio",
+        "metric_type": "portfolio_performance"
+      }
+    ],
+    "transaction_cost_bps": 19.0,
+    "benchmark": "zero"
+  }
+}

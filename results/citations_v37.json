@@ -1,0 +1,333 @@
+{
+  "document_metadata.doi": [
+    "chunk 154"
+  ],
+  "data_specification.date_range_start": [
+    "chunk 076"
+  ],
+  "data_specification.date_range_end": [
+    "chunk 076"
+  ],
+  "data_specification.universe_rules": [
+    "chunk 059"
+  ],
+  "characteristic_specification.characteristics[0].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[1].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[2].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[3].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[4].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[5].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[6].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[7].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[8].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[9].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[10].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[11].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[12].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[13].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[14].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[15].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[16].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[17].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[18].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[19].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[20].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[21].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[22].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[23].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[24].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[25].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[26].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[27].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[28].evidence_snippet": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[29].evidence_snippet": [
+    "chunk 020"
+  ],
+  "characteristic[Turnover volatility].formula": [
+    "chunk 182"
+  ],
+  "characteristic[Operating leverage].formula": [
+    "chunk 182"
+  ],
+  "characteristic[Profitability].formula": [
+    "chunk 182"
+  ],
+  "characteristic[Profitability change].lookback_months": [
+    "chunk 182"
+  ],
+  "characteristic_specification.characteristics[0].scale_type": [
+    "chunk 133"
+  ],
+  "estimation_specification.model_type": [
+    "chunk 020"
+  ],
+  "estimation_specification.n_factors_K": [
+    "chunk 090"
+  ],
+  "estimation_specification.intercept": [
+    "chunk 090"
+  ],
+  "estimation_specification.estimation_window": [
+    "chunk 091"
+  ],
+  "estimation_specification.min_training_periods": [
+    "chunk 084"
+  ],
+  "return_construction_specification.return_type": [
+    "chunk 059"
+  ],
+  "return_construction_specification.scaling_method": [
+    "chunk 057"
+  ],
+  "return_construction_specification.scaling_floor": [
+    "chunk 057"
+  ],
+  "return_construction_specification.hedging_approach": [
+    "chunk 059"
+  ],
+  "portfolio_construction_specification.formation_type": [
+    "chunk 042"
+  ],
+  "portfolio_construction_specification.long_fraction": [
+    "chunk 042"
+  ],
+  "portfolio_construction_specification.short_fraction": [
+    "chunk 042"
+  ],
+  "portfolio_construction_specification.rebalancing_freq": [
+    "chunk 042"
+  ],
+  "portfolio_construction_specification.weighting": [
+    "chunk 042"
+  ],
+  "evaluation_specification.oos_window_type": [
+    "chunk 091"
+  ],
+  "evaluation_specification.transaction_cost_bps": [
+    "chunk 122"
+  ],
+  "evaluation_specification.benchmark": [
+    "chunk 036"
+  ],
+  "evaluation_specification.performance_metrics": [
+    "chunk 076",
+    "chunk 084",
+    "chunk 122"
+  ],
+  "data_source": [
+    "\u00a7A. Returns"
+  ],
+  "characteristics.Mom. 6m equity.lag_months": [
+    "\u00a7Appendix A: Characteristics Description"
+  ],
+  "characteristics.Mom. 6m.lag_months": [
+    "\u00a7Appendix A: Characteristics Description"
+  ],
+  "characteristics.Mom. 6m industry.lag_months": [
+    "\u00a7Appendix A: Characteristics Description"
+  ],
+  "characteristics.Mom. 6m \u00d7 ratings.lag_months": [
+    "\u00a7Appendix A: Characteristics Description"
+  ],
+  "characteristics.Mom. 6m log(Spread).lag_months": [
+    "\u00a7Appendix A: Characteristics Description"
+  ],
+  "characteristics.Bond skewness.lookback_months": [
+    "\u00a7Table AI Characteristics"
+  ],
+  "characteristics.Bond volatility.lookback_months": [
+    "\u00a7Table AI Characteristics"
+  ],
+  "characteristics.Value-at-risk.lookback_months": [
+    "\u00a7Table AI Characteristics"
+  ],
+  "characteristics.VIX beta.lookback_months": [
+    "\u00a7Table AI Characteristics"
+  ],
+  "oos_start_date": [
+    "\u00a7IPCA Out-of-Sample Performance"
+  ],
+  "characteristics.Turnover volatility.lookback_months": [
+    "\u00a7Table AI Characteristics"
+  ],
+  "characteristic[Bond age].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Coupon].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Face value].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Face value].transformation": [],
+  "characteristic[Face value].lookback_months": [],
+  "characteristic[Face value].derived_from": [],
+  "characteristic[Book-to-price].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Book-to-price].transformation": [
+    "chunk 062"
+  ],
+  "characteristic[Book-to-price].derived_from": [
+    "chunk 180"
+  ],
+  "characteristic[Debt-to-EBITDA].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Debt-to-EBITDA].derived_from": [
+    "chunk 180"
+  ],
+  "characteristic[Duration].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Mom. 6m equity].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Earnings-to-price].transformation": [
+    "chunk 183"
+  ],
+  "characteristic[Mom. 6m].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Mom. 6m].transformation": [
+    "chunk 062"
+  ],
+  "characteristic[Mom. 6m industry].transformation": [
+    "chunk 180"
+  ],
+  "characteristic[Mom. 6m industry].derived_from": [
+    "chunk 180"
+  ],
+  "characteristic[Mom. 6m \u00d7 ratings].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Book leverage].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Book leverage].transformation": [
+    "chunk 062"
+  ],
+  "characteristic[Market leverage].formula": [
+    "chunk 181",
+    "chunk 185"
+  ],
+  "characteristic[Market leverage].derived_from": [
+    "chunk 181",
+    "chunk 185"
+  ],
+  "characteristic[Turnover volatility].transformation": [
+    "chunk 185"
+  ],
+  "characteristic[Turnover volatility].derived_from": [
+    "chunk 185"
+  ],
+  "characteristic[Spread].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Operating leverage].transformation": [
+    "chunk 185"
+  ],
+  "characteristic[Operating leverage].lookback_months": [
+    "chunk 185"
+  ],
+  "characteristic[Operating leverage].derived_from": [
+    "chunk 185"
+  ],
+  "characteristic[Profitability].definition": [
+    "chunk 185"
+  ],
+  "characteristic[Profitability change].formula": [
+    "chunk 185"
+  ],
+  "characteristic[Rating].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Rating].transformation": [
+    "chunk 180"
+  ],
+  "characteristic[Distance-to-default].formula": [
+    "chunk 185"
+  ],
+  "characteristic[Distance-to-default].transformation": [
+    "chunk 074"
+  ],
+  "characteristic[Bond skewness].formula": [
+    "chunk 185"
+  ],
+  "characteristic[Mom. 6m log(Spread)].formula": [
+    "chunk 180"
+  ],
+  "characteristic[Spread-to-D2D].formula": [
+    "chunk 185"
+  ],
+  "characteristic[Bond volatility].formula": [
+    "chunk 185"
+  ],
+  "characteristic[Value-at-risk].formula": [
+    "chunk 185"
+  ],
+  "characteristic[VIX beta].formula": [
+    "chunk 186"
+  ],
+  "characteristic[VIX beta].transformation": [
+    "chunk 074"
+  ]
+}

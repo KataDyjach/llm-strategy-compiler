@@ -1,0 +1,11 @@
+{
+ "outcome": "crashed",
+ "check": "execution",
+ "message": "Traceback (most recent call last):\n  File \"/work/module.py\", line 35, in <module>\n    ok &= exists.isin(base + m)\nValueError: operands could not be broadcast together with shapes (1859546,) (582640,) (1859546,)",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/work/module.py\", line 35, in <module>\n    ok &= exists.isin(base + m)\nValueError: operands could not be broadcast together with shapes (1859546,) (582640,) (1859546,)",
+  "seconds": 2.9
+ }
+}

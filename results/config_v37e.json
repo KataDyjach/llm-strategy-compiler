@@ -1,0 +1,40 @@
+{
+  "pipeline_version": "v37e",
+  "model": "claude-sonnet-4-6",
+  "retrieval_mode": "hybrid_rrf",
+  "retrieval_top_k": 10,
+  "dense_model": "BAAI/bge-base-en-v1.5",
+  "reranker_model": null,
+  "reranker_candidates": null,
+  "rrf_k": 60,
+  "chunker_tokenizer": "BAAI/bge-small-en-v1.5",
+  "chunker_max_tokens": 256,
+  "agentic_enabled": true,
+  "agentic_max_iter": 3,
+  "table_notes_association": true,
+  "char_pass": true,
+  "char_pass_fields_filled": 23,
+  "pdf": "kpp_combined.pdf",
+  "schema_version": "v37e",
+  "environment": {
+    "pdf_sha256": "c485e44ee0e70ae7b3f4c8dae1cd5e235e7ca724341c2366785d99188a6335b7",
+    "chunks_cache_file": "kpp_combined.pdf.chunks.json",
+    "chunks_cache_sha256": "275ee7b72edb12cb5b9fb90b8430fe9ed6fccd71ce674e61058bda40e408b325",
+    "chunks_cache_version": "v2",
+    "git_commit": "6cbf6ade059005e80bd8605231d96a93ff485563",
+    "git_dirty": true,
+    "python_version": "3.12.3",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit",
+    "library_versions": {
+      "docling": "2.110.0",
+      "docling-core": "2.86.0",
+      "anthropic": "0.116.0",
+      "chromadb": "1.5.9",
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "5.6.0",
+      "transformers": "5.8.1",
+      "pydantic": "2.13.4",
+      "numpy": "2.2.6"
+    }
+  }
+}

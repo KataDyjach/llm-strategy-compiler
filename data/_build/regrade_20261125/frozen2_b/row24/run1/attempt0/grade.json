@@ -1,0 +1,26 @@
+{
+ "bond_months_in_oracle_column": 1261235,
+ "oracle_non_missing": 943406,
+ "result_rows": 1859498,
+ "differ": 0,
+ "differ_value": 0,
+ "missing_in_result_where_oracle_has_value": 0,
+ "value_in_result_where_oracle_missing": 0,
+ "share_within_tolerance": 1.0,
+ "coverage_ratio": 1.0,
+ "median_relative_deviation_where_differ": 0.0,
+ "spearman_within_month_median": 1.0,
+ "first_months_differing": [],
+ "months_differing": 0,
+ "max_differ": 1261,
+ "passes_at_99": true,
+ "passes_at_127": true,
+ "outcome": "equivalent",
+ "check": null,
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 0,
+  "stderr_tail": "/work/module.py:44: RuntimeWarning: Mean of empty slice\n  mean = np.nanmean(win, axis=2)\n/work/module.py:48: RuntimeWarning: Mean of empty slice\n  ms = np.nanmean(win ** 2, axis=2)",
+  "seconds": 36.9
+ }
+}

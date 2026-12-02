@@ -1,0 +1,11 @@
+{
+ "outcome": "crashed",
+ "check": "execution",
+ "message": "Traceback (most recent call last):\n  File \"/work/module.py\", line 52, in <module>\n    ok = (m.ls.isna() | (m.ls <= m.dd)) & (m.le.isna() | (m.le >= m.dd))\n                                           ^^^^^^^^^\nAttributeError: 'function' object has no attribute 'isna'",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/work/module.py\", line 52, in <module>\n    ok = (m.ls.isna() | (m.ls <= m.dd)) & (m.le.isna() | (m.le >= m.dd))\n                                           ^^^^^^^^^\nAttributeError: 'function' object has no attribute 'isna'",
+  "seconds": 1.7
+ }
+}

@@ -1,6 +1,6 @@
 """Builds Appendix B (supplementary results of the optimisation stage) for eleven repetitions from the saved reports.
 
-Reads data/_build/stage3_eleven_20261202/report.json and later_report.json, data/_build/stage3_all_six_20261201/
+Reads data/_build/stage3_eleven_20261202/report.json and later_report.json, data/_build/stage3_eleven_20261202/
 settings_changed.json, tangency_surface.json and all_eleven_summary.json. Stops if a report is missing.
 Writes output/pdf/dissertation_stage3_2026-12-01/source/app_stage3_details_eleven.tex and makes main.tex read it
 (a copy of main.tex as it was is kept in data/_build/ch4_backup_20261202/).
@@ -15,9 +15,9 @@ B = ROOT / "data/_build"
 SRC = ROOT / "output/pdf/dissertation_stage3_2026-12-01/source"
 rep = json.loads((B / "stage3_eleven_20261202/report.json").read_text())
 later = json.loads((B / "stage3_eleven_20261202/later_report.json").read_text())
-changed = json.loads((B / "stage3_all_six_20261201/settings_changed.json").read_text())
-surface = json.loads((B / "stage3_all_six_20261201/tangency_surface.json").read_text())
-eleven = json.loads((B / "stage3_all_six_20261201/all_eleven_summary.json").read_text())
+changed = json.loads((B / "stage3_eleven_20261202/settings_changed.json").read_text())
+surface = json.loads((B / "stage3_eleven_20261202/tangency_surface.json").read_text())
+eleven = json.loads((B / "stage3_eleven_20261202/all_eleven_summary.json").read_text())
 f3 = lambda x: f"{x:.3f}".replace("-", "$-$")
 pc = lambda x: f"{100 * x:.1f}"
 M = ("random search", "TPE", "Sharpe-only Claude", "expanded-feedback Claude")

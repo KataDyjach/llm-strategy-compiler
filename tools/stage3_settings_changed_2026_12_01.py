@@ -6,7 +6,7 @@ every continuation trial with a valid configuration, counts the settings that di
   (b) the configuration of the previous trial.
 Reports, by portfolio and method, the mean count and the shares of trials with 0, 1, 2 and 3 or more changed settings.
 A portfolio has nine (tangency) or ten (spread) settings. No model call.
-Writes data/_build/stage3_all_six_20261201/settings_changed.json.
+Writes data/_build/stage3_eleven_20261202/settings_changed.json.
 Run from the project root:  python3 tools/stage3_settings_changed_2026_12_01.py
 """
 import json
@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "results/stage3/feedback_live_journaled_20261128"
-OUT = ROOT / "data/_build/stage3_all_six_20261201/settings_changed.json"
+OUT = ROOT / "data/_build/stage3_eleven_20261202/settings_changed.json"
 FILES = {"scalar.json": "Sharpe-only Claude", "tpe_llm_start.json": "TPE", "tpe_random_start.json": "TPE",
          "random_llm_start.json": "random search", "random.json": "random search"}
 

@@ -1,6 +1,10 @@
 # Using LLMs to Extract, Implement, and Optimise Trading Strategies
 
-Code and aggregate results of an MSc Computing individual project (Imperial College London, 2026). The project is a case study of one published corporate bond factor model: the conditional factor model of Kelly, Palhares and Pruitt (2023), "Modeling Corporate Bond Returns", *Journal of Finance* (hereafter KPP). KPP estimate an instrumented principal component analysis (IPCA) model with 29 bond and issuer characteristics and derive two trading strategies from it: a spread portfolio (long the highest-quintile and short the lowest-quintile expected returns) and a tangency portfolio of the factors.
+Can a large language model read a published trading strategy, implement it and improve it? This project tests that from end to end on one published corporate bond factor model: the conditional factor model of Kelly, Palhares and Pruitt (2023), "Modeling Corporate Bond Returns", *Journal of Finance* (hereafter KPP). The model extracts the strategy's specification from the paper, writes the code that builds it, and searches over its settings; every stage is measured against a reference implementation of KPP built for this project.
+
+MSc Computing dissertation project, Imperial College London, 2026.
+
+KPP estimate an instrumented principal component analysis (IPCA) model with 29 bond and issuer characteristics and derive two trading strategies from it: a spread portfolio (long the highest-quintile and short the lowest-quintile expected returns) and a tangency portfolio of the factors.
 
 The authors' MATLAB replication code, on which the reference pipeline's implementation choices rest, is distributed by the authors at:
 https://www.dropbox.com/scl/fo/0na6wktek6ydredni1697/APpJBFtYGIrQt_rds6vbk1w?rlkey=j7kyimwnmzs62pzlsv0hus8av&e=1&dl=0
@@ -37,15 +41,17 @@ llm_pipeline/
   stage3_search/      optimisation: v46 search runner, bond evaluator, feedback variants, later-period evaluation
 tests/                test suite; tests/NO_DATA_TESTS.txt lists the test files that run without licensed data
 tools/                only the scripts that produce a table, figure or number reported in the dissertation,
-                      two modules imported by the code, the script that built this repository, and the check that
-                      the comment clean-up left the code unchanged (check_syntax_tree_unchanged.py and its
-                      recorded fingerprints)
+                      two modules imported by the code, the script that built this repository, and
+                      check_syntax_tree_unchanged.py (see the note at the end)
 data/                 README.md (the licensed data needed and where each file goes) and data/_build/ (aggregate
-                      optimisation results: tables, figures and JSON summaries)
-results/              aggregate results: reference pipeline summary and monthly portfolio returns, code generation
-                      outcomes and performance summaries, optimisation search records and later-period evaluations
+                      optimisation results: tables, figures and JSON summaries; regrade_20261125/: the code
+                      generation programs regraded against the reference pipeline, with their grades)
+results/              extraction: the nine runs (full record, specification, settings, assessments) and their consensus
+                      specification; reference pipeline summary and monthly portfolio returns; code generation
+                      outcome table and the programs written by the model (results/stage2/l1 to l4);
+                      optimisation search records and later-period evaluations
 output/.../analysis_evidence/stage3_evidence.json   index of the optimisation search records (read by a tools/ script)
-supplementary/        supplementary results (the report may not have appendices), task texts at both levels
+supplementary/        supplementary results and the task texts at both levels
 MANIFEST.txt          every file in the repository with the reason it is included
 ```
 
@@ -73,7 +79,7 @@ The extraction stage needs the heavier packages listed in `requirements.txt` (do
 python -m pytest -q -p no:cacheprovider -m "not integration and not system" $(grep -v '^#' tests/NO_DATA_TESTS.txt)
 ```
 
-These 76 test files passed (1,312 tests) on the repository as published, without any file under `data/` except `data/_build/`. The other 81 test files fail, error or are skipped here; most of them read the licensed data, the built characteristic files or project records that are not published (see below).
+These 75 test files passed (1,301 tests) on the repository as published, without any file under `data/` except `data/_build/`. The other 81 test files fail, error or are skipped here; most of them read the licensed data, the built characteristic files or project records that are not published (see below).
 
 ## Licensed data
 
@@ -98,52 +104,24 @@ All commands run from the repository root.
 | Optimisation: later-period check against the reference pipeline's monthly returns | `python tools/stage3_later_vs_reference_2026_12_02.py` | Yes |
 | Optimisation: supplementary tables (`supplementary/app_stage3_details_eleven.tex`) | `mkdir -p output/pdf/dissertation_stage3_2026-12-01/source && : > output/pdf/dissertation_stage3_2026-12-01/source/main.tex && python tools/make_app_stage3_eleven_2026_12_02.py` (the script also edits the dissertation's main file, so an empty one is put in its place) | Yes |
 | Extraction results section | `python tools/make_results_tex_2026_11_18.py` | No: it checks every quoted number against the project's working records and the paper, which are not published |
-| Code generation figures (outcomes, performance) | `python tools/make_results_figures_2026_11_17.py` | No: it reads per-task grading records that are not published |
+| Code generation figures (outcomes, performance) | `python tools/make_results_figures_2026_11_17.py` | No: it reads per-round performance summaries and recount files that are not in this repository |
 
-The five optimisation commands were rerun on a copy of this repository before publication and reproduced the published files byte for byte.
+The five optimisation commands were rerun on a copy of this repository before publication and reproduced the published files, apart from the creation-date field inside the two figure PDFs and one paragraph of `supplementary/app_stage3_details_eleven.tex` (on the shrinkage covariance estimator of Ledoit and Wolf), which was added by hand and is not written by the script.
 
 The optimisation searches themselves (`llm_pipeline/stage3_search/v46/runner.py`) and the code generation runs call the Anthropic API and need the licensed data; their saved aggregate records are in `results/`.
-
-## Comments, docstrings and archived fingerprints
-
-Before publication the comments, docstrings and README text of the code were rewritten to state what the code does,
-without project-management labels, dates of changes or change histories. No statement of code was changed: for every
-edited Python file the syntax tree with docstrings removed is identical before and after. To check it:
-
-```sh
-python tools/check_syntax_tree_unchanged.py check . tools/syntax_tree_fingerprints_before_cleanup.json
-```
-
-Consequences of the clean-up:
-
-- **Archived fingerprints refer to the working revision before the clean-up.** The optimisation records store the
-  SHA-256 of the source files that ran (`results/stage3/feedback_live_journaled_20261128/rep_*/*/*/manifest.json`,
-  `results/stage3/claude_opening_runs_1_6_heldout/*.json`, `results/stage3/later_period_by_repetition/*/*.json`).
-  Eleven of the files they name were cleaned, so their current bytes no longer match those fingerprints:
-  `llm_pipeline/stage3_search/evaluator/search.py`; `feedback_pilot/calls.py`, `claude_six_heldout.py`,
-  `new_prompt.py`, `run.py`, `table.py`; `later/all_repetitions.py`, `later/selection.py`;
-  `v46/evaluator_synthetic.py`, `v46/prompt_contract.py`, `v46/runner.py` (all under `llm_pipeline/stage3_search/`).
-  Their syntax trees are the ones recorded in `tools/syntax_tree_fingerprints_before_cleanup.json`. A command that
-  resumes or extends an archived search compares these fingerprints and stops; the published results and the five
-  optimisation commands above do not depend on them (rerun after the clean-up: identical output files, apart from the
-  creation-date field inside the two figure PDFs). The code-generation records of the working folder (not published)
-  fingerprint `llm_pipeline/stage2_codegen/` and `reference_pipeline/kpp_metrics.py` in the same way.
-- **Four files keep their comments unchanged**, because the code depends on their exact bytes:
-  `reference_pipeline/pipeline.py` and `reference_pipeline/utils.py` (pinned by `REFERENCE_SHA256` in
-  `llm_pipeline/stage3_search/evaluator/config.py` and checked by `validate_reference.py` and the evaluator tests), and
-  `llm_pipeline/stage3_search/evaluator/config.py` and `portfolio.py` (their bytes name the evaluator's result cache).
-- The `--help` text of `feedback_pilot/run.py` and `later/all_repetitions.py`, which prints the module docstring,
-  reads differently.
-- Rerunning `tools/make_submission_repo_2026_12_02.py` copies the files again from the working folder and would bring
-  back the comments as they were there.
 
 ## What is not included, and why
 
 - **Licensed data** (`data/`): WRDS (CRSP, Compustat, Mergent FISD), TRACE-derived panels, ICE index information. Any file with bond-level or firm-level rows, including built characteristic files and per-bond outputs, is left out for the same reason.
 - **Papers** (`papers/`): copyrighted.
 - **Model requests and replies** of the optimisation searches (`requests/`, `replies/`, `intents/`, `dispatch_journal/`): the trial configurations and scores are kept; the message bodies are not.
-- **Code generation outputs** (`results/stage2/` apart from the outcome table and the performance summaries): about 2,900 parquet and 180 csv files of program output computed from licensed data, with the generated programs that wrote them.
+- **Code generation program output**: the files that the generated programs wrote (about 2,900 parquet and 180 csv files), computed from licensed data. The programs themselves and their grades are included.
+- **Per-round performance summaries of the code generation stage**, from which its performance figure was drawn: they were not found among the project's files when this repository was built.
 - **Working records**: research log, decision and error registers, notes, logs, drafts of the dissertation, handover files, backups and archives, scratch folders, mutation-testing output and caches.
 - **Vendored third-party code** (PyBondLab, the IPCA code of Pruitt, the OSBAP pipeline repository): available from their authors.
 - **Exploratory and diagnostic scripts** in `tools/` that produce no reported number.
 - Absolute paths of the working computer were rewritten to repository-relative paths in three copied files (listed in `MANIFEST.txt`).
+
+## Note on archived checksums
+
+Comments and docstrings were tidied before publication without changing any code; `tools/check_syntax_tree_unchanged.py` confirms this. The SHA-256 checksums of source files stored in the archived optimisation records therefore refer to the revision before that tidy-up.

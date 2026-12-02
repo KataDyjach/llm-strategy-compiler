@@ -1,0 +1,11 @@
+{
+ "outcome": "ran_but_wrong",
+ "check": "unknown keys",
+ "message": "131,107 bond-months inside the window that the panel does not hold",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 0,
+  "stderr_tail": "",
+  "seconds": 11.3
+ }
+}

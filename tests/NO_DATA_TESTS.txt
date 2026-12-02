@@ -5,7 +5,6 @@ tests/test_adjudication.py
 tests/test_agentic_interactions.py
 tests/test_attribution_record_contents.py
 tests/test_attribution_v31.py
-tests/test_bootstrap_recoverability.py
 tests/test_boundaries_and_properties.py
 tests/test_char_pass.py
 tests/test_chunk_cache.py

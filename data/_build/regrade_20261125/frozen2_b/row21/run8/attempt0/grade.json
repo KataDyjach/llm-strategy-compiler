@@ -1,0 +1,11 @@
+{
+ "outcome": "crashed",
+ "check": "execution",
+ "message": "  File \"/work/module.py\", line 35, in main\n    A = A.sort_values([\"GVKEY\", \"fyear\", \"prio\", \"datadate\"], kind=\"mergesort\")\n...\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/frame.py\", line 7179, in sort_values\n    keys = [self._get_label_or_level_values(x, axis=axis) for x in by]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/generic.py\", line 1911, in _get_label_or_level_values\n    raise KeyError(key)\nKeyError: 'GVKEY'",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/work/module.py\", line 127, in <module>\n    main()\n  File \"/work/module.py\", line 35, in main\n    A = A.sort_values([\"GVKEY\", \"fyear\", \"prio\", \"datadate\"], kind=\"mergesort\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/frame.py\", line 7179, in sort_values\n    keys = [self._get_label_or_level_values(x, axis=axis) for x in by]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/generic.py\", line 1911, in _get_label_or_level_values\n    raise KeyError(key)\nKeyError: 'GVKEY'",
+  "seconds": 1.4
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "outcome": "crashed",
+ "check": "execution",
+ "message": "  File \"/work/module.py\", line 127, in main\n    pq = pq.merge(qinfo, on=[\"gvkey\", \"bestkey\"], how=\"left\")\n...\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 1298, in _get_merge_keys\n    right_keys.append(right._get_label_or_level_values(rk))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/generic.py\", line 1925, in _get_label_or_level_values\n    raise ValueError(\nValueError: The column label 'bestkey' is not unique.",
+ "oracle": "oracle_1",
+ "run": {
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/work/module.py\", line 176, in <module>\n    main()\n  File \"/work/module.py\", line 127, in main\n    pq = pq.merge(qinfo, on=[\"gvkey\", \"bestkey\"], how=\"left\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/frame.py\", line 10839, in merge\n    return merge(\n           ^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 170, in merge\n    op = _MergeOperation(\n         ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 794, in __init__\n    ) = self._get_merge_keys()\n        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/reshape/merge.py\", line 1298, in _get_merge_keys\n    right_keys.append(right._get_label_or_level_values(rk))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/generic.py\", line 1925, in _get_label_or_level_values\n    raise ValueError(\nValueError: The column label 'bestkey' is not unique.",
+  "seconds": 25.3
+ }
+}

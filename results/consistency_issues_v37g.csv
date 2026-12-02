@@ -1,0 +1,2 @@
+code,severity,drives_repair,fields,description
+TEMPORAL_INFEASIBLE,WARNING,False,evaluation_specification.oos_start_date; data_specification.date_range_start; estimation_specification.min_training_periods,oos_start_date '2002-01' precedes the fully loaded earliest date '2007-02' (sample start plus 61 months of characteristic warm-up plus 36 months of burn-in). Verify the window lengths; a length stated in days or years may have been recorded as months.
