@@ -1,0 +1,1787 @@
+{
+  "opening_digest": "3cf1ae032f27b4c079b0ff248de646eb68e92e543b0f70f97b6646d453457135",
+  "opening_id": "random|tangency|rep_005_random|2248317994|stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+  "rows": [
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_history": "recent_36",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "score_millionths": -276528,
+      "slot": 1
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 613981,
+      "slot": 2
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "full",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "none",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "full",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "none",
+        "smoothing": 0.6
+      },
+      "score_millionths": -203128,
+      "slot": 3
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "full",
+        "factors": 4,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.8
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "full",
+        "factors": 4,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.8
+      },
+      "score_millionths": -80998,
+      "slot": 4
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "full",
+        "factor_mean": "full",
+        "factors": 4,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "full",
+        "factor_mean": "full",
+        "factors": 4,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": -111660,
+      "slot": 5
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.5
+      },
+      "score_millionths": -157358,
+      "slot": 6
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "full",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "sample",
+        "covariance_history": "full",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "score_millionths": 95686,
+      "slot": 7
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "full",
+        "factor_mean": "full",
+        "factors": 3,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "full",
+        "factor_mean": "full",
+        "factors": 3,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": -74537,
+      "slot": 8
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 595532,
+      "slot": 9
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "score_millionths": 588746,
+      "slot": 10
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 687030,
+      "slot": 11
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 291124,
+      "slot": 12
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 713214,
+      "slot": 13
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 437472,
+      "slot": 14
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 712355,
+      "slot": 15
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "full",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "full",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 553623,
+      "slot": 16
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 290802,
+      "slot": 17
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "score_millionths": 593048,
+      "slot": 18
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 833308,
+      "slot": 19
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 597636,
+      "slot": 20
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 758843,
+      "slot": 21
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 813908,
+      "slot": 22
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 824210,
+      "slot": 23
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 478855,
+      "slot": 24
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 264581,
+      "slot": 25
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 674267,
+      "slot": 26
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "score_millionths": 494494,
+      "slot": 27
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 724332,
+      "slot": 28
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "score_millionths": 788634,
+      "slot": 29
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 101492,
+      "slot": 30
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "score_millionths": 467834,
+      "slot": 31
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "full",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "full",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 611189,
+      "slot": 32
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "score_millionths": 761300,
+      "slot": 33
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 8,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 8,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": -60764,
+      "slot": 34
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 774611,
+      "slot": 35
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 714917,
+      "slot": 36
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.7
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.7
+      },
+      "score_millionths": 665568,
+      "slot": 37
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "score_millionths": 727316,
+      "slot": 38
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 758843,
+      "slot": 39
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "sample",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 463591,
+      "slot": 40
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 369662,
+      "slot": 41
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 723201,
+      "slot": 42
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "score_millionths": 763459,
+      "slot": 43
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "score_millionths": 639541,
+      "slot": 44
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 666648,
+      "slot": 45
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 700526,
+      "slot": 46
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "score_millionths": 727065,
+      "slot": 47
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 619013,
+      "slot": 48
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "score_millionths": 702232,
+      "slot": 49
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 547728,
+      "slot": 50
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "score_millionths": 640824,
+      "slot": 51
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "score_millionths": 694560,
+      "slot": 52
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.4
+      },
+      "score_millionths": 356015,
+      "slot": 53
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 697797,
+      "slot": 54
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.8
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.8
+      },
+      "score_millionths": 505817,
+      "slot": 55
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": 404630,
+      "slot": 56
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "unrestricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.3
+      },
+      "score_millionths": 135649,
+      "slot": 57
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.7
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.7
+      },
+      "score_millionths": 531725,
+      "slot": 58
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "score_millionths": 637393,
+      "slot": 59
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "half_blend",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "score_millionths": 641253,
+      "slot": 60
+    },
+    {
+      "config": null,
+      "error": "INVALID_CONFIGURATION",
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.35
+      },
+      "score_millionths": null,
+      "slot": 61
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 5,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "score_millionths": 666999,
+      "slot": 62
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "score_millionths": 615180,
+      "slot": 63
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "covariance_estimator": "ledoit_wolf",
+        "covariance_history": "recent_36",
+        "factor_mean": "recent_36",
+        "factors": 7,
+        "fit_history": "expanding",
+        "pricing_alpha": "restricted",
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.2
+      },
+      "score_millionths": 476158,
+      "slot": 64
+    }
+  ]
+}

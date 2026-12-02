@@ -1,0 +1,36 @@
+{
+  "accounting_ceiling_usd": 10.0,
+  "arms": [
+    "random_llm_start",
+    "tpe_llm_start",
+    "scalar",
+    "financial"
+  ],
+  "block_id": "rep_003_llm",
+  "checkpoints": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "endpoint": "highest finite six-decimal search-period net Sharpe at trial 64; earliest trial wins ties",
+  "excluded_from_production": true,
+  "finite_opening_trials": 8,
+  "later_period": "sealed",
+  "master_seed": 281126,
+  "offline": false,
+  "opening_shared_within_portfolio": true,
+  "opening_source": "llm",
+  "portfolio_manifest_sha256": {
+    "spread": "b3f4c266ec910437539122331abcbea57a6a1ecf1d9411a75dbcdc7d66afcf7f",
+    "tangency": "92830a52ea554a34e09d78033e859e17a3ade0047a30a526a2b9225ecec53cae"
+  },
+  "protocol_role": "separate-pilot",
+  "repetition": 3,
+  "strategies": [
+    "spread",
+    "tangency"
+  ],
+  "table_version": "stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+  "trial_budget_per_arm": 64
+}

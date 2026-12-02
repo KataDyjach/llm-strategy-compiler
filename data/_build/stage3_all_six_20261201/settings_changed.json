@@ -1,0 +1,264 @@
+{
+ "spread|Sharpe-only Claude": {
+  "searches": 21,
+  "from_best_so_far": {
+   "trials": 1175,
+   "mean": 1.26,
+   "share_0": 0.003,
+   "share_1": 0.769,
+   "share_2": 0.2,
+   "share_3_or_more": 0.029
+  },
+  "from_previous_trial": {
+   "trials": 1175,
+   "mean": 1.96,
+   "share_0": 0.001,
+   "share_1": 0.288,
+   "share_2": 0.533,
+   "share_3_or_more": 0.179
+  }
+ },
+ "spread|TPE": {
+  "searches": 21,
+  "from_best_so_far": {
+   "trials": 1176,
+   "mean": 3.09,
+   "share_0": 0.015,
+   "share_1": 0.112,
+   "share_2": 0.218,
+   "share_3_or_more": 0.655
+  },
+  "from_previous_trial": {
+   "trials": 1176,
+   "mean": 3.74,
+   "share_0": 0.014,
+   "share_1": 0.075,
+   "share_2": 0.143,
+   "share_3_or_more": 0.769
+  }
+ },
+ "spread|random search": {
+  "searches": 21,
+  "from_best_so_far": {
+   "trials": 1176,
+   "mean": 6.4,
+   "share_0": 0.0,
+   "share_1": 0.0,
+   "share_2": 0.003,
+   "share_3_or_more": 0.997
+  },
+  "from_previous_trial": {
+   "trials": 1176,
+   "mean": 6.46,
+   "share_0": 0.0,
+   "share_1": 0.001,
+   "share_2": 0.004,
+   "share_3_or_more": 0.995
+  }
+ },
+ "tangency|Sharpe-only Claude": {
+  "searches": 21,
+  "from_best_so_far": {
+   "trials": 1173,
+   "mean": 1.34,
+   "share_0": 0.004,
+   "share_1": 0.728,
+   "share_2": 0.204,
+   "share_3_or_more": 0.064
+  },
+  "from_previous_trial": {
+   "trials": 1173,
+   "mean": 1.95,
+   "share_0": 0.0,
+   "share_1": 0.303,
+   "share_2": 0.528,
+   "share_3_or_more": 0.17
+  }
+ },
+ "tangency|TPE": {
+  "searches": 21,
+  "from_best_so_far": {
+   "trials": 1176,
+   "mean": 2.95,
+   "share_0": 0.023,
+   "share_1": 0.133,
+   "share_2": 0.259,
+   "share_3_or_more": 0.585
+  },
+  "from_previous_trial": {
+   "trials": 1176,
+   "mean": 3.32,
+   "share_0": 0.027,
+   "share_1": 0.115,
+   "share_2": 0.172,
+   "share_3_or_more": 0.686
+  }
+ },
+ "tangency|random search": {
+  "searches": 21,
+  "from_best_so_far": {
+   "trials": 1176,
+   "mean": 5.6,
+   "share_0": 0.001,
+   "share_1": 0.001,
+   "share_2": 0.013,
+   "share_3_or_more": 0.986
+  },
+  "from_previous_trial": {
+   "trials": 1176,
+   "mean": 5.64,
+   "share_0": 0.0,
+   "share_1": 0.001,
+   "share_2": 0.008,
+   "share_3_or_more": 0.991
+  }
+ },
+ "searches_used": {
+  "spread|Sharpe-only Claude": [
+   "rep_001/random",
+   "rep_002/llm",
+   "rep_002/random",
+   "rep_003/llm",
+   "rep_003/random",
+   "rep_004/llm",
+   "rep_004/random",
+   "rep_005/llm",
+   "rep_005/random",
+   "rep_006/llm",
+   "rep_006/random",
+   "rep_007/llm",
+   "rep_007/random",
+   "rep_008/llm",
+   "rep_008/random",
+   "rep_009/llm",
+   "rep_009/random",
+   "rep_010/llm",
+   "rep_010/random",
+   "rep_011/llm",
+   "rep_011/random"
+  ],
+  "spread|TPE": [
+   "rep_001/random",
+   "rep_002/llm",
+   "rep_002/random",
+   "rep_003/llm",
+   "rep_003/random",
+   "rep_004/llm",
+   "rep_004/random",
+   "rep_005/llm",
+   "rep_005/random",
+   "rep_006/llm",
+   "rep_006/random",
+   "rep_007/llm",
+   "rep_007/random",
+   "rep_008/llm",
+   "rep_008/random",
+   "rep_009/llm",
+   "rep_009/random",
+   "rep_010/llm",
+   "rep_010/random",
+   "rep_011/llm",
+   "rep_011/random"
+  ],
+  "spread|random search": [
+   "rep_001/random",
+   "rep_002/llm",
+   "rep_002/random",
+   "rep_003/llm",
+   "rep_003/random",
+   "rep_004/llm",
+   "rep_004/random",
+   "rep_005/llm",
+   "rep_005/random",
+   "rep_006/llm",
+   "rep_006/random",
+   "rep_007/llm",
+   "rep_007/random",
+   "rep_008/llm",
+   "rep_008/random",
+   "rep_009/llm",
+   "rep_009/random",
+   "rep_010/llm",
+   "rep_010/random",
+   "rep_011/llm",
+   "rep_011/random"
+  ],
+  "tangency|Sharpe-only Claude": [
+   "rep_001/random",
+   "rep_002/llm",
+   "rep_002/random",
+   "rep_003/llm",
+   "rep_003/random",
+   "rep_004/llm",
+   "rep_004/random",
+   "rep_005/llm",
+   "rep_005/random",
+   "rep_006/llm",
+   "rep_006/random",
+   "rep_007/llm",
+   "rep_007/random",
+   "rep_008/llm",
+   "rep_008/random",
+   "rep_009/llm",
+   "rep_009/random",
+   "rep_010/llm",
+   "rep_010/random",
+   "rep_011/llm",
+   "rep_011/random"
+  ],
+  "tangency|TPE": [
+   "rep_001/random",
+   "rep_002/llm",
+   "rep_002/random",
+   "rep_003/llm",
+   "rep_003/random",
+   "rep_004/llm",
+   "rep_004/random",
+   "rep_005/llm",
+   "rep_005/random",
+   "rep_006/llm",
+   "rep_006/random",
+   "rep_007/llm",
+   "rep_007/random",
+   "rep_008/llm",
+   "rep_008/random",
+   "rep_009/llm",
+   "rep_009/random",
+   "rep_010/llm",
+   "rep_010/random",
+   "rep_011/llm",
+   "rep_011/random"
+  ],
+  "tangency|random search": [
+   "rep_001/random",
+   "rep_002/llm",
+   "rep_002/random",
+   "rep_003/llm",
+   "rep_003/random",
+   "rep_004/llm",
+   "rep_004/random",
+   "rep_005/llm",
+   "rep_005/random",
+   "rep_006/llm",
+   "rep_006/random",
+   "rep_007/llm",
+   "rep_007/random",
+   "rep_008/llm",
+   "rep_008/random",
+   "rep_009/llm",
+   "rep_009/random",
+   "rep_010/llm",
+   "rep_010/random",
+   "rep_011/llm",
+   "rep_011/random"
+  ]
+ },
+ "row_keys": [
+  "config",
+  "error",
+  "phase",
+  "proposal",
+  "score_millionths",
+  "slot"
+ ]
+}

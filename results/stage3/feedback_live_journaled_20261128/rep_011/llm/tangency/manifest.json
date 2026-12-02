@@ -1,0 +1,61 @@
+{
+  "accounting_ceiling_per_portfolio": 1.75,
+  "adapter": "Claude Messages API",
+  "anthropic": "0.116.0",
+  "arms": [
+    "random_llm_start",
+    "tpe_llm_start",
+    "scalar"
+  ],
+  "block": "rep_011_llm",
+  "cap": 64,
+  "evaluator": "stage3-bond-evaluator/0.4.0/results-ac0e9e3118475579/fits-f146041d71f2b8a9",
+  "excluded_from_production": false,
+  "max_tokens": 16000,
+  "model": "claude-sonnet-5-5",
+  "offline": false,
+  "opening_source": "llm",
+  "opening_successes": 8,
+  "optuna": "4.9.0",
+  "prices": [
+    2.0,
+    10.0,
+    2.5,
+    0.1
+  ],
+  "prompt_sources": {
+    "domain.py": "f974bc072a0e4a7ba27bb2c30fae1363a7a13583704ae9a5cafd185ea0a68d30",
+    "evaluator_synthetic.py": "0b1d54ce387a7392781facdd24aa37bc62f77a38d70b3cd72a852d91e69473ae",
+    "prompt_contract.py": "b07e01570e241ff38b0c89b44160c5464f7fb004cc389aeafa9a8cbd09c43a79",
+    "receipt.py": "d34cf621e1ae1c89111b84e66f33aac62a77242e35cbf675a3b9e32930332a80",
+    "reply_parser.py": "5545053599c7b690b0e84b64eadbfa9eeaab54ef63df435df9aed2a929f821a8",
+    "runner.py": "9c9806ec5eff86c72e40c52c98ae3df34369b3ef2126600936d483c728b96f13"
+  },
+  "prompt_version": "stage3-financial-prompt/2026-11-28.1",
+  "purpose": "confirmatory",
+  "repetition": 11,
+  "seed": 281126,
+  "seeds": {
+    "dispatch": 3139996312,
+    "random_llm_start": 3493611428,
+    "random_opening": 3971378444,
+    "settings_order": 2403815836,
+    "tpe_llm_start": 2155984875
+  },
+  "sources": {
+    "calls.py": "184dadfb824b96c5deceb68fe17b18222a13bca5f20807fd3e3add81dd86c523",
+    "followon.py": "dcb5269741f2c6423138d5887b4e551ffe0de2929016d881c583e0c312c44e83",
+    "followon_live.py": "8318dac42a4ea367adc496eb484cf1e322b9c8626a48a36cf32ff8ce48b9811e",
+    "new_prompt.py": "97eb8b4303d6095fef7326b86bfe83c4c2e21af7ff4ab4b0e0f52e85f95281ed",
+    "receipt.py": "d34cf621e1ae1c89111b84e66f33aac62a77242e35cbf675a3b9e32930332a80",
+    "rich.py": "e1b8f7a514ecdee871ade7a3e0cdad97777d655c47a8be89f499c77e3b3fb2ba",
+    "run.py": "661aa0ecf2cd516cd5a3d1002893c6bfd5778910e2434222c31ea6aaebae0b39",
+    "search.py": "d3ba72f97980947466d6b7164f614f1792597418531d5dbae107d82add5ce435",
+    "table.py": "0ebd5d5a92ba55efbe4d8023ae1c1df3fb857a77f84c84ebf8e40dd9a6e706df"
+  },
+  "strategy": "tangency",
+  "thinking": {
+    "display": "summarized",
+    "type": "adaptive"
+  }
+}

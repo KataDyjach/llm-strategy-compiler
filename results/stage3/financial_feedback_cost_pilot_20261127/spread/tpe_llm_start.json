@@ -1,0 +1,2485 @@
+{
+  "opening_digest": "bc9d9a809ee578a4c9e6ce13aa5cda1ce332299acd6c26361f0ecbc9e99d720b",
+  "rows": [
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "1.712000",
+        "annualized_net_volatility": "3.217847",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.796340",
+        "net_sharpe": "0.284557"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.5
+      },
+      "score_millionths": 284557,
+      "slot": 1,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "1.486004",
+        "annualized_net_volatility": "4.209937",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.631767",
+        "net_sharpe": "0.202910"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.6
+      },
+      "score_millionths": 202910,
+      "slot": 2,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.7
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.068580",
+        "annualized_net_volatility": "0.101486",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.025975",
+        "net_sharpe": "0.419809"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.7
+      },
+      "score_millionths": 419809,
+      "slot": 3,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.025042",
+        "annualized_net_volatility": "0.071326",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.014403",
+        "net_sharpe": "0.149157"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "score_millionths": 149157,
+      "slot": 4,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 0,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.8
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "1.351824",
+        "annualized_net_volatility": "3.912391",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.454132",
+        "net_sharpe": "0.229449"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 0,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.8
+      },
+      "score_millionths": 229449,
+      "slot": 5,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "-0.054589",
+        "annualized_net_volatility": "0.113395",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.048227",
+        "net_sharpe": "-0.906709"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": -906709,
+      "slot": 6,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 8,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.9
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.531902",
+        "annualized_net_volatility": "2.871738",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.294427",
+        "net_sharpe": "0.082694"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 8,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.9
+      },
+      "score_millionths": 82694,
+      "slot": 7,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_third",
+        "factor_mean": "half_blend",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.006757",
+        "annualized_net_volatility": "0.068068",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.015227",
+        "net_sharpe": "-0.124433"
+      },
+      "phase": "opening",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_third",
+        "factor_mean": "half_blend",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.2
+      },
+      "score_millionths": -124433,
+      "slot": 8,
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.043876",
+        "annualized_net_volatility": "0.078628",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.019383",
+        "net_sharpe": "0.311506"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "score_millionths": 311506,
+      "slot": 9,
+      "trial": 8,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.045647",
+        "annualized_net_volatility": "0.098929",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.012677",
+        "net_sharpe": "0.333267"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "score_millionths": 333267,
+      "slot": 10,
+      "trial": 9,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.025642",
+        "annualized_net_volatility": "0.100747",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.010823",
+        "net_sharpe": "0.147084"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "score_millionths": 147084,
+      "slot": 11,
+      "trial": 10,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.8
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.062707",
+        "annualized_net_volatility": "0.107969",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.021963",
+        "net_sharpe": "0.377375"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.8
+      },
+      "score_millionths": 377375,
+      "slot": 12,
+      "trial": 11,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.092809",
+        "annualized_net_volatility": "0.103152",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.050278",
+        "net_sharpe": "0.412322"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "score_millionths": 412322,
+      "slot": 13,
+      "trial": 12,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.102579",
+        "annualized_net_volatility": "0.098167",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.065254",
+        "net_sharpe": "0.380223"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 380223,
+      "slot": 14,
+      "trial": 13,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.7
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.056844",
+        "annualized_net_volatility": "0.071788",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.024278",
+        "net_sharpe": "0.453638"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.7
+      },
+      "score_millionths": 453638,
+      "slot": 15,
+      "trial": 14,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.040561",
+        "annualized_net_volatility": "0.072237",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.011162",
+        "net_sharpe": "0.406977"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.9
+      },
+      "score_millionths": 406977,
+      "slot": 16,
+      "trial": 15,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.083877",
+        "annualized_net_volatility": "0.070743",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.046533",
+        "net_sharpe": "0.527886"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": 527886,
+      "slot": 17,
+      "trial": 16,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.073124",
+        "annualized_net_volatility": "0.060092",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.044444",
+        "net_sharpe": "0.477259"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 477259,
+      "slot": 18,
+      "trial": 17,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.073308",
+        "annualized_net_volatility": "0.054078",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.043854",
+        "net_sharpe": "0.544653"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_third",
+        "factor_mean": "recent_36",
+        "factors": 4,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 544653,
+      "slot": 19,
+      "trial": 18,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.076340",
+        "annualized_net_volatility": "0.072592",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.040607",
+        "net_sharpe": "0.492247"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.5
+      },
+      "score_millionths": 492247,
+      "slot": 20,
+      "trial": 19,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.097020",
+        "annualized_net_volatility": "0.095411",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.043986",
+        "net_sharpe": "0.555856"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "score_millionths": 555856,
+      "slot": 21,
+      "trial": 20,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.104275",
+        "annualized_net_volatility": "0.093024",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049272",
+        "net_sharpe": "0.591278"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 3,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 591278,
+      "slot": 22,
+      "trial": 21,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 3,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.102409",
+        "annualized_net_volatility": "0.096347",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.044004",
+        "net_sharpe": "0.606189"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "half_blend",
+        "factors": 3,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 606189,
+      "slot": 23,
+      "trial": 22,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.099268",
+        "annualized_net_volatility": "0.094265",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049711",
+        "net_sharpe": "0.525724"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "recent_36",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 525724,
+      "slot": 24,
+      "trial": 23,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.109956",
+        "annualized_net_volatility": "0.122462",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.044866",
+        "net_sharpe": "0.531505"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "recent_36",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "score_millionths": 531505,
+      "slot": 25,
+      "trial": 24,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_third",
+        "factor_mean": "half_blend",
+        "factors": 4,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.068762",
+        "annualized_net_volatility": "0.074039",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.033650",
+        "net_sharpe": "0.474237"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_third",
+        "factor_mean": "half_blend",
+        "factors": 4,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "score_millionths": 474237,
+      "slot": 26,
+      "trial": 25,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.100741",
+        "annualized_net_volatility": "0.071373",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.048903",
+        "net_sharpe": "0.726298"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 726298,
+      "slot": 27,
+      "trial": 26,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.097103",
+        "annualized_net_volatility": "0.072506",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.045732",
+        "net_sharpe": "0.708512"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 708512,
+      "slot": 28,
+      "trial": 27,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.110512",
+        "annualized_net_volatility": "0.069088",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049462",
+        "net_sharpe": "0.883639"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 883639,
+      "slot": 29,
+      "trial": 28,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.105436",
+        "annualized_net_volatility": "0.055004",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.053094",
+        "net_sharpe": "0.951613"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 951613,
+      "slot": 30,
+      "trial": 29,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.031341",
+        "annualized_net_volatility": "0.054557",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.020053",
+        "net_sharpe": "0.206910"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.0
+      },
+      "score_millionths": 206910,
+      "slot": 31,
+      "trial": 30,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.100675",
+        "annualized_net_volatility": "0.055583",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049663",
+        "net_sharpe": "0.917764"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 917764,
+      "slot": 32,
+      "trial": 31,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.095111",
+        "annualized_net_volatility": "0.058580",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.053905",
+        "net_sharpe": "0.703414"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 703414,
+      "slot": 33,
+      "trial": 32,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.022065",
+        "annualized_net_volatility": "0.139057",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.057339",
+        "net_sharpe": "-0.253666"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": -253666,
+      "slot": 34,
+      "trial": 33,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.014971",
+        "annualized_net_volatility": "0.044080",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.019768",
+        "net_sharpe": "-0.108826"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.4
+      },
+      "score_millionths": -108826,
+      "slot": 35,
+      "trial": 34,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "2.274551",
+        "annualized_net_volatility": "2.799289",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "1.197842",
+        "net_sharpe": "0.384637"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "score_millionths": 384637,
+      "slot": 36,
+      "trial": 35,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 3,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.102118",
+        "annualized_net_volatility": "0.076030",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.048378",
+        "net_sharpe": "0.706829"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 3,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 706829,
+      "slot": 37,
+      "trial": 36,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.128587",
+        "annualized_net_volatility": "0.127681",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.050767",
+        "net_sharpe": "0.609488"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 609488,
+      "slot": 38,
+      "trial": 37,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.105436",
+        "annualized_net_volatility": "0.055004",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.053094",
+        "net_sharpe": "0.951613"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 951613,
+      "slot": 39,
+      "trial": 38,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.098783",
+        "annualized_net_volatility": "0.060315",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.053985",
+        "net_sharpe": "0.742739"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 742739,
+      "slot": 40,
+      "trial": 39,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "-0.022482",
+        "annualized_net_volatility": "0.058646",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.048192",
+        "net_sharpe": "-1.205096"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": -1205096,
+      "slot": 41,
+      "trial": 40,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.033241",
+        "annualized_net_volatility": "0.068352",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.025490",
+        "net_sharpe": "0.113404"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.0
+      },
+      "score_millionths": 113404,
+      "slot": 42,
+      "trial": 41,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.091127",
+        "annualized_net_volatility": "0.061929",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.047462",
+        "net_sharpe": "0.705077"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "score_millionths": 705077,
+      "slot": 43,
+      "trial": 42,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.095777",
+        "annualized_net_volatility": "0.056446",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.046681",
+        "net_sharpe": "0.869794"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "score_millionths": 869794,
+      "slot": 44,
+      "trial": 43,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "-0.051216",
+        "annualized_net_volatility": "0.099339",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.035592",
+        "net_sharpe": "-0.873854"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": -873854,
+      "slot": 45,
+      "trial": 44,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "1.328103",
+        "annualized_net_volatility": "5.189980",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "1.229020",
+        "net_sharpe": "0.019091"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.0
+      },
+      "score_millionths": 19091,
+      "slot": 46,
+      "trial": 45,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.097635",
+        "annualized_net_volatility": "0.057396",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.050338",
+        "net_sharpe": "0.824059"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 1,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": 824059,
+      "slot": 47,
+      "trial": 46,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.110512",
+        "annualized_net_volatility": "0.069088",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049462",
+        "net_sharpe": "0.883639"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 2,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 883639,
+      "slot": 48,
+      "trial": 47,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 4,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.116784",
+        "annualized_net_volatility": "0.065796",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.047915",
+        "net_sharpe": "1.046719"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 4,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 1046719,
+      "slot": 49,
+      "trial": 48,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.109546",
+        "annualized_net_volatility": "0.064710",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049838",
+        "net_sharpe": "0.922713"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 922713,
+      "slot": 50,
+      "trial": 49,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.113122",
+        "annualized_net_volatility": "0.062374",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.054412",
+        "net_sharpe": "0.941261"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.1
+      },
+      "score_millionths": 941261,
+      "slot": 51,
+      "trial": 50,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.090613",
+        "annualized_net_volatility": "0.065580",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.044309",
+        "net_sharpe": "0.706057"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "rolling_60",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "score_millionths": 706057,
+      "slot": 52,
+      "trial": 51,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 8,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.084817",
+        "annualized_net_volatility": "0.059764",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.039463",
+        "net_sharpe": "0.758892"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 8,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.4
+      },
+      "score_millionths": 758892,
+      "slot": 53,
+      "trial": 52,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.131620",
+        "annualized_net_volatility": "0.132201",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.051229",
+        "net_sharpe": "0.608098"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 608098,
+      "slot": 54,
+      "trial": 53,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.099738",
+        "annualized_net_volatility": "0.064264",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.049607",
+        "net_sharpe": "0.780076"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_fifth",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 780076,
+      "slot": 55,
+      "trial": 54,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "2.376157",
+        "annualized_net_volatility": "3.009618",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "1.070990",
+        "net_sharpe": "0.433665"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "score_millionths": 433665,
+      "slot": 56,
+      "trial": 55,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.119725",
+        "annualized_net_volatility": "0.064593",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.058991",
+        "net_sharpe": "0.940256"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 940256,
+      "slot": 57,
+      "trial": 56,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.102422",
+        "annualized_net_volatility": "0.076517",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.047514",
+        "net_sharpe": "0.717588"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.2
+      },
+      "score_millionths": 717588,
+      "slot": 58,
+      "trial": 57,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.131087",
+        "annualized_net_volatility": "0.064906",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.076088",
+        "net_sharpe": "0.847355"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 0,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 847355,
+      "slot": 59,
+      "trial": 58,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.094602",
+        "annualized_net_volatility": "0.065251",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.040873",
+        "net_sharpe": "0.823418"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 6,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.3
+      },
+      "score_millionths": 823418,
+      "slot": 60,
+      "trial": 59,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.064832",
+        "annualized_net_volatility": "0.084357",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.020707",
+        "net_sharpe": "0.523069"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.1
+      },
+      "score_millionths": 523069,
+      "slot": 61,
+      "trial": 60,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.5
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.052429",
+        "annualized_net_volatility": "0.096222",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.012815",
+        "net_sharpe": "0.411688"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "clipped_z_score",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "none",
+        "smoothing": 0.5
+      },
+      "score_millionths": 411688,
+      "slot": 62,
+      "trial": 61,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "0.104124",
+        "annualized_net_volatility": "0.072912",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.056971",
+        "net_sharpe": "0.646726"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "half_blend",
+        "factors": 7,
+        "fit_history": "expanding",
+        "leg_weights": "amount_outstanding",
+        "pricing_alpha": "unrestricted",
+        "retention_buffer": 5,
+        "return_scaling": "duration_spread",
+        "smoothing": 0.0
+      },
+      "score_millionths": 646726,
+      "slot": 63,
+      "trial": 62,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    },
+    {
+      "config": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "error": null,
+      "financial_report": {
+        "annualized_gross_mean_excess_return": "2.274640",
+        "annualized_net_volatility": "4.116021",
+        "annualized_trading_cost_per_dollar_of_fixed_capital": "0.896237",
+        "net_sharpe": "0.334887"
+      },
+      "phase": "continuation",
+      "proposal": {
+        "characteristics": "cross_sectional_rank",
+        "entry_fraction": "one_tenth",
+        "factor_mean": "full",
+        "factors": 5,
+        "fit_history": "expanding",
+        "leg_weights": "equal",
+        "pricing_alpha": "restricted",
+        "retention_buffer": 10,
+        "return_scaling": "historical_volatility",
+        "smoothing": 0.1
+      },
+      "score_millionths": 334887,
+      "slot": 64,
+      "trial": 63,
+      "trial_state": "COMPLETE",
+      "type": "slot"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Static analysis configuration.
+#
+# Rule selection is deliberately narrow: correctness classes that catch real
+# defects, not style. Ruff found a vacuous test assertion (`X or True`, which
+# can never fail) and several dead imports on its first run, so it is retained
+# as a pre-commit gate rather than a one-off cleanup.
+line-length = 100
+
+[lint]
+select = [
+    "F",      # pyflakes: undefined names, unused imports, shadowed imports
+    "E9",     # syntax and IO errors
+    "B",      # bugbear: likely bugs (mutable defaults, bare raise-from)
+    "SIM1",   # simplifications that indicate logic errors (always-true exprs)
+    "RUF019", # unnecessary key check
+]
+ignore = [
+    "B008",   # function call in default argument: intentional for the LLM port
+    "B904",   # raise-without-from: the wrapped tracebacks are deliberate
+    "B905",   # zip strict=: pre-3.10 compatible call sites
+]
+
+[lint.per-file-ignores]
+# Test fixtures deliberately construct partial objects and assert broadly.
+"tests/*" = ["B017"]

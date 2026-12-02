@@ -1,0 +1,40 @@
+{
+ "spread": {
+  "mean": 0.0564,
+  "sd": 0.091341,
+  "standardised_effect": 0.617,
+  "repetitions_at_which_interval_excludes_zero_if_mean_and_sd_unchanged": 13,
+  "chance_of_significance_by_total_repetitions": {
+   "6": 0.235,
+   "8": 0.326,
+   "11": 0.453,
+   "13": 0.534,
+   "15": 0.604,
+   "20": 0.743,
+   "25": 0.843,
+   "30": 0.904,
+   "35": 0.945,
+   "40": 0.969
+  },
+  "first_listed_total_with_80_per_cent_chance": 25
+ },
+ "tangency": {
+  "mean": -0.117729,
+  "sd": 0.207566,
+  "standardised_effect": 0.567,
+  "repetitions_at_which_interval_excludes_zero_if_mean_and_sd_unchanged": 15,
+  "chance_of_significance_by_total_repetitions": {
+   "6": 0.206,
+   "8": 0.283,
+   "11": 0.397,
+   "13": 0.469,
+   "15": 0.535,
+   "20": 0.67,
+   "25": 0.775,
+   "30": 0.849,
+   "35": 0.903,
+   "40": 0.938
+  },
+  "first_listed_total_with_80_per_cent_chance": 30
+ }
+}

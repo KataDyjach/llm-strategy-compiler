@@ -1,0 +1,56 @@
+{
+ "Mom. 6m industry": {
+  "common": [
+   "Calculate industry-adjusted six-month bond momentum for each bond-month. Use the supplied bond momentum and dated Fama-French 17 industry. Output the characteristic on the month of its inputs."
+  ],
+  "resolved": [
+   "Subtract the same-month face-value-weighted mean of momentum within the bond's FF17 industry. Include the bond's issuer and all panel countries. Use records with observed momentum, industry and face value. Use max(face value,0)+1e-12 for each included weight. An unavailable individual input gives a missing result."
+  ]
+ },
+ "Profitability": {
+  "common": [
+   "Use annual accounts, available six calendar months after fiscal year end and valid for twelve months. Link the bond and company as of the characteristic month. Use financial statements in consistent currency and units.",
+   "Nonfinancial issuers: sales less cost of goods sold, divided by assets. Financial issuers: sales less total expenses plus depreciation, divided by book equity excluding preferred. Use the industry as of the fiscal year end of the accounts used."
+  ],
+  "resolved": [
+   "For a firm appearing in the Canadian D1 source, use that source rather than the main file. For annual presentations within GVKEY and fiscal year, coalesce each item by taking its first nonmissing value: prefer a COGS-present row, then XT-present, then other, ordered within priority by datadate then original file order. Use the latest record date. Prefer the later fiscal year among simultaneously usable records.",
+   "Treat a firm-year with Bank Annual TCOE as a bank. For other issuers use historical annual SICH, falling back to the linked security's SICCD at fiscal-year end. SIC 6000 through 6799 denotes other financials. Return missing for an unknown classification without bank evidence.",
+   "Nonfinancial: (REVT-COGS)/AT. Bank: (REVT-TCOE+DP)/book equity excluding preferred. Other financial: (REVT-XT+DP)/book equity excluding preferred. TCOE is from Bank Annual and DP from coalesced annual accounts. Preferred stock is PSTKRV, else PSTKL, else PSTK, else zero. Book equity excluding preferred is SEQ minus preferred, else CEQ, else AT minus LT minus preferred. The two financial branches require positive book equity excluding preferred; the nonfinancial branch treats zero assets as missing and uses negative assets as they are. Require all required branch inputs. Keep each issuer in its assigned branch."
+  ]
+ },
+ "Profitability change": {
+  "common": [
+   "Use annual accounts, available six calendar months after fiscal year end and valid for twelve months. Link the bond and company as of the characteristic month. Use financial statements in consistent currency and units.",
+   "Nonfinancial issuers: sales less cost of goods sold, divided by assets. Financial issuers: sales less total expenses plus depreciation, divided by book equity excluding preferred. Use the industry as of the fiscal year end of the accounts used.",
+   "Calculate this fiscal year's profitability less profitability five fiscal years earlier. Match fiscal years exactly. Return missing if either year is absent."
+  ],
+  "resolved": [
+   "For a firm appearing in the Canadian D1 source, use that source rather than the main file. For annual presentations within GVKEY and fiscal year, coalesce each item by taking its first nonmissing value: prefer a COGS-present row, then XT-present, then other, ordered within priority by datadate then original file order. Use the latest record date. Prefer the later fiscal year among simultaneously usable records.",
+   "Treat a firm-year with Bank Annual TCOE as a bank. For other issuers use historical annual SICH, falling back to the linked security's SICCD at fiscal-year end. SIC 6000 through 6799 denotes other financials. Return missing for an unknown classification without bank evidence.",
+   "Nonfinancial: (REVT-COGS)/AT. Bank: (REVT-TCOE+DP)/book equity excluding preferred. Other financial: (REVT-XT+DP)/book equity excluding preferred. TCOE is from Bank Annual and DP from coalesced annual accounts. Preferred stock is PSTKRV, else PSTKL, else PSTK, else zero. Book equity excluding preferred is SEQ minus preferred, else CEQ, else AT minus LT minus preferred. The two financial branches require positive book equity excluding preferred; the nonfinancial branch treats zero assets as missing and uses negative assets as they are. Require all required branch inputs. Keep each issuer in its assigned branch.",
+   "Return missing when the two fiscal years use different profitability branches."
+  ]
+ },
+ "data_specification": {
+  "common": [
+   "Prepare August 2003 through September 2020 return months using formation characteristics starting July 2003. Retain all issuer domiciles. Use the supplied formation-month lock-out composite rating, amount outstanding and default flag. Composite grades 1 to 10 are investment grade. For investment grade require USD 150 million through the November 2004 return month, then USD 250 million. For high yield require USD 100 million through the September 2016 return month, then USD 250 million.",
+   "Require a rating, no default, fixed or original zero coupon (F or Z), and original maturity at least 18 months (days / 365.25). Private placements require 144A. Missing coupon or original maturity fails its screen. A missing private flag means nonprivate and a missing 144A flag means no 144A exemption.",
+   "Require an observed credit excess return and all 29 lagged characteristics; the 29 characteristics are the columns of chars.parquet other than cusip and date, Spread (oas) and Duration (spread_dur) among them. Keep bond-months whose lagged oas, unstandardised, is from 50 to 2000 basis points inclusive and whose lagged spread_dur is at least 0.25 years, and months with more than 29 eligible bond-months. Every bond-month that passes the other screens has a row in ice_universe.parquet for its formation month; a row whose composite rating is missing fails the rating requirement."
+  ],
+  "resolved": []
+ },
+ "return_construction": {
+  "common": [
+   "Lag signals exactly one calendar month. A missing previous calendar month leaves its lagged signals missing. Calculate the current unscaled credit excess return r_exc as current ret_vw less the supplied formation-duration Treasury hedge in base.tret. Use the lagged oas in decimals and the lagged spread_dur in years for scale_den = max(4.25 * spread_dur * oas, 0.25), and r_dts = r_exc/scale_den. Returns are not clipped or winsorised."
+  ],
+  "resolved": []
+ },
+ "characteristic_standardisation": {
+  "common": [
+   "Rank the 29 characteristics (Spread and Duration among them) cross-sectionally within each surviving return month on the centred scale from -0.5 to +0.5; the output holds the ranked oas and spread_dur, while the screens use their unstandardised lagged values. Rank only records surviving the complete-case, date, universe and economic screens. The constant is added in estimation."
+  ],
+  "resolved": [
+   "Use average ranks for ties. Set z=(rank-1)/(maximum assigned rank-1)-0.5. A singleton is missing."
+  ]
+ }
+}

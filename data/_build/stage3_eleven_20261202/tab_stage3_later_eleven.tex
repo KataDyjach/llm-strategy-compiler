@@ -1,0 +1,19 @@
+\begin{table}[htb]
+\centering
+\small
+\caption{Later-period net Sharpe, January 2014 to August 2020, of the configurations selected at trial~64. Method rows give the mean over the eleven repetitions, by portfolio and by the source of the opening batch (Claude or random). Selections of the same configuration share one return series. Reference rows are single configurations.}
+\label{tab:stage3-later-eleven}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Spread} & \multicolumn{2}{c}{Tangency} \\
+Selected by & Claude & Random & Claude & Random \\
+\midrule
+Random search & 0.169 & 0.114 & 0.194 & 0.240 \\
+TPE & 0.377 & 0.384 & 0.181 & 0.093 \\
+Sharpe-only Claude & 0.393 & 0.389 & 0.288 & 0.098 \\
+\midrule
+Reference, unsmoothed & \multicolumn{2}{c}{$-$0.237} & \multicolumn{2}{c}{$-$0.804} \\
+Reference, smoothing selected & \multicolumn{2}{c}{$-$0.237} & \multicolumn{2}{c}{0.711} \\
+\bottomrule
+\end{tabular}
+\end{table}

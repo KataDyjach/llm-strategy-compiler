@@ -1,0 +1,35 @@
+# Packages the project's code imports, found by scanning every import in reference_pipeline/, llm_pipeline/, tests/ and tools/
+# (3 Nov 2026). Versions are those pinned in environment.yml (the full export of the working environment); a package without a
+# version there is unpinned and marked. Testing tools are in requirements-dev.txt.
+#   pip install -r requirements.txt
+
+# Oracle 1 (reference_pipeline/) and the supervisor documents
+pandas==2.3.1
+numpy==2.2.6
+pyarrow==18.1.0
+scipy==1.16.0
+ipca==0.6.7                 # InstrumentedPCA (reference_pipeline/pipeline.py line 36)
+reportlab==5.0.0            # PDFs built by tools/
+
+# Stage two: code generation, the specification server, the grader
+anthropic==0.116.0
+mcp==2.3.0                  # the specification server (llm_pipeline/stage2_codegen/spec_server/server.py); not in environment.yml, version from the working environment
+pydantic==2.13.4
+httpx==0.28.1               # tests only
+
+# Stage three: optimisation
+optuna==4.9.0
+
+# Stage one: extraction from the paper (llm_pipeline/stage1_extraction)
+docling==2.110.0
+docling-core==2.86.0
+pypdf==6.14.2
+sentence-transformers==5.6.0
+transformers==5.8.1
+rank-bm25==0.2.2
+chromadb==1.5.9
+
+# Used only by older diagnostic scripts in tools/
+duckdb==1.5.4
+h5py==3.13.0                # tools/kp2022_*_2026_10_0x.py, o2_mom6_diagnostic_b_2026_10_20.py; version from the working environment
+# matplotlib: imported by two old scripts in tools/; not installed in the working environment, so those two scripts do not run

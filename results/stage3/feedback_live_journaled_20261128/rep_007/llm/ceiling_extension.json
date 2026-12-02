@@ -1,0 +1,1 @@
+{"added_usd_per_portfolio": "0.25", "effective_usd_per_portfolio": "1.75", "frozen_usd_per_portfolio": "1.5", "opening_source": "llm", "reason": "The frozen limit was set from expected spending and did not include the reserve for one pending reply that the guard requires before each request. Prompt, model, budget of trials and seeds are unchanged.", "repetition": 7}

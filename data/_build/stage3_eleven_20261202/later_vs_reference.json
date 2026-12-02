@@ -1,0 +1,82 @@
+{
+ "spread|search period|gross": {
+  "months_compared": 76,
+  "months_of_the_evaluator": 76,
+  "largest_absolute_difference": 4.908434872311421e-09,
+  "correlation": 0.9999999999999931,
+  "sharpe_evaluator": 1.4142844204590228,
+  "sharpe_reference_pipeline": 1.4142842502985613,
+  "annual_mean_evaluator": 0.11403361495824899,
+  "annual_mean_reference_pipeline": 0.11403360157894735
+ },
+ "spread|search period|net": {
+  "months_compared": 76,
+  "months_of_the_evaluator": 76,
+  "largest_absolute_difference": 4.975825564079717e-09,
+  "correlation": 0.9999999999999937,
+  "sharpe_evaluator": 0.6247236999516689,
+  "sharpe_reference_pipeline": 0.6247236952964498,
+  "annual_mean_evaluator": 0.050172050919404264,
+  "annual_mean_reference_pipeline": 0.050172050526315785
+ },
+ "spread|later period|gross": {
+  "months_compared": 80,
+  "months_of_the_evaluator": 80,
+  "largest_absolute_difference": 4.923168544709866e-09,
+  "correlation": 0.9999999999999648,
+  "sharpe_evaluator": 1.9133030236859383,
+  "sharpe_reference_pipeline": 1.9133031717719593,
+  "annual_mean_evaluator": 0.07613732219231714,
+  "annual_mean_reference_pipeline": 0.07613732849999999
+ },
+ "spread|later period|net": {
+  "months_compared": 80,
+  "months_of_the_evaluator": 80,
+  "largest_absolute_difference": 4.996462770433252e-09,
+  "correlation": 0.9999999999999688,
+  "sharpe_evaluator": -0.23655654472553048,
+  "sharpe_reference_pipeline": -0.23655640701357228,
+  "annual_mean_evaluator": -0.009073103138434546,
+  "annual_mean_reference_pipeline": -0.009073098000000003
+ },
+ "tangency|search period|gross": {
+  "months_compared": 76,
+  "months_of_the_evaluator": 76,
+  "largest_absolute_difference": 4.926112507491753e-09,
+  "correlation": 0.9999999999999831,
+  "sharpe_evaluator": 2.1516191794112247,
+  "sharpe_reference_pipeline": 2.1516193875664964,
+  "annual_mean_evaluator": 0.11776342289592995,
+  "annual_mean_reference_pipeline": 0.11776342894736841
+ },
+ "tangency|search period|net": {
+  "months_compared": 76,
+  "months_of_the_evaluator": 76,
+  "largest_absolute_difference": 4.9527754683934e-09,
+  "correlation": 0.9999999999999836,
+  "sharpe_evaluator": 0.568373427488316,
+  "sharpe_reference_pipeline": 0.5683734412328526,
+  "annual_mean_evaluator": 0.031633254950250614,
+  "annual_mean_reference_pipeline": 0.0316332552631579
+ },
+ "tangency|later period|gross": {
+  "months_compared": 80,
+  "months_of_the_evaluator": 80,
+  "largest_absolute_difference": 4.9990504114721945e-09,
+  "correlation": 0.9999999999999404,
+  "sharpe_evaluator": 4.282519959455397,
+  "sharpe_reference_pipeline": 4.282520110324891,
+  "annual_mean_evaluator": 0.12050984450631902,
+  "annual_mean_reference_pipeline": 0.12050984850000002
+ },
+ "tangency|later period|net": {
+  "months_compared": 80,
+  "months_of_the_evaluator": 80,
+  "largest_absolute_difference": 4.958928593278011e-09,
+  "correlation": 0.999999999999947,
+  "sharpe_evaluator": -0.8042940840955755,
+  "sharpe_reference_pipeline": -0.8042940193655054,
+  "annual_mean_evaluator": -0.026128466602881872,
+  "annual_mean_reference_pipeline": -0.026128463999999997
+ }
+}

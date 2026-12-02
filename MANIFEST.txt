@@ -1,0 +1,873 @@
+Every file in this repository and why it is here.
+
+.gitignore	keeps caches and licensed data out of git
+MANIFEST.txt	this list
+README.md	what the project does, how to install, test and reproduce
+conftest.py	puts the repository root on sys.path for pytest
+data/README.md	which licensed data files are needed and where they go
+data/_build/stage3_all_six_20261201/all_eleven_summary.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_all_six_20261201/more_runs.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_all_six_20261201/repetitions_needed.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_all_six_20261201/settings_changed.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_all_six_20261201/speed_summary.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_all_six_20261201/summary.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_all_six_20261201/tangency_surface.json	aggregate optimisation summaries read by make_app_stage3_eleven_2026_12_02.py
+data/_build/stage3_eleven_20261202/fig_stage3_contrasts_eleven.pdf	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/fig_stage3_contrasts_eleven.png	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/fig_stage3_curves_eleven.pdf	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/fig_stage3_curves_eleven.png	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/later_report.json	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/later_vs_reference.json	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/report.json	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/tab_stage3_contrasts_eleven.tex	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/tab_stage3_later_eleven.tex	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+data/_build/stage3_eleven_20261202/tab_stage3_search_eleven.tex	aggregate optimisation results (eleven repetitions): tables, figures, report JSON
+environment.yml	conda environment (full export of the working environment) (absolute paths rewritten)
+llm_pipeline/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/evaluation/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/evaluation/bootstrap.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/adjudication.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/agentic.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/attribution.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/char_pass.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/chunking.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/compare_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/consensus.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/consistency.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/extract.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/prompts.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/provenance.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/queries.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/reporting.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/retrieval.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage1_extraction/schema.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/ab_spec.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/contract.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/formation_grading.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/frozen3.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/frozen3_server.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/grader_l1.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/grader_levels.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/levels.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/make_l1_inputs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/make_l1_inputs_o2.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/make_level_inputs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/pilot_spec.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/portfolio_weights.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/run_frozen3.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/run_l1.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/run_levels.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/sandbox/Dockerfile	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/schema_notes.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/spec_server/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/spec_server/server.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage2_codegen/truncation_check.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_bayes_opt/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_bayes_opt/stage_b.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/als.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/catalogue.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/config.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/data.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/interface.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/model.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/portfolio.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/search.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/sweep.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/synthetic.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_alpha_and_tangency.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_als.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_catalogue.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_data.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_interface.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_portfolio.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_search.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/tests/test_sweep.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/timing.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/evaluator/validate_reference.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/calls.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/claude_six_heldout.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/claude_three_heldout.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/claude_three_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/followon.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/followon_live.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/new_prompt.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/new_prompt_request_sha256.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/offline.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/openai_calls.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/openai_comparison.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/provider_results.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/random_financial.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/random_five_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/random_opening_source.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/recoverable_live.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/recovery.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/rich.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/run.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/sharpe_only_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/table.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_calls.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_claude_six_heldout.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_claude_three_heldout.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_claude_three_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_followon.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_integration.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_new_prompt.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_openai_calls.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_openai_comparison.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_random_financial.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_random_five_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_recovery.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_rich.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_sharpe_only_runs.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/feedback_pilot/test_table.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/README.md	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/__init__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/__main__.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/all_repetitions.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/engine.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/random_followup.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/reporting.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/selection.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/study.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/test_engine.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/test_random_followup.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/test_reporting.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/test_selection.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/later/test_workflow.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/llm_request.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/SOURCE_SHA256SUMS	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/domain.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/evaluator_synthetic.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-initial8.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-shown-slot11.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-shown-slot12.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-shown-slot64.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-shown-slot9.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-topup2.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-withheld-slot11.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-withheld-slot12.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-withheld-slot64.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/spread-withheld-slot9.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-initial8.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-shown-slot11.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-shown-slot12.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-shown-slot64.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-shown-slot9.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-topup2.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-withheld-slot11.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-withheld-slot12.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-withheld-slot64.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/examples/tangency-withheld-slot9.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/fixtures.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/fixtures_pilot_replies.json	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/prompt_contract.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/receipt.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/reply_parser.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/runner.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/test_contract.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/test_pilot_fixture.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/test_reply_parser.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/test_restart_and_isolation.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/test_runner_offline.py	the three language-model stages: extraction, code generation, optimisation
+llm_pipeline/stage3_search/v46/test_saved_receipts.py	the three language-model stages: extraction, code generation, optimisation
+mypy.ini	type-check settings
+output/pdf/dissertation_stage3_2026-12-01/analysis_evidence/stage3_evidence.json	index of optimisation search records read by stage3_eleven_report_2026_12_02.py (absolute paths rewritten)
+pyproject.toml	project and tool settings
+pytest.ini	pytest markers
+reference_pipeline/build_accounting_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_bond_firm_link.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_def_term.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_derived_spread_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_equity_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_fisd_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_ice_universe_inputs.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_industry_dated.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_jkp_firm_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_kp2022_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_momentum_derived.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_momentum_variants.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_monthly_chars.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_o2_bond.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_o2_d2d_ind.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_o2_link.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_o2_returns.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_o2_row14.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_oas.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_tret_formation.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/build_vix_beta.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/characteristic_manifest.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/formation_reference.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/formation_retirements.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/frozen2_a_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/frozen2_b_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/frozen3_a_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/frozen3_b_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/frozen_a_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/frozen_b_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/kpp_bootstrap.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/kpp_metrics.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/minobs.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/oas_engine.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/pilot_rules_2026_11_05.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/pipeline.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/strategy_resolution.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/strategy_served.json	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/utils.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+reference_pipeline/validate_bond_firm_link.py	reference pipeline: builders, estimation, metrics, resolution layer and the task texts served to the model
+requirements-dev.txt	pip requirements of the tests
+requirements.txt	pip requirements of the code
+results/reference_run_full.json	reference pipeline summary statistics (aggregates)
+results/reference_run_full_monthly.csv	reference pipeline monthly portfolio returns (one row per month, no bond rows)
+results/stage2/frozen2_pilot_20261112/outcomes.json	code generation outcomes per task, level and round
+results/stage3/claude_opening_runs_1_6_heldout/all_six_results.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/all_six_selection_lock.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/all_six_selection_receipt.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/rep_001_descriptive.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/rep_001_report_receipt.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/rep_002_descriptive.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/rep_002_report_receipt.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/rep_003_descriptive.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/claude_opening_runs_1_6_heldout/rep_003_report_receipt.json	later-period evaluation of repetitions 1 to 6 with a Claude opening
+results/stage3/feedback_live_journaled_20261128/rep_001/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/repetition_01_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_001/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/repetition_02_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/repetition_02_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_002/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/repetition_03_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/repetition_03_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_003/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/repetition_04_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/repetition_04_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_004/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/repetition_05_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/repetition_05_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_005/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/repetition_06_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/repetition_06_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/financial.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_006/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/ceiling_extension.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/repetition_07_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/repetition_07_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_007/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/repetition_08_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/repetition_08_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_008/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/repetition_09_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/repetition_09_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_009/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/repetition_10_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/repetition_10_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_010/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/repetition_11_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/spread/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/random_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/random_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/tpe_llm_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/llm/tangency/tpe_llm_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/dispatch_protocol.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/repetition_11_freeze.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/spread/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/manifest.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/opening.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/random.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/random.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/random_opening.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/result.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/scalar.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/tpe_random_start.json	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/feedback_live_journaled_20261128/rep_011/random/tangency/tpe_random_start.jsonl	optimisation search records: trial configurations and scores per search (request and reply bodies left out)
+results/stage3/financial_feedback_cost_pilot_20261127/spread/financial.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/spread/random_llm_start.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/spread/scalar.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/spread/tpe_llm_start.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/tangency/financial.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/tangency/random_llm_start.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/tangency/scalar.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/financial_feedback_cost_pilot_20261127/tangency/tpe_llm_start.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/later_period_by_repetition/llm/rep_007_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_007_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_008_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_008_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_009_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_009_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_010_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_010_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_011_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/rep_011_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/llm/trial_64_results_reps_7-8-9-10-11.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_001_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_001_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_002_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_002_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_003_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_003_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_004_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_004_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_005_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_005_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_006_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_006_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_007_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_007_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_008_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_008_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_009_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_009_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_010_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_010_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_011_later_report.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/rep_011_selection_lock.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/later_period_by_repetition/random/trial_64_results_reps_1-2-3-4-5-6-7-8-9-10-11.json	later-period evaluation of the selected configurations, per repetition
+results/stage3/random_financial_live_20261130/rep_002/random/spread/financial.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+results/stage3/random_financial_live_20261130/rep_002/random/tangency/financial.json	optimisation search record named in stage3_evidence.json (repetitions 1 to 6)
+ruff.toml	lint settings
+supplementary/README.md	what the supplementary folder holds
+supplementary/app_stage2_details.tex	supplementary results (replaces an appendix)
+supplementary/app_stage3_details_eleven.tex	supplementary results (replaces an appendix)
+supplementary/figures/fig_stage2_outcomes.pdf	figure of app_stage2_details.tex
+supplementary/refs.bib	bibliography of the supplementary documents
+supplementary/refs_background_2026_12_02.bib	bibliography of the supplementary documents
+supplementary/refs_ch1.bib	bibliography of the supplementary documents
+supplementary/refs_ch2.bib	bibliography of the supplementary documents
+supplementary/refs_older_cited.bib	bibliography of the supplementary documents
+supplementary/refs_results.bib	bibliography of the supplementary documents
+supplementary/stage2_details.pdf	built PDF of stage2_details.tex
+supplementary/stage2_details.tex	stand-alone LaTeX wrapper that builds stage2_details.pdf
+supplementary/stage3_details.pdf	built PDF of stage3_details.tex
+supplementary/stage3_details.tex	stand-alone LaTeX wrapper that builds stage3_details.pdf
+supplementary/task_specifications/level_A_task_texts.md	task specifications at information level A, readable form
+supplementary/task_specifications/level_B_task_texts.md	task specifications at information level B, readable form
+tests/NO_DATA_TESTS.txt	the test files that pass without the licensed data
+tests/fixtures/sample.pdf	test suite
+tests/formula_cases.py	test suite
+tests/formula_cases_smoke.py	test suite
+tests/test_accounting_presentation_order_2026_11_02.py	test suite
+tests/test_adjudication.py	test suite
+tests/test_agentic_interactions.py	test suite
+tests/test_attribution_record_contents.py	test suite
+tests/test_attribution_v31.py	test suite
+tests/test_audit_2026_10_06_builders_recompute.py	test suite
+tests/test_audit_2026_10_06_known_answer.py	test suite
+tests/test_audit_2026_10_06_lookahead_canary.py	test suite
+tests/test_audit_v2_2026_10_24.py	test suite
+tests/test_bb_tw_2026_10_13.py	test suite
+tests/test_bootfit_2026_11_18.py	test suite
+tests/test_bootstrap_alpha_kpp_code_2026_10_10.py	test suite
+tests/test_bootstrap_parallel_2026_10_09.py	test suite
+tests/test_bootstrap_recoverability.py	test suite
+tests/test_boundaries_and_properties.py	test suite
+tests/test_build_integrity.py	test suite
+tests/test_calendar_lag.py	test suite
+tests/test_char_filter_2026_11_02.py	test suite
+tests/test_char_pass.py	test suite
+tests/test_characteristic_formulas.py	test suite
+tests/test_chunk_cache.py	test suite
+tests/test_compare_runs.py	test suite
+tests/test_consensus_coverage.py	test suite
+tests/test_consensus_properties.py	test suite
+tests/test_consensus_provenance_contract.py	test suite
+tests/test_consistency.py	test suite
+tests/test_decomposition_2026_10_12.py	test suite
+tests/test_dump_oos_2026_10_19.py	test suite
+tests/test_empirical_claims.py	test suite
+tests/test_enforcement_roundtrip.py	test suite
+tests/test_error_278_2026_10_18.py	test suite
+tests/test_error_only_repair_2026_11_12.py	test suite
+tests/test_evidence_v28.py	test suite
+tests/test_extraction_result.py	test suite
+tests/test_face_value_dlc_fallback.py	test suite
+tests/test_feedback_2026_10_28.py	test suite
+tests/test_feedback_step_2026_11_16.py	test suite
+tests/test_fit_metrics_their_code_2026_10_10.py	test suite
+tests/test_fixtures_not_stale_2026_10_18.py	test suite
+tests/test_floor_path_2026_10_18.py	test suite
+tests/test_floor_synthetic_2026_10_18.py	test suite
+tests/test_followup_explain_2026_11_16.py	test suite
+tests/test_formation_dates_2026_11_06.py	test suite
+tests/test_formation_reference_2026_11_06.py	test suite
+tests/test_formula_cases_smoke_2026_10_17.py	test suite
+tests/test_freq_annual_2026_10_17.py	test suite
+tests/test_frozen3_interface_2026_11_20.py	test suite
+tests/test_full_sample_inputs_2026_10_17.py	test suite
+tests/test_future_noise_real_2026_10_15.py	test suite
+tests/test_grader_levels_2026_10_22.py	test suite
+tests/test_grader_repairs_2026_11_02.py	test suite
+tests/test_grader_strict_2026_11_12.py	test suite
+tests/test_ice_universe_2026_11_03.py	test suite
+tests/test_impact_as_printed_2026_10_09.py	test suite
+tests/test_integration_adapters.py	test suite
+tests/test_integration_retrieval.py	test suite
+tests/test_jf_against_kp2022.py	test suite
+tests/test_kp2022_constructions_2026_10_07.py	test suite
+tests/test_kpp_bootstrap_kps.py	test suite
+tests/test_kpp_code_rules.py	test suite
+tests/test_kpp_metrics_edge.py	test suite
+tests/test_l4_series_lists_2026_10_26.py	test suite
+tests/test_label_claim_templates.py	test suite
+tests/test_ledger_consistency.py	test suite
+tests/test_ledger_is_the_source.py	test suite
+tests/test_levels_2026_10_22.py	test suite
+tests/test_lookahead_behaviour_2026_10_17.py	test suite
+tests/test_lookahead_fixes_2026_11_03.py	test suite
+tests/test_lookahead_guards.py	test suite
+tests/test_lookahead_sample_2026_10_14.py	test suite
+tests/test_lookback_calendar_2026_10_18.py	test suite
+tests/test_matlab_align_2026_10_24.py	test suite
+tests/test_n_factors_switch_stage2.py	test suite
+tests/test_nbe_2026_10_18.py	test suite
+tests/test_net_sharpe_headline_key_2026_10_25.py	test suite
+tests/test_neutral_2026_11_02.py	test suite
+tests/test_neutral_keeps_code_2026_11_03.py	test suite
+tests/test_no_local_import_shadows_a_global_2026_10_22.py	test suite
+tests/test_noise_check_2026_11_04.py	test suite
+tests/test_o1floor_2026_10_16.py	test suite
+tests/test_o1floor_primary_2026_10_18.py	test suite
+tests/test_o2_d2d_ind_2026_10_18.py	test suite
+tests/test_oas_coupon_frequency.py	test suite
+tests/test_oas_trade_date_curve_2026_10_18.py	test suite
+tests/test_oracle2_reproduces_kp_2026_10_18.py	test suite
+tests/test_oracles_served_2026_10_22.py	test suite
+tests/test_panelrows_2026_10_23.py	test suite
+tests/test_pipeline_align_kpp_2026_10_06.py	test suite
+tests/test_pipeline_decisions_2026_10_05.py	test suite
+tests/test_pipeline_decisions_2026_10_07d.py	test suite
+tests/test_pipeline_decisions_2026_10_08.py	test suite
+tests/test_pipeline_diagnostics_2026_10_06.py	test suite
+tests/test_policy_registry_scope.py	test suite
+tests/test_portfolio_weights_2026_11_04.py	test suite
+tests/test_prompt_citations.py	test suite
+tests/test_prompt_generalisability.py	test suite
+tests/test_prompt_templates.py	test suite
+tests/test_quarterly_debt_2026_10_16.py	test suite
+tests/test_reference_pipeline_smoke.py	test suite
+tests/test_reference_utils.py	test suite
+tests/test_refjob_lifecycle_2026_11_02.py	test suite
+tests/test_reporting.py	test suite
+tests/test_retrieval_fusion.py	test suite
+tests/test_review8_2026_11_04.py	test suite
+tests/test_row13_and_window_2026_10_18.py	test suite
+tests/test_runner_fixes_2026_10_24.py	test suite
+tests/test_runner_l4_tangency_net_2026_11_16.py	test suite
+tests/test_same_name_notes_2026_10_25.py	test suite
+tests/test_sandbox_guard_2026_10_23.py	test suite
+tests/test_schema_coverage_guards.py	test suite
+tests/test_schema_notes_2026_10_23.py	test suite
+tests/test_served_entries_2026_10_27.py	test suite
+tests/test_served_ledger_2026_10_20.py	test suite
+tests/test_stage2_inputs_2026_11_04.py	test suite
+tests/test_stage2_lifecycle_2026_11_02.py	test suite
+tests/test_stage2_mock_generation_2026_11_02.py	test suite
+tests/test_stage3_llm_request_2026_11_23.py	test suite
+tests/test_stage_b_2026_10_22.py	test suite
+tests/test_stats_crossgrade_2026_10_25.py	test suite
+tests/test_stats_first_submission_2026_11_13.py	test suite
+tests/test_stats_stage2_2026_10_24.py	test suite
+tests/test_stats_stage2_2026_10_25.py	test suite
+tests/test_strategy_formulas.py	test suite
+tests/test_substitution_exit_code_2026_10_25.py	test suite
+tests/test_substitution_runner_2026_10_25.py	test suite
+tests/test_suite_quality.py	test suite
+tests/test_supplied_names_2026_11_12.py	test suite
+tests/test_surfaces_gradekeys_2026_10_24.py	test suite
+tests/test_system_pipeline.py	test suite
+tests/test_table_note_association.py	test suite
+tests/test_tangency_lw_book_2026_11_02.py	test suite
+tests/test_thinking_summaries_2026_11_11.py	test suite
+tests/test_tonight_2026_10_23.py	test suite
+tests/test_total_return_availability_2026_11_05.py	test suite
+tests/test_truncation_check_2026_10_22.py	test suite
+tests/test_truncation_frozen2_2026_11_16.py	test suite
+tests/test_window_and_numerics.py	test suite
+tests/test_window_grading_2026_10_26.py	test suite
+tools/build_stage2_ab.py	imported by llm_pipeline/stage2_codegen/ab_spec.py
+tools/check_syntax_tree_unchanged.py	checks that the comment and docstring clean-up left every syntax tree unchanged
+tools/make_app_stage3_eleven_2026_12_02.py	writes the optimisation supplementary results (app_stage3_details_eleven.tex)
+tools/make_results_figures_2026_11_17.py	draws the code generation figures fig_stage2_outcomes.pdf and fig_stage2_performance.pdf
+tools/make_results_tex_2026_11_18.py	writes the extraction-stage results section and its numbers
+tools/make_submission_repo_2026_12_02.py	builds this repository from the allow-list
+tools/regrade_2026_11_02.py	imported by tests/test_portfolio_weights_2026_11_04.py
+tools/stage3_eleven_report_2026_12_02.py	optimisation results over eleven repetitions: search table, contrast table, curve and contrast figures (absolute paths rewritten)
+tools/stage3_later_eleven_2026_12_02.py	optimisation later-period table (tab_stage3_later_eleven.tex)
+tools/stage3_later_vs_reference_2026_12_02.py	compares the later-period result with the reference pipeline's monthly returns
+tools/stage3_settings_changed_2026_12_01.py	counts the settings changed by each search (supplementary table)
+tools/syntax_tree_fingerprints_before_cleanup.json	syntax-tree fingerprints of every .py file before the clean-up (read by check_syntax_tree_unchanged.py)

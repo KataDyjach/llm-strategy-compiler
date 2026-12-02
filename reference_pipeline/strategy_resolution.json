@@ -1,0 +1,928 @@
+{
+  "_meta": {
+    "schema_version": "1.0.0",
+    "purpose": "Single machine-readable source of truth for the KPP (2023) strategy. The resolution layer: what the paper says, what it omits, what we decided, and where each answer came from. Generated artefacts (resolution_table.md, the MCP server) are built FROM this file; it is never generated from them.",
+    "source_paper": "Kelly, Palhares & Pruitt (2023), Modeling Corporate Bond Returns, JF 78(4)",
+    "provenance_codes": {
+      "FROM_PAPER": "stated in KPP itself; quote and page recorded",
+      "FROM_CITATION": "not in KPP, resolved from the source KPP cite",
+      "DECISION": "the ruling where both the paper and the citation are silent",
+      "CORRECTION": "a previously recorded answer that was withdrawn, with the reason",
+      "OPEN": "not yet decided",
+      "renamed": "2026-09-14: EXTRACTED -> FROM_PAPER and CITATION -> FROM_CITATION. The old names implied an automated extraction step; this resolution layer is built by hand."
+    }
+  },
+  "data_specification": {
+    "served_text": {
+      "Bonds": "A monthly panel of US-dollar corporate bonds built from TRACE transaction prices and Mergent FISD bond descriptions: the 2025 vintage of the Open Source Bond Asset Pricing panel, with its 2026 bond-to-firm linker. Bonds of issuers of every country of domicile are included. The panel itself holds only fixed-coupon or zero-coupon, non-convertible, non-asset-backed US-dollar corporate bonds with at least one year to maturity, with prices and spreads cleaned by its builders; these are properties of the input data, not screens applied here.",
+      "Universe": "KPP's index universe. KPP work from 'the set of bonds belonging to the Bank of America High Yield (H0A0) and Investment Grade (C0A0) Indices' (p.1977); index membership is not available, so the rules of the two indices are applied as ICE states them (ICE Bond Index Methodologies). A bond-month is kept only if all six rules hold: (1) the amount outstanding is at least ICE's minimum of the time: for investment grade (composite rating AAA to BBB-) 150 million US dollars for return months up to and including November 2004 and 250 million after; below BBB- (high yield) 100 million up to and including September 2016 and 250 million after (Andreani, Palhares and Richardson 2024, p.3896); (2) the coupon is fixed, or the bond is an original-issue zero-coupon bond, which both indices admit; (3) the time from the offering date to the maturity date is at least 18 months (1.5 years, a year counted as 365.25 days); (4) the bond is rated; (5) the bond is not a private placement, unless it is a Rule 144A issue, which is kept; (6) the bond is not in default, an S&P issue rating of 'D' or a Moody's rating of 'C' counting as default (ICE removes securities in legal default, 'Default definition', p.7; no dated record of legal default is available, so these rating labels stand in for it). The rating is ICE's composite rating: the simple average of the Moody's, S&P and Fitch ratings that exist, on the scale 1 (AAA) to 22 (D), rounded to the nearest integer, a half going to the lower grade; expected or provisional ratings are not used ('Composite rating algorithm', p.44). The amount outstanding, the ratings and the default status are those known at ICE's lock-out date of the formation month (the calendar month before the return month): the third Global Business Day before the last Global Business Day of that month, a Global Business Day being a weekday other than New Year's Day, Good Friday and Christmas Day ('Rebalancing'; 'Index Calculations on weekends and holidays'). The amount is the latest FISD amount-outstanding record on or before that date, else the offering amount; each agency's rating is its latest rating on or before that date. The coupon type, the two dates and the placement flags are the bond's issue-level descriptions. A bond with no recorded coupon type, offering date or maturity date fails rule 2 or 3. A zero-coupon bond passes rule 2; any other coupon type (a floating coupon, for example) fails it. No rule on the issuer's country of domicile is applied. A bond with no recorded private-placement flag counts as not a private placement, and a private placement with no recorded Rule 144A flag counts as not a Rule 144A issue. No rule uses the return type (ret_type).",
+      "Sample window": "Return months August 2003 to September 2020, 206 calendar months: the window of Kelly and Pruitt (2022), the like-for-like benchmark. The signals of the first return month are those of July 2003.",
+      "Spread screen": "Discard a bond-month whose spread at the beginning of the period is below 50 basis points or above 2,000 basis points (KPP p.1978: 'We discard bond-month observations with extreme bond spreads (less than 50 bps or greater than 2,000 bps at the beginning of the period)'). The spread is the option-adjusted spread built for this study (characteristic row 18) of the previous calendar month. Spreads of exactly 50 and exactly 2,000 basis points are kept.",
+      "Duration screen": "Discard a bond-month whose duration is below 0.25 years (KPP pp.1978 to 1979: 'We also discard bonds with duration less than 0.25 years'). The duration is the spread duration built for this study (characteristic row 6) of the previous calendar month. A duration of exactly 0.25 years is kept.",
+      "Missing data": "Complete case per bond-month, not per bond (KPP p.1979: 'Our estimator requires bond-month observations with no missing characteristic values. Bonds with missing data can still appear in our sample, but only for months in which their characteristic data are available.'). A bond-month enters only if its credit excess return, the previous month's duration and spread, and all 29 characteristics are present. A bond-month whose previous calendar month is absent has no previous-month values and leaves the sample.",
+      "Months kept": "A month enters only if it has more complete-case bond-months than characteristics, that is more than 29 (in a model with fewer characteristics, more than that number), as Kelly and Pruitt's posted code requires.",
+      "Order of the steps": "1. Move every signal (the characteristics, the duration, the spread, the rating and the face value) forward by one calendar month, so that the row of return month t carries the values of month t minus one. 2. Keep the complete cases. 3. Apply the spread screen and the duration screen. 4. Keep the sample window. 5. Apply the six universe rules. 6. Rank the characteristics within each month over the bond-months that remain (see characteristic standardisation). 7. Drop the months with too few bond-months.",
+      "Link to firms": "Fifteen characteristics need the issuer's stock or accounts. The bond-to-firm link is dated, so it can change over a bond's life; it is described in the characteristic specification. A bond-month with no link has no stock or accounting characteristics and leaves the sample under the complete-case rule.",
+      "Lock-out input coverage": "The supplied lock-out table covers the panel's formation-month bond records from July 2003 through August 2020, whether or not a following-month return is observed. A row with no composite rating fails the rating screen."
+    },
+    "formation_audit_2026_11_06": {
+      "curve_alignment": "Corrected at the adjusted-yield observation date.",
+      "eligibility_input": "Built from formation-month keys, independently of future outcomes.",
+      "unresolved": "The fitted and ranked benchmark still requires observed holding-period returns. This is an observed-return replication sample, not a demonstrated prospective tradable universe. Missing payoffs cannot be inferred from the available panels."
+    }
+  },
+  "return_construction": {
+    "served_text": {
+      "Return": "The credit excess return of month t: the bond's total return over month t minus the return of a duration-matched Treasury hedge, set at the beginning of month t: the CRSP fixed-term Treasury index returns of month t (1, 2, 5, 7, 10, 20 and 30 years, with the one-month risk-free rate as the shortest tenor), interpolated linearly at the bond's modified duration at the end of month t minus one, flat below the shortest and above the longest tenor (ICE sets the hedge 'At the beginning of each month (i.e., the last calendar day of the preceding month)', Bond Index Methodologies p.37; the interpolation is OSBAP's) (KPP p.1977: 'The credit excess return is the total return minus a hedging portfolio of Treasuries. The hedging portfolio is built such that if there is a small move on the risk-free curve, the hedge portfolio offsets the response in the risky bond's price.'). The return is not clipped.",
+      "Scaling": "The return the model explains is the credit excess return divided by the larger of the bond's DtS and 0.25 (KPP equation 10, floor 0.25). DtS, duration times spread, is the spread duration in years times the option-adjusted spread in basis points, divided by 1,000 and multiplied by 0.425; this equals 4.25 times the duration times the spread written as a decimal, the units of KPP's code. The duration and the spread are KPP's own two characteristics (Appendix A: spread duration and option-adjusted spread), as built for this study.",
+      "Timing": "The DtS is the previous month's (KPP p.1977: 'We scale returns by the previous month's \"Duration times Spread\" (DtS)'), the same previous-month duration and spread that the screens use. The prediction horizon is one month: values dated month t minus one explain the return of month t."
+    }
+  },
+  "characteristic_standardisation": {
+    "served_text": {
+      "Operation": "Each month, each of the 29 characteristics (not the constant) is cross-sectionally ranked, demeaned and scaled to the interval from minus one half to plus one half (KPP p.1979: 'Each month, we cross-sectionally rank, demean, and scale the characteristics (except the constant) to the [-0.5, 0.5] interval, following KPS.').",
+      "Exact rule": "Within the month, give each bond its rank among that month's bonds, from 1 for the lowest value upward, with tied values sharing the average of the ranks they occupy. Subtract one from the rank, divide by the largest rank in the month minus one, and subtract one half. The largest rank is the largest of these shared ranks: when several bonds tie at the month's highest value it is smaller than the number of bonds, and each of those bonds gets plus one half; when several bonds tie at the lowest value, their shared rank is above 1, so they get more than minus one half. Without ties the lowest bond gets minus one half and the highest plus one half; a month with a single bond gives no value. Example with five bonds and no ties: the ranks 1 to 5 become minus 0.5, minus 0.25, 0, plus 0.25 and plus 0.5. This is the rule of KPP's public code.",
+      "Bonds ranked": "The ranking is done after the screens and the universe rules, over the bond-months of the month that are complete cases (every characteristic, the return and the previous month's duration and spread present). A bond-month that is screened out, outside the universe or missing any characteristic gets no rank and does not move the other bonds' ranks. KPP's text defines the sample before it ranks (p.1979), and Kelly and Pruitt's code ranks within the complete case.",
+      "Consequence": "Only the order of bonds within a month enters the model: a transform that keeps the order (a logarithm, a change of units, adding a constant, a positive rescaling) changes nothing; a change that reorders bonds does.",
+      "Instruments": "30 instruments: the 29 ranked characteristics and a constant equal to one.",
+      "Timing": "A characteristic dated month t minus one is used with the return of month t."
+    }
+  },
+  "estimation": {
+    "served_text": {
+      "Model": "IPCA, Instrumented Principal Components Analysis: a bond's exposures (loadings) to K latent factors are a linear function of its 30 instruments, through one 30 by K matrix (Gamma) common to every bond and every month of one fit (the model is refitted every month, see the estimation window). Gamma and the factor returns of the training months are the values that minimise the sum of squared model errors (KPP p.1972: 'To estimate IPCA, we find the values of [the factors and Gamma] that minimize the sum of squared model errors.'): the sum, over every bond-month of the training months, of the squared difference between the bond's scaled return and its loadings times that month's factor returns. They are found by alternating least squares (KPP p.1972, footnote 6: 'IPCA estimates are found via a fast-converging alternating least squares algorithm based on the first-order conditions above.'); the steps, the starting values and the stopping rule are given under fitting loop, and the rotation under identification.",
+      "Fitting loop": "One step of the loop, given the current Gamma: (1) for each training month, the factor returns are the cross-sectional least-squares regression, with no intercept, of that month's scaled returns on the bonds' loadings computed with the current Gamma (KPP equation 2); (2) given these factor returns, the new Gamma is the least-squares solution pooled over every bond-month of the training months (KPP equation 3), with no penalty or ridge term; (3) the new Gamma and the factor returns are rotated as described under identification. Starting values: the first refit (for the first out-of-sample month) starts from the singular value decomposition of the matrix of characteristic-managed portfolio returns of its training months, one row per instrument and one column per month, each month's column being the sum over bonds of the instrument times the bond's scaled return, divided by that month's number of bonds (KPP equation 4); the starting Gamma is the first K left singular vectors, and the starting factor returns are the first K singular values times the first K right singular vectors. Every later refit starts from the previous refit's final Gamma and final factor returns, the factor returns of the one new training month being set to each factor's average over the previous training months. Stopping rule: after each step, the change is the largest absolute difference between the new and the previous values over every element of Gamma and every element of the factor returns (for the first step of a refit, the previous values are its starting values, including the starting factor returns of the new training month); the loop stops after the first step whose change is 0.0001 or less, and at the latest after 2,001 steps (KPP's code takes a step while its step count, starting from zero, is at most 2,000).",
+      "Identification": "The factors are identified only up to a rotation (KPP p.1973: 'We follow the identification scheme outlined by KPS and impose that [Gamma beta transposed times Gamma beta] is the identity matrix, that the unconditional second moment matrix of the factors is diagonal with descending diagonal entries, and that the mean of each factor is nonnegative. These assumptions have no impact on model fit, they merely pin down a uniquely identified solution to the estimation problem.'). KPP's code imposes this at the end of every step of the fitting loop, in this order: (a) R1 is the upper-triangular Cholesky factor of Gamma transposed times Gamma; (b) R2 is the matrix of left singular vectors, in order of descending singular value, of R1 times F times F transposed times R1 transposed, where F is the K by T matrix of the training months' factor returns; (c) Gamma is replaced by Gamma times the inverse of R1 times R2, and F by the inverse of R2 (equal to its transpose) times R1 times F; (d) for each factor whose average return over the training months is negative, the signs of that factor's returns and of its column of Gamma are reversed; a factor whose average is exactly zero is left as it is. The rotation changes neither the fitted values nor the expected returns, but the stopping rule measures the changes in the rotated Gamma and factor returns.",
+      "Number of factors": "K equals 5.",
+      "Intercept": "None: the intercept matrix (Gamma alpha) is restricted to zero.",
+      "Estimation window": "Expanding, refitted every month: for out-of-sample month t the model is fitted on all sample months before t. The first refit, for the first out-of-sample month, uses the 36 initial training months; each later refit adds one month. The months are counted over the months present in the panel.",
+      "Sample and out-of-sample months": "The sample runs from August 2003 to September 2020, 206 calendar months. The first 36 months, August 2003 to July 2006, are the initial training sample (KPP, Table IV note, p.1983: 'The first out-of-sample test observation is 36 months after the start of our sample'). The out-of-sample months run from August 2006 to September 2020, 170 calendar months.",
+      "Expected return": "The expected return of bond i for month t is its loadings (its instruments dated t minus one, through the Gamma of the refit for month t) times the average, over the training months, of the factor returns that the fitting loop returned at its last step for that refit, 'the average factor return estimated up to date t' (KPP p.1976, footnote 12). These training factor returns are the loop's own final estimates, rotated together with Gamma at that step; they are not recomputed by a new regression on the final Gamma. The spread portfolio sorts on it. The factor return realised in month t is never used to sort; it is used only for the fit statistics and for the tangency portfolio's realised return.",
+      "Realised factor return": "For month t, the K factor returns are the cross-sectional least-squares regression, with no intercept, of that month's scaled returns on the bonds' loadings (the instruments on the row of month t, which are dated t minus one, through the Gamma of the refit for month t). Each factor is therefore a portfolio of that month's bonds, with one weight per bond. The fitted value of bond i for month t is its loadings times these realised factor returns.",
+      "In-sample fit": "Besides the monthly out-of-sample refits, the model is fitted once on every bond-month of all sample months (August 2003 to September 2020), with the constant instrument, by the same fitting loop and identification, starting from the singular value decomposition of all sample months' managed portfolios, and stopping after the first step whose change is 0.0001 or less, at the latest after 1,001 steps (KPP's in-sample code takes a step while its step count, starting from zero, is at most 1,000). The in-sample fitted value of a bond-month is its loadings (its instruments times this Gamma) times that month's factor returns from this fit. KPP Table III (p.16) reports the statistics of the evaluation section on these fitted values; Table IV (p.17) on the out-of-sample fitted values.",
+      "Characteristic importance": "The importance of an instrument (a characteristic, or the constant) is the impact KPP print in Table IX (p.1991): the square root of the mean of the squared elements of the instrument's row of Gamma, here the Gamma of the in-sample fit. KPP's text speaks of the sum; their printed numbers are the root of the mean, and with K = 5 the squared impacts of all instruments add to 1. A rotation of the factors does not change it."
+    }
+  },
+  "portfolio_construction": {
+    "served_text": {
+      "Spread portfolio": "Each out-of-sample month, from the bonds of that month and their expected returns: the short leg holds every bond whose expected return is at or below the 20th percentile of the month's expected returns, and the long leg every bond at or above the 80th percentile (percentile rule below). Each leg is equally weighted: each long bond has weight one divided by the number of long bonds, each short bond minus one divided by the number of short bonds. The legs can hold different numbers of bonds, and with ties at a cut a leg can hold more than a fifth of the bonds. The portfolio is rebuilt every month. Its return is the long leg's average scaled return minus the short leg's average scaled return (KPP p.1976: 'The strategy is a zero-cost long-short portfolio taking an equal-weighted long position in bonds in the highest quintile of [expected return] and a short position in the lowest quintile. We reconstitute portfolios each month based on the most recent model estimates.').",
+      "Percentile rule": "To find the p-th percentile of a month's n expected returns: sort them from lowest to highest; the i-th lowest value is placed at the percentile 100 times (i minus one half) divided by n; a requested percentile between two placed values is read off the straight line joining those two values; a requested percentile at or below the first placed value is the lowest value, and one at or above the last placed value is the highest value. Example with 10 bonds: the values sit at the percentiles 5, 15, 25 and so on up to 95, so the 20th percentile is halfway between the 2nd and 3rd lowest expected returns and the short leg holds the 2 lowest bonds (more if tied); the 80th percentile is halfway between the 8th and 9th lowest and the long leg holds the 2 highest.",
+      "Tangency portfolio weights": "At each out-of-sample month, using only the factor returns estimated for the training months, the same training factor returns as for the expected return (KPP p.1976: 'We calculate the tangency portfolio on an out-of-sample basis, using an expanding history of IPCA factor returns to calculate the factors' covariance matrix and means.'): 1. Compute the mean of each factor's return and the sample covariance matrix of the K factor returns (the covariance divides by the number of months minus one). 2. Find the weight vector whose product with this covariance matrix equals the mean vector; nothing is added to the covariance matrix. 3. Divide every weight by the sum of the weights, so that they sum to one. 4. If the expected return of these weights (the sum of each weight times its factor's mean) is negative, reverse the sign of every weight. 5. Multiply every weight by the number that makes the volatility of the weighted factors, under the same covariance matrix, equal to 1 percent a month. These five steps are KPP's public code. The number in step 5 differs from month to month, so it changes the monthly returns, the Sharpe ratio, the turnover and the costs: it must be applied in every month.",
+      "Tangency return": "The tangency portfolio's return in month t is the sum over factors of each weight times that factor's return realised in month t. This is not look-ahead: each factor is a portfolio of the month's bonds whose weights come from the model fitted on training months.",
+      "Tangency weights on bonds": "Each factor holds one weight per bond (see estimation, realised factor return). A bond's tangency weight is the sum over factors of the factor's tangency weight times that factor's weight on the bond. These bond weights are the ones whose changes give the tangency portfolio's turnover and transaction cost.",
+      "Weight smoothing": "KPP equation 14 (p.1990), applied as KPP's public code applies it, to both portfolios, the spread portfolio and the tangency portfolio, on their bond weights in the scaled returns (the same weights the cost is charged on): this month's smoothed weight is one minus gamma times the model's weight plus gamma times last month's smoothed weight. In the first out-of-sample month the smoothed weights are the model's weights. In each later month the rule is applied to every bond held last month or in this month's cross-section: a bond with no smoothed weight last month counts as zero there, and a bond of this month's cross-section outside the spread portfolio's legs has a model weight of zero. A bond held last month that is not in this month's cross-section (it has no return this month) is sold: it has no smoothed weight this month, and the sale counts in the turnover and the cost. The smoothed portfolio's gross return is the sum over its bonds of the smoothed weight times the bond's scaled return; its net return, turnover and Sharpe ratios are computed as in the evaluation section. The main result is gamma equal to 0, the model itself. The grid 0, 0.1, 0.2 and so on up to 0.9 is reported for both portfolios (KPP Table VIII, p.1990); KPP's best value, 0.3, and the best value of the grid on this panel are both picked after seeing the evaluation period, so neither is a choice an investor could have made."
+    }
+  },
+  "evaluation": {
+    "served_text": {
+      "Transaction cost": "18.9 basis points one way (KPP's code charges 0.00189; the text says 19 basis points, p.1989). The net return of month t is month t's gross return minus 0.00189 times the sum over bonds of the absolute change in weight between month t and month t plus one: KPP's code pairs each month's return with the cost of the trade made after that month (the paper's equation 12 is written with the change between month t minus one and month t; the code's pairing is the one used here). The change is taken over all bonds held in either month: a bond that leaves is sold in full, a bond that enters is bought in full. Building the first out-of-sample book is never charged, and the last out-of-sample month has no net return, because no trade follows it.",
+      "Cost base": "The cost is charged on the changes in the bond weights of the portfolio construction section, which are weights in the scaled bond returns (the weights of KPP equation 12, which multiply the scaled returns); for the tangency portfolio these are the bond weights formed from the factor weights.",
+      "Gross and net results": "Both are reported, for both strategies. The returns are the portfolios' scaled returns. Gross Sharpe ratio: the mean monthly gross return divided by the standard deviation of the monthly gross return, times the square root of 12, over all 170 out-of-sample months, August 2006 to September 2020, for both portfolios; this standard deviation divides by the number of months, not by the number of months minus one, as KPP's code computes it. Net Sharpe ratio: the mean monthly net return divided by the standard deviation of the monthly gross return (not of the net return), times the square root of 12, as KPP's code computes it, over the months that have a net return, August 2006 to August 2020, 169 months, for both portfolios; this standard deviation is taken over the same 169 months and divides by the number of months minus one.",
+      "Turnover": "KPP equation 13 as KPP's code computes it, on the same scaled bond weights as the cost: for each month t from August 2006 to August 2020, the sum over bonds of the absolute change in weight between month t and month t plus one (bonds held in either month, a missing weight counted as zero), divided by the sum over bonds of the absolute weights held in month t; the reported turnover is the average of this ratio over those 169 months. Building the first book is not counted. The same rule gives the turnover of each smoothed portfolio.",
+      "Fit statistics": "Four statistics on two sets of test assets: the individual bonds, and the 30 characteristic-managed portfolios (each month, for each instrument, the sum over bonds of the instrument times the bond's scaled return, divided by the number of bonds). In every statistic below, 'return' means the scaled return. The R-squared denominators are sums of squared returns, not demeaned, a benchmark of zero (KPP p.1975: 'Benchmarking the R2 against a mean of zero is a simple way to avoid this pitfall.'). Total R-squared: one minus the sum of squared residuals divided by the sum of squared returns, over all bond-months (equation 6). Time-series R-squared, the main value, as KPP's code computes it: for each asset with more than 36 months, one minus its sum of squared residuals divided by its sum of squared returns, averaged over those assets weighted by each asset's number of months; the paper's equation 7 is also computed and reported beside it. Cross-section R-squared, the main value, as KPP's code computes it: for each month with more than 5 test assets (bonds, or portfolios for the managed-portfolio set), the same ratio over that month's assets, averaged over those months weighted by each month's number of assets; the paper's equation 8 is also computed and reported beside it. Relative pricing error, the main value, as KPP's code computes it: for each asset with more than 36 months, its average residual and its average return over its months; the sum over those assets of the squared average residual times the asset's number of months, divided by the sum over those assets of the squared average return times the asset's number of months; the paper's equation 9 (every asset, unweighted: the sum over assets of the squared average residual divided by the sum over assets of the squared average return) is also computed and reported beside it. In every statistic the residual is the asset's return minus its fitted value, the fitted value using that month's realised factor returns (see estimation).",
+      "Evaluation window": "The out-of-sample months August 2006 to September 2020, 170 calendar months; the only window reported. The gross Sharpe ratios use all 170 months; the net returns, the net Sharpe ratios and the turnover use the 169 months August 2006 to August 2020 (see transaction cost)."
+    }
+  },
+  "characteristics": {
+    "Bond age": {
+      "spec": {
+        "row": 1,
+        "definition": "KPP: \"Bond age is measured in years\" (Appendix A, p.2002). The time since the bond's offering date, in years.",
+        "formula": "years since the offering date",
+        "formula_wrds": "age = OSBAP age: (date of the bond's\n      month-end trade - FISD\n      MERGEDISSUE.OFFERING_DATE) / 365.25",
+        "window": "none",
+        "frequency_and_lag": "monthly: at the bond's month-end trade, from the fixed offering date",
+        "source_data": "OSBAP <b>age</b>, FISD offering_date",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Counted from FISD's offering date to the bond's last trade in the month, in days divided by 365.25 (the OSBAP panel's construction; KPP give only the unit).",
+          "Served, not generated: under Oracle 1 this row is the OSBAP panel's own column (age), which the bond panel the generated code reads already carries, and OSBAP counts the age to the bond's last trade date in the month, which that panel does not hold; it is a served input, like Spread and Duration, and no module is written for it. Under Oracle 2 the row is generated (Kelly and Pruitt's offering-month arithmetic, the oracle_2 sub-block)."
+        ]
+      },
+      "build": {
+        "built_column": "age",
+        "output_file": "main_panel_2025.parquet",
+        "build_script": "OSBAP panel",
+        "build_status": "BUILT"
+      }
+    },
+    "Coupon": {
+      "spec": {
+        "row": 2,
+        "definition": "KPP: coupon is one of the \"attributes of the bond issue\" (Appendix A, p.2002). The bond's annual coupon rate, in per cent of face value.",
+        "formula": "annual coupon rate, per cent",
+        "formula_wrds": "coupon = FISD MERGEDISSUE.COUPON",
+        "window": "none",
+        "frequency_and_lag": "fixed at issue",
+        "source_data": "FISD <b>coupon</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "FISD's coupon rate, fixed at issue (the data's value; KPP say only that coupon is an attribute of the issue).",
+          "Construction rule: The bond's coupon is that of the first FISD issue row with its CUSIP (the CUSIP with leading and trailing spaces removed and upper-cased)."
+        ]
+      },
+      "build": {
+        "built_column": "coupon",
+        "output_file": "fisd_chars.parquet",
+        "build_script": "build_fisd_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Face value": {
+      "spec": {
+        "row": 3,
+        "definition": "KPP: face value is one of the \"attributes of the bond issue\" (Appendix A, p.2002). Measured as the amount of the issue outstanding, as in Israel, Palhares and Richardson (2018), the source Table AI cites.",
+        "formula": "amount outstanding, fce_val x 1,000 USD",
+        "formula_wrds": "fce_val = OSBAP fce_val, thousands of USD\nsource: FISD AMT_OUT_HIST.AMOUNT_OUTSTANDING,\n  the latest figure on or before the\n  month-end trade, else the offering amount",
+        "window": "none",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OSBAP <b>fce_val</b>",
+        "provenance": "FROM_CITATION (IPR 2018)",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The amount outstanding, as Israel, Palhares and Richardson (2018), the source Table AI cites; KPP do not say whether face value means the amount issued or the amount outstanding.",
+          "Served, not generated: this row is the OSBAP panel's own column (fce_val), which the bond panel the generated code reads already carries; it is a served input under both oracles, like Spread and Duration, and no module is written for it."
+        ]
+      },
+      "build": {
+        "built_column": "fce_val",
+        "output_file": "main_panel_2025.parquet",
+        "build_script": "OSBAP panel",
+        "build_status": "BUILT"
+      }
+    },
+    "Book-to-price": {
+      "spec": {
+        "row": 4,
+        "definition": "KPP: \"the sum of shareholders' equity and preferred stock divided by equity market capitalization for the issuing firm\" (Appendix A, p.2002). KPP add preferred stock to \"shareholders' equity\" here and subtract it from the same words in Book leverage (row 15); Compustat's SEQ already contains preferred stock, so the sum is read as SEQ and preferred stock is counted once. Where SEQ is missing: CEQ plus preferred stock, else total assets minus total liabilities. Canadian-dollar accounts are converted to US dollars at the rate of the fiscal year end.",
+        "formula": "book equity INCLUDING preferred stock, divided by market cap.<br/>be_incl = <b>seq</b>; else <b>ceq</b> + preferred; else <b>at</b> - <b>lt</b>.<br/>preferred = <b>pstkrv</b>, else <b>pstkl</b>, else <b>pstk</b>, else 0. The addition happens only where the base excludes preferred, so preferred is never counted twice.<br/>market cap = the firm's <b>MthCap</b> summed over its share classes, at month t, in thousands; divided by 1,000 to meet Compustat's millions. Accounts in Canadian dollars are converted to US dollars at the fiscal year end. Book equity at or below zero gives a missing value. An annual record is used from 6 months after the fiscal year end for 12 months.",
+        "formula_wrds": "BE = SEQ\n   if SEQ is missing:  BE = CEQ + PSTK*\n   if both missing:    BE = AT - LT\nPSTK* = PSTKRV, else PSTKL, else PSTK, else 0\nmcap = the firm's market capitalisation, row 9 (thousands of dollars)\n\nFX = US dollars per unit of the firm's reporting currency at its\n     fiscal year end (1 for US-dollar firms)\n\nBook-to-price = (BE x FX) / (mcap / 1000)   [/1000: CRSP thousands to millions, matching Compustat's units]",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months, held 12 months; mcap monthly",
+        "source_data": "Compustat annual, CRSP <b>MthCap</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Preferred stock is counted once: \"the sum of shareholders' equity and preferred stock\" is read as Compustat SEQ, which already contains preferred stock; adding PSTK to SEQ would count it twice.",
+          "Where SEQ is missing: CEQ plus preferred stock, else total assets minus total liabilities (Compustat AT minus LT, the same chain as Jensen, Kelly and Pedersen's documentation).",
+          "Preferred stock is taken at redemption value, else liquidating value, else par value, else zero.",
+          "Equity market capitalisation is row 9 (CRSP, all share classes).",
+          "Market capitalisation is taken at month t, not at the fiscal year end of the accounts, so the ratio moves monthly (the book figure is held, the market figure is current).",
+          "Book equity at or below zero gives a missing value (as JKP's code, Fama and French 1992 p.441 and Hou, Xue and Zhang 2020 p.2025).",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Accounts reported in Canadian dollars are converted to US dollars at the rate of their fiscal period end, because the amount meets a US-dollar market value.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "bp",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Debt-to-EBITDA": {
+      "spec": {
+        "row": 5,
+        "definition": "KPP: \"Debt-to-EBITDA uses total debt\" (Appendix A, p.2002). Total debt (as row 11, in the reporting currency) divided by EBITDA. Compustat's annual EBITDA only; it is not rebuilt from quarterly items (revtq - xoprq).",
+        "formula": "(<b>dltt</b> + <b>dlc</b>) / <b>ebitda</b>, gross debt, not net of cash, Compustat's ANNUAL EBITDA (its operating income before depreciation) for every issuer that reports a positive one, financial issuers included.<br/>A missing <b>dltt</b> or <b>dlc</b> counts as zero (missing only if both are); a zero or negative <b>ebitda</b> gives a missing value. Both items in the reporting currency. An annual record is used from 6 months after the fiscal year end for 12 months.",
+        "formula_wrds": "Debt-to-EBITDA = ( DLTT + DLC ) / EBITDA\n\nEBITDA > 0 required, else missing;\na missing DLTT or DLC counts as zero (missing only if both are);\nboth items in the firm's reporting currency\n(the currency cancels in the ratio)",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months, held 12 months",
+        "source_data": "Compustat annual",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "A ratio, total debt divided by EBITDA; KPP say only that it \"uses total debt\".",
+          "Total debt as in row 11 (a missing DLTT or DLC counts as zero), but both items stay in the reporting currency, because the currency cancels in a ratio.",
+          "Compustat's annual EBITDA only, for every issuer that reports a positive one, financial issuers included (Compustat's EBITDA is its operating income before depreciation); it is not rebuilt from revenue minus operating expenses, because Compustat says operating expenses are not available for banks.",
+          "A zero or negative EBITDA gives a missing value (the ratio is not reported for a loss-making issuer; a negative ratio would rank it as the least levered), so the bond-month leaves the sample.",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Annual items, not quarterly items.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "dte",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Duration": {
+      "spec": {
+        "row": 6,
+        "definition": "KPP: \"the derivative of the bond value to the credit spread divided by the bond value\", \"calculated by the data vendor's proprietary pricing model\" (Appendix A, p.2002). The vendor's model is not available, so it is rebuilt by moving the option-adjusted spread one basis point either way in the lattice that solves row 18. Reported as -(1/P) dP/ds, positive, as spread duration is usually quoted.",
+        "formula": "-(1/P) dP/ds, by bumping the solved OAS one basis point either side and repricing through the same lattice, call revalued at both bumps<br/>The call schedule is PARSED from FISD, not assumed. <b>initial_call_data</b> in <b>fisd_mergedredemption</b> is a fixed grammar: <i>NC &lt;date&gt;</i> is non-callable until that date, so the date is the first call date; CONT, DISCRETE QTR/SEMI/MO/ANNUAL and DISCRETE ONCE give the exercise frequency; @ PAR and @ PRICES give the strike. An issue without a first call date in the initial call text is priced as a bullet. Make-whole-only and @ PRICES issues price as bullets.",
+        "formula_wrds": "Priced on a Hull-White one-factor trinomial lattice fitted to the Liu-Wu\nzero-coupon curve, with the bond's call schedule from FISD.\n\nspread_dur = -( P(s*+1bp) - P(s*-1bp) ) / (2 x 1bp x P(s*))\n\ns*  = the solved OAS of row 18\nP() = lattice price, the call revalued at each bumped spread\ncash flows from FISD COUPON and MATURITY; P(s*) matched to OSBAP ytm\n\nThe adjusted panel yield ytm is observed at sig_dt. Use the last Liu-Wu curve on or before sig_dt, and measure remaining maturity and time to the first call from sig_dt. A signal date after the formation month is invalid. A missing signal date, unavailable past curve or missing maturity leaves the price undefined; a later curve is never substituted. Store the result at its panel month end.",
+        "window": "none",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OAS engine: FISD <b>initial_call_data</b>, coupon and maturity; Liu-Wu curve; panel <b>ytm</b> and <b>sig_dt</b>",
+        "provenance": "FROM_PAPER + DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP use the data vendor's own model, which is not available. Rebuilt by moving the solved option-adjusted spread one basis point each way in the same Hull-White lattice as row 18, with the call option revalued at both moves.",
+          "Hull-White mean reversion 0.05 and short-rate volatility 0.01 (typical North American calibrations run from 0 to 0.1 and 0.01 to 0.03).",
+          "The first call date and call frequency are read from FISD. Only calls at par are valued, at a price of 100; make-whole calls (including the par call that follows a make-whole period) and calls at a schedule of prices are priced as if the bond had no call: FISD's schedule of call prices is not among the files used.",
+          "Reported as -(1/P) dP/ds, a positive number, as spread duration is usually quoted.",
+          "A spread duration outside 0 to 40 years is set missing (a negative value or one above a consol's duration at a 2.5 percent yield is a lattice artefact).",
+          "Each bond is priced at its own coupon frequency from FISD (1, 2, 4 or 12 payments a year; codes that are not counts stay semi-annual); the lattice step is the coupon period.",
+          "Construction rule: Served, not generated: the oracle's built value is given to the generated code as an input (spread_dur in oracle_oas.parquet, in years); no module is written for this row.",
+          "The adjusted panel yield ytm is observed at sig_dt. Use the last Liu-Wu curve on or before sig_dt, and measure remaining maturity and time to the first call from sig_dt. A signal date after the formation month is invalid. A missing signal date, unavailable past curve or missing maturity leaves the price undefined; a later curve is never substituted. Store the result at its panel month end."
+        ]
+      },
+      "build": {
+        "built_column": "spread_dur",
+        "output_file": "oas_chars.parquet",
+        "build_script": "build_oas.py + oas_engine.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Mom. 6m equity": {
+      "spec": {
+        "row": 7,
+        "definition": "KPP: \"6-2 momentum of the firm's stock returns\" (Appendix A, p.2002). The issuer's stock return SUMMED over months t-5 to t-1 of the column dated t, used for the return of month t+1, so one month is skipped.",
+        "formula": "SUM of the stock's monthly return over months t-5 to t-1 of the column dated t, used for the return of t+1 (6-2) (DNR's equity momentum is a sum)",
+        "formula_wrds": "Mom. 6m equity = sum( CRSP MTHRET[t-5 .. t-1] )",
+        "window": "t-5 to t-1 (t-6 to t-2 relative to the return month), all five months required",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "CRSP <b>MthRet</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The stock's total return (CRSP MthRet), SUMMED over the five months.",
+          "Months t-5 to t-1 of the column dated t, used for the return of month t+1, so one month is skipped (KPP's \"6-2\").",
+          "All five months are required (Jostova et al. require the full formation period).",
+          "Construction rule: The security is the bond's linked PERMNO for that month (the link file); CRSP monthly rows are keyed on (PERMNO, calendar month of MthCalDt), and where a security has two rows in one month the row that comes first in the file is kept (the rows of the main CRSP extract precede those of the extra files, which repeat some months)."
+        ]
+      },
+      "build": {
+        "built_column": "mom6_eq",
+        "output_file": "equity_chars.parquet",
+        "build_script": "build_equity_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Earnings-to-price": {
+      "spec": {
+        "row": 8,
+        "definition": "KPP give no definition; Table AI cites Correia, Richardson and Tuna (2012). Net income over the last four quarters divided by equity market capitalisation.",
+        "formula": "sum of <b>niq</b> over the four most recent fiscal quarters on the fiscal-quarter calendar (a missing quarter gives a missing sum), summed in the reporting currency and then converted to US dollars once, at the rate of the month in which the latest of the four fiscal quarters ends (the quarter attached to the bond-month), where the accounts are in Canadian dollars; it is not converted quarter by quarter, divided by market cap at month t (the firm's <b>MthCap</b> summed over its share classes, / 1,000). Negative earnings are kept. A quarterly record is used from its report date, else 4 months after the quarter end, for 6 months.",
+        "formula_wrds": "ni_ttm = sum( NIQ over the four most recent fiscal quarters,\n         on the fiscal-quarter calendar; a missing quarter\n         gives a missing value )\nmcap = the firm's market capitalisation, row 9 (thousands of dollars)\n\nFX = US dollars per unit of the reporting currency at the end of the latest of the four fiscal quarters (1 for US-dollar firms); the four-quarter sum is converted once, not quarter by quarter\n\nEarnings-to-price = ( ni_ttm x FX ) / (mcap / 1000)   [the division is the ONE conversion to millions, matching Compustat's units]",
+        "window": "4 quarters",
+        "frequency_and_lag": "quarterly, RDQ else 4 months, held 6 months; mcap monthly",
+        "source_data": "Compustat quarterly, CRSP <b>MthCap</b>",
+        "provenance": "FROM_CITATION (Correia et al. 2012)",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Net income summed over the four most recent fiscal quarters, as Correia, Richardson and Tuna (2012), the source Table AI cites; a missing quarter gives a missing value.",
+          "Equity market capitalisation is row 9, at month t.",
+          "Negative earnings are kept; the rank standardisation places them at the bottom.",
+          "Quarterly accounts are used from the report date (RDQ), else 4 months after the quarter end; the latest fiscal quarter available at the month is taken.",
+          "A quarterly record is used for 6 months after it becomes usable; afterwards the item is missing until the next record qualifies.",
+          "Accounts reported in Canadian dollars are converted to US dollars at the rate of their fiscal period end, because the amount meets a US-dollar market value. Here the four quarterly net incomes are summed in the reporting currency and the sum is converted once, at the rate of the latest of the four fiscal quarters' end.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins.",
+          "Construction rule: Two quarterly rows with the same gvkey and datadate are merged item by item, the first non-missing value of each, the industrial row (cogsq present) taken first, then the remaining row, then file order (as the annual rows).",
+          "Construction rule: A quarterly record becomes usable at its report date rdq, or 4 months after the quarter end when rdq is missing or earlier than the quarter end (a vendor error), and is used for the 6 monthly rows from that month on; among the records usable at a month the latest fiscal quarter is taken, so an earlier quarter never outranks a later one that became usable sooner.",
+          "Construction rule: Windows over quarters run on the firm's complete fiscal-quarter calendar (fiscal year x 4 + fiscal quarter): a quarter with no record is a gap inside the window, not skipped. Two quarterly records of a firm can carry the same fiscal year and fiscal quarter with different quarter-end dates (after a change of fiscal year end); both are kept, as two consecutive positions on the firm's quarter calendar in order of quarter-end date, and each counts as one quarter in every window over quarters."
+        ]
+      },
+      "build": {
+        "built_column": "ep",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Equity market cap.": {
+      "spec": {
+        "row": 9,
+        "definition": "KPP give no definition; Table AI cites Choi and Kim (2018), who take market capitalisation from CRSP. The issuer's equity market capitalisation, all its share classes together.",
+        "formula": "equity market capitalisation from CRSP, summed over the firm's share classes (PERMCO)",
+        "formula_wrds": "Equity market cap. = sum over the firm's share classes\n       (same CRSP PERMCO) of CRSP MthCap,\n       CRSP's month-end market capitalisation\n       of the security (MthPrc x ShrOut),\n       thousands of USD; following Correia,\n       Richardson and Tuna",
+        "window": "none",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "CRSP <b>MthCap</b>",
+        "provenance": "FROM_CITATION (Choi-Kim 2018)",
+        "pipeline_lag": 1,
+        "decisions": [
+          "From CRSP, not Compustat, because Choi and Kim (2018), the source Table AI cites, take it from CRSP.",
+          "Summed over all the company's equity share classes (same CRSP PERMCO, positive market value) in the month, following Correia, Richardson and Tuna.",
+          "Where the company total is missing, the linked share class's own market value is used, whatever its security type or sign.",
+          "Construction rule: CRSP monthly rows are keyed on (PERMNO, calendar month of MthCalDt); where a security has two rows in one month the row that comes first in the file is kept (before the security-type and market-value screens) (the main extract's rows precede the extra files'). The firm is the link file's PERMCO for that month; where the firm sum is missing the linked security's own MthCap is used.",
+          "Construction rule: A CRSP row counts as an equity share class when its SecurityType is EQTY or is missing (it is missing on every row of one extra CRSP extract, which has no such column, and blank on some rows of the other files), whatever file the row comes from; a row of any other type, such as FUND, is left out of the company total, as is a row with market value at or below zero."
+        ]
+      },
+      "build": {
+        "built_column": "mcap",
+        "output_file": "equity_chars.parquet",
+        "build_script": "build_equity_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Equity volatility": {
+      "spec": {
+        "row": 10,
+        "definition": "KPP give no definition; Table AI cites Campbell and Taksler (2003). Annualised standard deviation of the issuer's daily stock return in excess of the market, with the market beta set to one. Over the 180 calendar days before month end t, as Campbell and Taksler; no minimum number of observations.",
+        "formula": "sqrt(252) x standard deviation of the daily equity return in excess of the CRSP value-weighted index, beta imposed at one",
+        "formula_wrds": "x_d = CRSP DLYRET[d] - CRSP index VWRETD[d]\n\nEquity volatility = sqrt(252) x sd( x_d over the 180 calendar days (d - 180 days, d], where d is the stock's\n         last day with an excess return strictly before month end t, at most 10 days before the day\n         before month end (else no value); at least 2 returns, the arithmetic minimum of a\n         sample standard deviation )",
+        "window": "180 calendar days (d - 180 days, d], d the stock's last day with an excess return strictly before month end t (at most 10 days before the day before month end, else no value); at least 2 returns",
+        "frequency_and_lag": "daily, window ending on the stock's last day with an excess return strictly before month end t",
+        "source_data": "CRSP <b>DlyRet</b> minus index <b>vwretd</b>",
+        "provenance": "FROM_CITATION (Campbell-Taksler 2003)",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Campbell and Taksler (2003), the source Table AI cites, supply the daily return in excess of the CRSP value-weighted index with the market beta set to one, over the 180 calendar days before the date; annualising with the square root of 252 is added here.",
+          "Measured at the calendar month end, not at the bond's transaction date as in Campbell and Taksler.",
+          "No minimum number of daily returns.",
+          "Construction rule: Daily rows with a missing return are dropped, and a day repeated for a security counts once; the excess return is the day's return minus the CRSP value-weighted index return (vwretd) of the same day, and a day without an index return is dropped; the security is the bond's linked PERMNO for that month.",
+          "Construction rule: The window does not end on the calendar day before the month end but on the stock's own last day with an excess return strictly before the month end (a month end on a weekend or holiday, or a stock that stopped trading, ends it earlier); that day may be at most 10 days before the day before the month end, else the month has no value. The window is the 180 calendar days ending on that day d, from d - 180 days (excluded) to d (included); the standard deviation is the sample one (divided by n - 1) over the excess returns in it."
+        ]
+      },
+      "build": {
+        "built_column": "eq_vol",
+        "output_file": "equity_chars.parquet",
+        "build_script": "build_equity_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Firm total debt": {
+      "spec": {
+        "row": 11,
+        "definition": "KPP give no definition and no reference. The issuer's long-term plus short-term debt.",
+        "formula": "(<b>dltt</b> + <b>dlc</b>) x FX, minority interest excluded; a missing <b>dltt</b> or <b>dlc</b> counts as zero (missing only if both are); FX = US dollars per unit of the reporting currency at the fiscal year end, 1 for US-dollar firms. An annual record is used from 6 months after the fiscal year end for 12 months.",
+        "formula_wrds": "Firm total debt = ( DLTT + DLC ) x FX     (minority interest excluded;\n            a missing DLTT or DLC counts as zero,\n            missing only if both are)\n\nFX = US dollars per unit of the firm's reporting currency at its\n     fiscal year end (1 for US-dollar firms)",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months, held 12 months",
+        "source_data": "Compustat annual",
+        "provenance": "DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP give no definition and no source. Long-term plus short-term debt (DLTT + DLC), minority interest excluded.",
+          "A missing DLTT or DLC counts as zero; the total is missing only where both are (Compustat leaves DLC blank for a firm with no short-term debt; the rule of Jensen, Kelly and Pedersen's documentation).",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Accounts reported in Canadian dollars are converted to US dollars at the rate of their fiscal period end, because the amount meets a US-dollar market value.",
+          "Annual items, not quarterly items.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "firm_debt",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Mom. 6m": {
+      "spec": {
+        "row": 12,
+        "definition": "KPP: \"6-2 momentum of bond returns\" (Appendix A, p.2002). Built on the bond's total return, SUMMED (as DNR) over months t-5 to t-1 of the column dated t and used for the return of month t+1, so one month is skipped.",
+        "formula": "SUM of the total bond return over the five calendar months t-5 to t-1 before the column dated t, all five present, used for the return of t+1 (summed, as DNR; calendar months)",
+        "formula_wrds": "Mom. 6m = sum( OSBAP ret_vw over the calendar months t-5..t-1,\n                 each with ret_vw )\n         (the bond's total return, summed; all five months required)",
+        "window": "t-5 to t-1 relative to the column date (t-6 to t-2 relative to the return month), all five calendar months required",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OSBAP <b>ret_vw</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The bond's total return, not the credit excess return: KPP write \"bond return\" here and \"credit excess return\" only for Value-at-risk.",
+          "SUMMED over the five months, as DNR.",
+          "Months t-5 to t-1 of the column dated t, used for the return of month t+1, so one month is skipped (KPP's \"6-2\").",
+          "Five CALENDAR months, all required: one rule for every look-back characteristic of both oracles; the papers state their windows in months.",
+          "Construction rule: A bond-month enters the return series when ret_vw is present, regardless of Treasury-return availability, and a bond-month that itself lacks ret_vw gets no value, however complete its earlier months are; the window counts calendar months, a month without a qualifying return being a gap."
+        ]
+      },
+      "build": {
+        "built_column": "mom6_m",
+        "output_file": "monthly_window_chars.parquet",
+        "build_script": "build_monthly_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Mom. 6m industry": {
+      "spec": {
+        "row": 13,
+        "definition": "KPP: \"industry-adjusted 6-2 momentum of bond returns\" (Appendix A, p.2002). KPP do not say how the adjustment is made; built as Mom. 6m minus the face-value-weighted mean of Mom. 6m within the issuer's Fama-French 17 industry of that month, from a dated SIC code: the issuer's Compustat historical SIC (sich) of its latest fiscal year ending at least 6 months before the month (the availability of the annual accounts), else CRSP's SICCD of the linked security in that month, mapped by Ken French's SIC ranges (a code in no range counts as 'Other'); a bond-month with neither code has no industry and enters no mean (the 17 industries as DNR), in the same month, the issuer's own bonds included.",
+        "formula": "Mom. 6m minus the face-value-weighted mean of Mom. 6m within the issuer's dated Fama-French 17 industry in the same month (Compustat sich, else CRSP SICCD), own firm included",
+        "formula_wrds": "industry = Fama-French 17 industry (1 to 17) of the\n           dated SIC: Compustat sich of the latest\n           fiscal year ending at least 6 months before\n           the month, else CRSP SICCD of that month\nweight   = OSBAP fce_val\n\nMom. 6m industry = mom6_m - weighted_mean( mom6_m | same industry, same month )",
+        "window": "as row 12: the five calendar months t-5 to t-1, all required",
+        "frequency_and_lag": "monthly, at month end t, as row 12",
+        "source_data": "Mom. 6m, Compustat <b>sich</b>, CRSP <b>SICCD</b>, OSBAP <b>fce_val</b>",
+        "provenance": "DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP do not say how momentum is industry-adjusted. Mom. 6m minus the mean of Mom. 6m within the issuer's industry in the same month, the issuer's own bonds included.",
+          "Industries are the Fama-French 17 (DNR: 'Portfolios are formed based on the Fama-French Industry 17 classification'), from a dated SIC code: Compustat's historical SIC (sich), usable from 6 months after its fiscal year end (as the annual accounts; Ken French assigns industries at the end of June of year t with the Compustat SIC of the fiscal year ending in t-1), else CRSP's SICCD of the month, the order of Jensen, Kelly and Pedersen's code and of Ken French's industry portfolios; the OSBAP panel's code (FISD's issuer code, one undated value per issuer) is not used. KPP's 'industry-adjusted' construction (demeaning) is used, not DNR's industry-portfolio momentum.",
+          "The mean is weighted by face value (amount outstanding).",
+          "The mean is taken over every bond in the panel that month, all countries, not only the complete-case sample.",
+          "Construction rule: The group is every bond in the panel that month with that industry code and a value of Mom. 6m, all countries; the weights are the bonds' face values (fce_val) clipped at zero, with 1e-12 added to each weight so a group of zero weights still has a mean."
+        ]
+      },
+      "build": {
+        "built_column": "mom6_ind",
+        "output_file": "momentum_derived.parquet",
+        "build_script": "build_momentum_derived.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Mom. 6m x ratings": {
+      "spec": {
+        "row": 14,
+        "definition": "KPP: \"bond return momentum times the numerical rating\" (Appendix A, p.2002). Mom. 6m (row 12) times the rating (row 22).",
+        "formula": "Mom. 6m multiplied by the numerical rating of row 22",
+        "formula_wrds": "Mom. 6m x ratings = mom6_m x rating        (rating as in row 22)",
+        "window": "as row 12: the five calendar months t-5 to t-1, all required",
+        "frequency_and_lag": "monthly, at month end t, as row 12",
+        "source_data": "Mom. 6m, FISD <b>rating</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Mom. 6m (row 12) times the rating of row 22; it takes every choice of those two rows."
+        ]
+      },
+      "build": {
+        "built_column": "mom6_rat",
+        "output_file": "momentum_derived.parquet",
+        "build_script": "build_momentum_derived.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Book leverage": {
+      "spec": {
+        "row": 15,
+        "definition": "KPP: \"shareholder's equity and long-/short-term debt and minority interest minus cash and inventories, divided by shareholder's equity minus preferred stock\" (Appendix A, p.2002). Shareholders' equity is SEQ (preferred stock included; else CEQ plus preferred stock) in the numerator and SEQ minus preferred stock (else CEQ) in the denominator, so preferred stock is never counted twice; Book-to-price (row 4) reads the same words differently.",
+        "formula": "(be_incl + debt + <b>mib</b> - <b>che</b> - <b>invt</b>) / be_excl<br/>be_incl = <b>seq</b>; else <b>ceq</b> + preferred; else <b>at</b> - <b>lt</b><br/>be_excl = <b>seq</b> - preferred; else <b>ceq</b>; else <b>at</b> - <b>lt</b> - preferred<br/>debt = <b>dltt</b> + <b>dlc</b>, a missing item counted as zero. A missing <b>mib</b> or <b>invt</b> counts as zero; a missing <b>che</b> gives a missing value. An annual record is used from 6 months after the fiscal year end for 12 months. A denominator at or below zero gives a missing value.",
+        "formula_wrds": "BE_incl = SEQ; else CEQ + PSTK*; else AT - LT\nBE_excl = SEQ - PSTK*; else CEQ; else AT - LT - PSTK*\nPSTK*   = PSTKRV, else PSTKL, else PSTK, else 0\nDEBT    = DLTT + DLC, a missing item counted as zero (missing only if both are)\n\nBook leverage = ( BE_incl + DEBT + MIB - CHE - INVT ) / BE_excl\n\nmissing MIB or INVT counts as zero; missing CHE gives a missing value\nmissing where BE_excl <= 0",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months, held 12 months",
+        "source_data": "Compustat annual",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Numerator: shareholders' equity including preferred stock, as row 4 (SEQ, else CEQ plus preferred stock, else total assets minus total liabilities).",
+          "Denominator, \"shareholder's equity minus preferred stock\": SEQ minus preferred stock, else CEQ, else total assets minus total liabilities minus preferred stock, in that order.",
+          "Preferred stock enters once: added only where the base excludes it, subtracted only where it includes it; Book-to-price reads the same words the other way.",
+          "Preferred stock is taken at redemption value, else liquidating value, else par value, else zero.",
+          "A missing minority interest or inventories counts as zero; a missing cash value leaves the characteristic missing.",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Annual items, not quarterly items.",
+          "The denominator at or below zero gives a missing value (as JKP's code, Fama and French 1992 p.441 and Hou, Xue and Zhang 2020 p.2025).",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "bk_lev",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Market leverage": {
+      "spec": {
+        "row": 16,
+        "definition": "KPP: \"market cap and long-/short-term debt and minority interest and preferred stock minus cash and inventories, divided by market cap\" (Appendix A, pp.2002 to 2003).",
+        "formula": "(mcap + (debt + <b>mib</b> + preferred - <b>che</b> - <b>invt</b>) x FX) / mcap, with mcap the firm's <b>MthCap</b> summed over its share classes at month t, / 1,000; debt = <b>dltt</b> + <b>dlc</b>, a missing item counted as zero; preferred = <b>pstkrv</b>, else <b>pstkl</b>, else <b>pstk</b>, else 0; a missing <b>mib</b> or <b>invt</b> counts as zero, a missing <b>che</b> gives a missing value; FX converts Canadian-dollar accounts at the fiscal year end. An annual record is used from 6 months after the fiscal year end for 12 months.",
+        "formula_wrds": "mcap_m   = the firm's market capitalisation, row 9, / 1000   (millions)\nPSTK*    = PSTKRV, else PSTKL, else PSTK, else 0\nDEBT     = DLTT + DLC, a missing item counted as zero (missing only if both are)\n\nFX = US dollars per unit of the reporting currency at the fiscal year end (1 for US-dollar firms)\n\nMarket leverage = ( mcap_m + ( DEBT + MIB + PSTK* - CHE - INVT ) x FX ) / mcap_m\n\nmissing MIB or INVT counts as zero; missing CHE gives a missing value",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months, held 12 months; mcap monthly",
+        "source_data": "Compustat annual, CRSP <b>MthCap</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Market cap is row 9 (CRSP, all share classes), at month t; total debt as row 11 (a missing DLTT or DLC counts as zero).",
+          "Preferred stock is taken at redemption value, else liquidating value, else par value, else zero.",
+          "A missing minority interest or inventories counts as zero; a missing cash value leaves the characteristic missing.",
+          "Market capitalisation is taken at month t, not at the fiscal year end of the accounts, so the ratio moves monthly.",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Accounts reported in Canadian dollars are converted to US dollars at the rate of their fiscal period end, because the amount meets a US-dollar market value.",
+          "Annual items, not quarterly items.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "mkt_lev",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Turnover volatility": {
+      "spec": {
+        "row": 17,
+        "definition": "KPP: \"the quarterly standard deviation of sales divided by assets\" (Appendix A, p.2003). KPP state no window; Dickerson, Nozawa and Robotti (2025), who cite KPP for it, specify it: \"The volatility is computed over 80 quarters, with a minimum required period of 10 quarters. Thereafter, the volatility is averaged (smoothed) over the preceding 4-quarters in a rolling fashion\" (Table A.1 row 53, PDF page 86). Built that way, with sales SALEQ as DNR name it and assets of the same quarter.",
+        "formula": "sample standard deviation of <b>saleq</b> / <b>atq</b> of the same fiscal quarter over the 80 fiscal quarters ending at the current one, at least 10 present (a missing quarter is a gap, not skipped), then the mean of that value over the four fiscal quarters before the current one (all four required). As Dickerson, Nozawa and Robotti (2025) Table A.1 row 53. A quarterly record is used from its report date, else 4 months after the quarter end, for 6 months.",
+        "formula_wrds": "turn_q = SALEQ[q] / ATQ of the same\n         fiscal quarter\n\nsd80_q = sample sd( turn_q over the 80\n         fiscal quarters ending at q,\n         at least 10 present )\n\nTurnover volatility = mean( sd80 over q-4 .. q-1 (the four quarters before q),\n           all four present )",
+        "window": "80 fiscal quarters, minimum 10, then the average over the four quarters before the current one (q-4 to q-1)",
+        "frequency_and_lag": "quarterly, RDQ else 4 months, held 6 months",
+        "source_data": "Compustat quarterly",
+        "provenance": "FROM_PAPER + DECISION (DNR's construction; same-quarter total assets)",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Sales are Compustat SALEQ and assets ATQ, as DNR name them.",
+          "Assets at the end of the same fiscal quarter, KPP's words with no lag.",
+          "Over the 80 fiscal quarters ending at a quarter, at least 10 present, the sample standard deviation; Turnover volatility of quarter q is the mean of that standard deviation at the four quarters before it, q-4 to q-1, all 4 required (quarter q's own value is not in the mean; DNR state no minimum for the average). A fiscal quarter without a record still has a standard deviation, formed from the ratios inside its window, and it counts in that mean.",
+          "Quarterly accounts are used from the report date (RDQ), else 4 months after the quarter end; the latest fiscal quarter available at the month is taken.",
+          "A quarterly record is used for 6 months after it becomes usable; afterwards the item is missing until the next record qualifies.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins.",
+          "Construction rule: Two quarterly rows with the same gvkey and datadate are merged item by item, the first non-missing value of each, the industrial row (cogsq present) taken first, then the remaining row, then file order (as the annual rows).",
+          "Construction rule: A quarterly record becomes usable at its report date rdq, or 4 months after the quarter end when rdq is missing or earlier than the quarter end (a vendor error), and is used for the 6 monthly rows from that month on; among the records usable at a month the latest fiscal quarter is taken, so an earlier quarter never outranks a later one that became usable sooner.",
+          "Construction rule: Windows over quarters run on the firm's complete fiscal-quarter calendar (fiscal year x 4 + fiscal quarter): a quarter with no record is a gap inside the window, not skipped. Two quarterly records of a firm can carry the same fiscal year and fiscal quarter with different quarter-end dates (after a change of fiscal year end); both are kept, as two consecutive positions on the firm's quarter calendar in order of quarter-end date, and each counts as one quarter in every window over quarters."
+        ]
+      },
+      "build": {
+        "built_column": "turn_vol",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Spread": {
+      "spec": {
+        "row": 18,
+        "definition": "KPP: \"the option-adjusted spread of the bond\" (Appendix A, p.2002). The constant spread over the risk-free curve that reprices the bond once its embedded call is valued. KPP's vendor spread is not available, so it is rebuilt in a Hull-White lattice fitted to the Treasury curve, with the call schedule taken from FISD.",
+        "formula": "the constant spread which, added to every short rate in an arbitrage-free Hull-White lattice fitted to the Liu-Wu curve, reprices the bond with its call revalued; equals the z-spread exactly for a bullet<br/>The call schedule is PARSED from FISD, not assumed. <b>initial_call_data</b> in <b>fisd_mergedredemption</b> is a fixed grammar: <i>NC &lt;date&gt;</i> is non-callable until that date, so the date is the first call date; CONT, DISCRETE QTR/SEMI/MO/ANNUAL and DISCRETE ONCE give the exercise frequency; @ PAR and @ PRICES give the strike. An issue without a first call date in the initial call text is priced as a bullet. Make-whole-only and @ PRICES issues price as bullets.",
+        "formula_wrds": "Hull-White one-factor trinomial lattice fitted to the Liu-Wu zero-coupon\ncurve; the call schedule read from FISD MERGEDREDEMPTION.\n\noas = the s that solves   P_lattice(s, call exercised optimally) = P_market\n\nP_market from OSBAP ytm and the FISD coupon and maturity.\nFor a bond with no call, oas equals the z-spread exactly.\n\nThe adjusted panel yield ytm is observed at sig_dt. Use the last Liu-Wu curve on or before sig_dt, and measure remaining maturity and time to the first call from sig_dt. A signal date after the formation month is invalid. A missing signal date, unavailable past curve or missing maturity leaves the price undefined; a later curve is never substituted. Store the result at its panel month end.",
+        "window": "none",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OAS engine: FISD <b>initial_call_data</b>, coupon and maturity; Liu-Wu curve; panel <b>ytm</b> and <b>sig_dt</b>",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP use the data vendor's spread, which is not available. Rebuilt as the constant spread that reprices the bond in a Hull-White one-factor lattice fitted to the Liu-Wu Treasury curve, with the call option valued.",
+          "Hull-White mean reversion 0.05 and short-rate volatility 0.01 (typical North American calibrations run from 0 to 0.1 and 0.01 to 0.03).",
+          "The first call date and call frequency are read from FISD. Only calls at par are valued, at a price of 100; make-whole calls (including the par call that follows a make-whole period) and calls at a schedule of prices are priced as if the bond had no call: FISD's schedule of call prices is not among the files used.",
+          "This rebuilt spread and the rebuilt duration (row 6), not the panel's own spread and duration, scale the returns and filter the universe.",
+          "A spread outside -5 percent to 140 percent is set missing; bonds with 0.51 years or less to maturity are not priced; cash flows beyond 30 years are cut off.",
+          "Each bond is priced at its own coupon frequency from FISD (1, 2, 4 or 12 payments a year; codes that are not counts stay semi-annual); the lattice step is the coupon period.",
+          "The spread is continuously compounded over the zero curve.",
+          "Construction rule: Served, not generated: the oracle's built value is given to the generated code as an input (oas in oracle_oas.parquet, in decimals (0.01 is 100 basis points)); no module is written for this row.",
+          "The adjusted panel yield ytm is observed at sig_dt. Use the last Liu-Wu curve on or before sig_dt, and measure remaining maturity and time to the first call from sig_dt. A signal date after the formation month is invalid. A missing signal date, unavailable past curve or missing maturity leaves the price undefined; a later curve is never substituted. Store the result at its panel month end."
+        ]
+      },
+      "build": {
+        "built_column": "oas",
+        "output_file": "oas_chars.parquet",
+        "build_script": "build_oas.py + oas_engine.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Operating leverage": {
+      "spec": {
+        "row": 19,
+        "definition": "KPP: \"sales minus EBITDA, divided by EBITDA\" (Appendix A, p.2003). Compustat's annual EBITDA only, for every issuer that reports a positive one, financial issuers included.",
+        "formula": "(<b>revt</b> - <b>ebitda</b>) / <b>ebitda</b>, Compustat's ANNUAL EBITDA only, for every issuer that reports a positive one, financial issuers included; a zero or negative <b>ebitda</b> gives a missing value. An annual record is used from 6 months after the fiscal year end for 12 months.",
+        "formula_wrds": "Operating leverage = ( REVT - EBITDA ) / EBITDA\n\nEBITDA > 0 required, else missing",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months, held 12 months",
+        "source_data": "Compustat annual",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP's \"sales\" is read as Compustat REVT, total revenue.",
+          "Compustat's annual EBITDA only, as row 5; it is not rebuilt from revenue minus operating expenses, because Compustat says operating expenses are not available for banks.",
+          "A zero or negative EBITDA gives a missing value, as in row 5.",
+          "Financial issuers are not excluded: Compustat reports EBITDA (its operating income before depreciation) for banks as for other firms in the current file, so the ratio is built wherever it is positive.",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Annual items, not quarterly items.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "op_lev",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Profitability": {
+      "spec": {
+        "row": 20,
+        "definition": "KPP: \"sales minus cost-of-goods-sold, divided by assets, for nonfinancials; it is sales minus total expenses plus depreciation, divided by shareholder's equity minus preferred stock, for financials\" (Appendix A, p.2003). For non-financial issuers the ratio divides by assets at the end of the same fiscal year, KPP's literal wording. Financial issuers are SIC 60 to 67 (sich, else CRSP's SICCD of the linked security in the month of the fiscal year end; Compustat's header sic is not used); their total expenses are Compustat TCOE for banks and thrifts and XT for the others.",
+        "formula": "non-financial: (<b>revt</b> - <b>cogs</b>) / <b>at</b> of the same fiscal year (total assets at the end of the same fiscal year, not lagged)<br/>bank or thrift: (<b>revt</b> - <b>tcoe</b> + <b>dp</b>) / be_excl<br/>other financial: (<b>revt</b> - <b>xt</b> + <b>dp</b>) / be_excl<br/>be_excl = <b>seq</b> - preferred; else <b>ceq</b>; else <b>at</b> - <b>lt</b> - preferred. A bank or thrift is a firm-year with <b>tcoe</b> in the Bank Annual file; other financial is SIC 60 to 67 (<b>sich</b>, else CRSP's <b>SICCD</b> of the linked security in the month of the fiscal year end); a firm-year with neither code that is not a bank or thrift has no value. An annual record is used from 6 months after the fiscal year end for 12 months. Any missing item in the formula of the issuer's branch (<b>revt</b>, <b>cogs</b>, <b>at</b>, <b>tcoe</b>, <b>xt</b>, <b>dp</b>, or the book equity) gives a missing value, and no item counts as zero except preferred stock: preferred is <b>pstkrv</b>, else <b>pstkl</b>, else <b>pstk</b>, and counts as zero where all three are missing (as in rows 4, 15 and 16). An issuer never falls back to another branch's formula. <b>dp</b> is the annual accounts record's dp (after the two presentation rows are merged); the Bank Annual file supplies only <b>tcoe</b>, and its own dp column is not used.",
+        "formula_wrds": "BE_excl = SEQ - PSTK*; else CEQ; else AT - LT - PSTK*\nPSTK* = PSTKRV, else PSTKL, else PSTK, else 0\n\nnon-financial       Profitability = ( REVT - COGS ) / AT of the same fiscal year (total assets at the end of the same fiscal year, not lagged)\nbank or thrift      Profitability = ( REVT - TCOE + DP ) / BE_excl\nother financial     Profitability = ( REVT - XT   + DP ) / BE_excl\n\nbank: the gvkey-year appears in the Compustat Bank Annual file with TCOE\nother financial: SIC 6000 to 6799",
+        "window": "none",
+        "frequency_and_lag": "annual, 6 months after the fiscal year end, held 12 months",
+        "source_data": "Compustat annual; <b>tcoe</b> (only) from the Bank Annual file, <b>xt</b> from the financial-services presentation row",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP's \"sales\" is read as Compustat REVT, total revenue.",
+          "Non-financial issuers: assets at the end of the same fiscal year, KPP's literal wording ('divided by assets'), as JKP's gp_at in Kelly and Pruitt's file.",
+          "Banks and thrifts are the firm-years with TCOE in Compustat's Bank Annual file, and their total expenses are TCOE. Other financial issuers are SIC 60 to 67, from Compustat's historical SIC (sich), else CRSP's dated SICCD of the security linked to the firm (CCM link valid at the fiscal year end) in the month of the fiscal year end, the order of Jensen, Kelly and Pedersen's code (Compustat first, then CRSP); Compustat's header SIC, the current code, is not used. A firm-year with neither code that is not a bank or thrift has no Profitability. Their total expenses are XT.",
+          "Financial issuers divide by \"shareholder's equity minus preferred stock\" of the same year: SEQ minus preferred stock, else CEQ, else total assets minus total liabilities minus preferred stock, as row 15's denominator. That book equity at or below zero gives a missing value (as JKP's code, Fama and French 1992 p.441 and Hou, Xue and Zhang 2020 p.2025).",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins."
+        ]
+      },
+      "build": {
+        "built_column": "prof",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Profitability change": {
+      "spec": {
+        "row": 21,
+        "definition": "KPP: \"the five-year change in profitability\" (Appendix A, p.2003). Row 20 now minus row 20 five fiscal years earlier.",
+        "formula": "row 20 of fiscal year y minus row 20 of fiscal year y - 5, matched on the fiscal year; missing if year y - 5 is absent or the issuer's branch (non-financial, bank, other financial) differs between the two years",
+        "formula_wrds": "Profitability change = Profitability[fiscal year y] - Profitability[fiscal year y-5]\n           (missing if year y-5 is absent or the\n            issuer's branch differs between the years)",
+        "window": "5 fiscal years",
+        "frequency_and_lag": "annual, 6 months after the fiscal year end, held 12 months",
+        "source_data": "as row 20",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "Row 20 of fiscal year y minus row 20 of fiscal year y-5, matched on the fiscal year (missing if year y-5 is absent); it takes every choice of row 20, including the dp source and the rule that a missing item gives a missing value.",
+          "Missing where the issuer's branch (non-financial, bank, other financial) differs between the two fiscal years, because the two definitions are not comparable.",
+          "Annual accounts are used from 6 months after the fiscal year end (the availability lag of the conventions).",
+          "An annual record is used for 12 months after it becomes usable (so at most 18 months after the fiscal year end); afterwards the item is missing until the next record qualifies.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins.",
+          "Construction rule: Profitability is row 20 as computed there (its branch by Compustat's historical SIC sich, else CRSP's dated SICCD; banks by the Bank Annual file), matched on the fiscal year: year y minus year y - 5."
+        ]
+      },
+      "build": {
+        "built_column": "prof_chg",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Rating": {
+      "spec": {
+        "row": 22,
+        "definition": "KPP: \"a number from 1 to 22, where 1 is S&P AAA and 22 is already in default\" (Appendix A, p.2002). Built from the S&P issue rating, else the Moody's issue rating on the same 22 numbers. A withdrawal (NR at either agency) ends that agency's series.",
+        "formula": "numeric 1 to 22, 1 is AAA and 22 is already in default: the S&P issue rating, else the Moody's issue rating on the same scale, stepped forward from each rating action; a withdrawal (FISD's NR, at either agency) ends that agency's series",
+        "formula_wrds": "rating = S&P issue rating (FISD RATINGS, RATING_TYPE 'SPR'),\n         else Moody's issue rating (RATING_TYPE 'MR')\nS&P:     AAA=1, AA+=2, ... , BBB-=10, BB+=11, ... , C=21, D=22\nMoody's: Aaa=1, Aa1=2, ... , Baa3=10, Ba1=11, ... , C=21, D=22\nstepped forward from each rating action to month end",
+        "window": "none",
+        "frequency_and_lag": "rating events, stepped to monthly",
+        "source_data": "FISD <b>rating</b> where rating_type is SPR, else MR",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The bond's own (issue) rating, not the issuer's.",
+          "S&P where it exists, else Moody's on the same 1 to 22 scale, as the OSBAP panel does.",
+          "A withdrawal (FISD's NR, at either agency) ends that agency's series instead of carrying the old grade forward.",
+          "Each rating action holds from its date until the next action.",
+          "Construction rule: The scales in full. S&P: AAA 1, AA+ 2, AA 3, AA- 4, A+ 5, A 6, A- 7, BBB+ 8, BBB 9, BBB- 10, BB+ 11, BB 12, BB- 13, B+ 14, B 15, B- 16, CCC+ 17, CCC 18, CCC- 19, CC 20, C 21, D 22. Moody's: Aaa 1, Aa1 2, Aa2 3, Aa3 4, A1 5, A2 6, A3 7, Baa1 8, Baa2 9, Baa3 10, Ba1 11, Ba2 12, Ba3 13, B1 14, B2 15, B3 16, Caa1 17, Caa2 18, Caa3 19, Ca 20, C 21, D 22.",
+          "Construction rule: Labels not on the scale (for example 'Caa', 'P-1', 'SUSP', 'SD', 'AA/A-1+') and actions without a date are ignored; a withdrawal ('NR' at either agency, 'WR' at Moody's) is kept as an action with no grade, so the series is missing until the next graded action; an action dated the month end counts for that month; among actions of the same agency on the same day, the last one in file order holds; the bond's issue is the first FISD issue row with its CUSIP; a bond with no FISD issue row has no rating."
+        ]
+      },
+      "build": {
+        "built_column": "rating",
+        "output_file": "fisd_chars.parquet",
+        "build_script": "build_fisd_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Distance-to-default": {
+      "spec": {
+        "row": 23,
+        "definition": "KPP: \"Distance-to-default is defined by Shumway (2001)\" (Appendix A, p.2003). Shumway (2001) is a hazard model with no distance-to-default. The source Table AI cites, Israel, Palhares and Richardson (2018), cites Shumway (2001) in its Table A.1 but measures default probability \"as in Bharath and Shumway (2008)\" in its text. Built as the naive distance-to-default of Bharath and Shumway (2008): the number of standard deviations by which the issuer's asset value exceeds its debt over one year. Equity volatility needs at least 100 daily returns; the expected return is annualised from at least 9 of the prior 12 months; an issuer with no debt has no value.",
+        "formula": "F = (<b>dlcq</b> + 0.5 <b>dlttq</b>) x FX, the latest fiscal quarter available, held 6 months, FX at that quarter's end (where the annual <b>dlc</b> stands in for a missing <b>dlcq</b>, it is added in the reporting currency and converted at the same quarter-end rate); else (<b>dlc</b> + 0.5 <b>dltt</b>) x FX, annual, held 12 months; a missing debt item counts as zero; a zero quarterly debt falls back to the annual leg; no value when F = 0<br/>E = the firm's <b>MthCap</b> summed over its share classes at month t, / 1,000<br/>sd_E = sqrt(252) x sd(<b>DlyRet</b>) over the prior 365 calendar days, at least 100 observations<br/>mu = cumulative <b>MthRet</b> over the prior 12 months, annualised to a twelve-month equivalent when only 9 to 11 are available<br/>sd_D = 0.05 + 0.25 sd_E<br/>sd_V = E/(E+F) sd_E + F/(E+F) sd_D<br/>DD = [ln((E+F)/F) + (mu - 0.5 sd_V<sup>2</sup>) T] / (sd_V sqrt(T)), T = 1<br/>The value of this characteristic is DD itself, the distance. The naive default probability N(-DD) is not its value.",
+        "formula_wrds": "F      = ( DLCQ + 0.5 x DLTTQ ) x FX (the latest fiscal quarter available, held 6 months),\n         else ( DLC + 0.5 x DLTT ) x FX (annual, held 12 months);\n         a missing debt item counts as zero (missing only if both are);\n         FX = US dollars per unit of the reporting currency at the period end (1 for US-dollar firms);\n         no value when F = 0\nE      = mcap, the firm's market capitalisation, row 9, / 1000   (millions)\nsd_E   = sqrt(252) x sd( CRSP DLYRET over the prior 365 calendar days )\nmu     = ( prod( 1 + CRSP MTHRET over the k available of the 12 months t-11 .. t ) )^(12/k) - 1,\n         k >= 9\nsd_D   = 0.05 + 0.25 x sd_E\nsd_V   = E/(E+F) x sd_E + F/(E+F) x sd_D\n\nDistance-to-default = [ ln((E+F)/F) + mu - 0.5 x sd_V^2 ] / sd_V",
+        "window": "365 calendar days of DlyRet for sd_E, minimum 100 trading days; 12 months of MthRet for mu, minimum 9, annualised (1 + R_k)^(12/k) - 1",
+        "frequency_and_lag": "monthly equity (mcap, at month end t); daily stock returns for sd_E; debt quarterly, RDQ else 4 months, held 6 months (annual fallback, 6 months, held 12)",
+        "source_data": "CRSP <b>MthCap</b>, <b>MthRet</b>, <b>DlyRet</b>; Compustat quarterly <b>dlttq</b>, <b>dlcq</b>, annual <b>dltt</b>, <b>dlc</b>",
+        "provenance": "FROM_CITATION (Bharath-Shumway 2008)",
+        "pipeline_lag": 1,
+        "decisions": [
+          "KPP cite Shumway (2001), a hazard model with no distance-to-default; the naive distance-to-default of Bharath and Shumway (2008) is used, which Israel, Palhares and Richardson (2018), the source Table AI cites, use in their text.",
+          "Debt is short-term plus half of long-term debt (a missing item counted as zero, missing only if both are), from the quarterly accounts, else the annual accounts; equity value is row 9 at month t.",
+          "Equity volatility from daily returns over the previous 365 days, at least 100 required (Bharath and Shumway state no minimum).",
+          "The expected return is the stock return over the previous 12 months, annualised when only 9 to 11 are available.",
+          "The equity volatility sd_E and the expected return mu are given as built values in the input file oracle_equity.parquet (columns sd_E and mu_E); use them as given.",
+          "An issuer with no debt has no value.",
+          "The quarterly debt is used for 6 months after it becomes usable and the annual debt for 12; afterwards the leg is missing until the next record qualifies.",
+          "Accounts reported in Canadian dollars are converted to US dollars at the rate of their fiscal period end, because the amount meets a US-dollar market value.",
+          "Short-term debt in the default point: where a quarter's dlcq is missing and dlttq is present, the latest usable annual dlc stands in.",
+          "Construction rule: A bond-month's firm is the gvkey the link file gives it for that month (the link file dates each row on the first day of the month, and the row stands for that calendar month); a bond-month with no gvkey has no value.",
+          "Construction rule: Where a firm-year has two Compustat annual rows (two presentations), the items are merged one by one, the first non-missing value taken from the row that carries cogs (the industrial presentation) first, else from the row that carries xt (the financial-services presentation), else the remaining row; the record's date is the later of the two.",
+          "Construction rule: A firm whose accounts appear in the Canadian-dollar files (the D1 files) takes those rows for every fiscal period, and its rows in the US-dollar files are dropped, so no window mixes two currencies.",
+          "Construction rule: An annual record becomes usable 6 months after its fiscal year end and is used for the 12 monthly rows from that month on, counted in calendar months (the row's month minus the usable month); afterwards the items are missing until the next record qualifies; among records usable on the same date the later fiscal year wins.",
+          "Construction rule: Two quarterly rows with the same gvkey and datadate are merged item by item, the first non-missing value of each, the industrial row (cogsq present) taken first, then the remaining row, then file order (as the annual rows).",
+          "Construction rule: A quarterly record becomes usable at its report date rdq, or 4 months after the quarter end when rdq is missing or earlier than the quarter end (a vendor error), and is used for the 6 monthly rows from that month on; among the records usable at a month the latest fiscal quarter is taken, so an earlier quarter never outranks a later one that became usable sooner.",
+          "Construction rule: Windows over quarters run on the firm's complete fiscal-quarter calendar (fiscal year x 4 + fiscal quarter): a quarter with no record is a gap inside the window, not skipped. Two quarterly records of a firm can carry the same fiscal year and fiscal quarter with different quarter-end dates (after a change of fiscal year end); both are kept, as two consecutive positions on the firm's quarter calendar in order of quarter-end date, and each counts as one quarter in every window over quarters.",
+          "Construction rule: The stand-in for a missing dlcq (the latest usable annual dlc) is applied BEFORE the zero test: the quarterly leg is F_q = (dlcq, or the annual dlc where dlcq is missing and dlttq is present, + 0.5 dlttq) x FX, and only when this F_q is missing or not above zero does the annual leg (dlc + 0.5 dltt) x FX apply. So a quarter with dlcq missing and dlttq = 0 takes F = the annual dlc x FX (the quarterly leg), not dlc + 0.5 dltt. FX in the quarterly leg is the rate at the end of the attached fiscal quarter, also for the annual dlc standing in for dlcq (taken in the reporting currency, not converted at its own fiscal year end); only the annual leg is converted at its own fiscal year end."
+        ]
+      },
+      "build": {
+        "built_column": "d2d",
+        "output_file": "accounting_chars.parquet",
+        "build_script": "build_accounting_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Bond skewness": {
+      "spec": {
+        "row": 24,
+        "definition": "KPP: \"bond return skewness over the past 60 months\" (Appendix A, p.2003). Built on the bond's monthly total return, not the credit excess return, with a minimum of 12 months (KPP state no minimum).",
+        "formula": "skewness of the monthly total bond return over the past 60 months",
+        "formula_wrds": "ret_vw = OSBAP ret_vw\n     (the bond's monthly total return)\n\nBond skewness = skew( ret_vw over the 60 months\n              ending at t, at least 12\n              observations )",
+        "window": "60 months, minimum 12, population moment",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OSBAP <b>ret_vw</b>",
+        "provenance": "FROM_PAPER + DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The bond's total return, not the credit excess return: KPP write \"bond return\" here and \"credit excess return\" only for Value-at-risk.",
+          "At least 12 of the 60 months, so the sample opens in August 2003 as Kelly and Pruitt's (2022) does. KPP state no minimum here.",
+          "The population moment m3/s^3 (the third central moment over the cube of the standard deviation, both with divisor n).",
+          "Construction rule: A bond-month enters the return series when ret_vw is present, regardless of Treasury-return availability, and a bond-month that itself lacks ret_vw gets no value, however complete its earlier months are; the 60 months are calendar months ending at t, a month without a qualifying return being a gap: it is still one of the window's months but not an observation, and the value needs at least 12 months with a qualifying return inside the window."
+        ]
+      },
+      "build": {
+        "built_column": "bond_skew_m",
+        "output_file": "monthly_window_chars.parquet",
+        "build_script": "build_monthly_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Mom. 6m log(Spread)": {
+      "spec": {
+        "row": 25,
+        "definition": "KPP: \"the log of the spread six months earlier minus current log spread\" (Appendix A, p.2002).",
+        "formula": "ln(max(OAS at t-6, 1 bp)) - ln(max(OAS at t, 1 bp)); the floor keeps a bond whose spread six months earlier was at or below zero",
+        "formula_wrds": "Mom. 6m log(Spread) = ln( max(oas[t-6], 1bp) ) - ln( max(oas[t], 1bp) )      (oas as in row 18: the served spread, in decimals, so 1bp = 0.0001)",
+        "window": "t-6 to t, no skip",
+        "frequency_and_lag": "monthly, at month end t; the window ends at t (no skipped month)",
+        "source_data": "row 18, the built <b>oas</b> column",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 1,
+        "decisions": [
+          "No month is skipped: the window ends at the current spread, because KPP's sentence ends at \"current log spread\", Israel, Palhares and Richardson use no skip, and the skip for return momentum does not apply to a spread level.",
+          "The spread is row 18; the spread six months earlier is matched by calendar month, and a bond without a spread in exactly that month has no value (no t-5 or t-7 substitute).",
+          "A spread at or below one basis point is floored at one basis point before the log, as KPP floor DtS, so the bond keeps a value at the bottom of the distribution instead of leaving the sample."
+        ]
+      },
+      "build": {
+        "built_column": "mom6_spread",
+        "output_file": "derived_spread_chars.parquet",
+        "build_script": "build_derived_spread_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Spread-to-D2D": {
+      "spec": {
+        "row": 26,
+        "definition": "KPP: \"the option-adjusted spread, divided by one minus the cumulative distribution function of the Shumway distance-to-default\" (Appendix A, p.2003). The distance-to-default is row 23. The ratio spans hundreds of orders of magnitude, so the column holds sign(x) log(1 + |x|) of it, which keeps the ranks and so gives the same rank-standardised characteristic.",
+        "formula": "OAS / (0.05 + N(-DD)), the spread per unit of default probability with Kelly and Pruitt's 0.05 floor in the denominator (KPP's sentence has no floor); shipped as sign(x) log(1 + |x|) of that ratio, strictly increasing, so the same characteristic after cross-sectional rank standardisation.",
+        "formula_wrds": "PD = N(-d2d)                                      (d2d as in row 23)\n\nSpread-to-D2D = sign(oas) x ln(1 + |oas| / (0.05 + PD))\n\n(Kelly and Pruitt's 0.05 floor)",
+        "window": "inherits from row 23",
+        "frequency_and_lag": "monthly: the spread of row 18 (monthly, at month end t) and the distance-to-default of row 23 (monthly equity; daily stock returns; debt quarterly, RDQ else 4 months, held 6 months, annual fallback held 12)",
+        "source_data": "rows 18 and 23, the built <b>oas</b> and <b>pd_naive</b> columns",
+        "provenance": "FROM_PAPER + DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The distance-to-default is row 23 (Bharath and Shumway's naive measure for KPP's \"Shumway distance-to-default\").",
+          "Kelly and Pruitt's 0.05 floor is added to N(-DD) in the denominator, an exception to KPP's words.",
+          "The ratio spans hundreds of orders of magnitude, so the column holds sign(x) log(1 + |x|) of it; this keeps the order of bonds, so the rank-standardised characteristic is the same.",
+          "Construction rule: oas is the served spread of row 18 in decimals (0.01 is 100 basis points), the unit in which the 0.05 floor is added; d2d is the served Distance-to-default of row 23."
+        ]
+      },
+      "build": {
+        "built_column": "spread_to_d2d",
+        "output_file": "derived_spread_chars.parquet",
+        "build_script": "build_derived_spread_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Bond volatility": {
+      "spec": {
+        "row": 27,
+        "definition": "KPP: \"bond return volatility over the past 24 months\" (Appendix A, p.2003). Built on the bond's monthly total return, not the credit excess return, with a minimum of 12 months (KPP state no minimum).",
+        "formula": "standard deviation of the monthly total bond return over the past 24 months",
+        "formula_wrds": "ret_vw = OSBAP ret_vw\n     (the bond's monthly total return)\n\nBond volatility = sd( ret_vw over the 24 months ending at t,\n             minimum 12 observations )",
+        "window": "24 months, minimum 12, sample sd (divisor n - 1)",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OSBAP <b>ret_vw</b>",
+        "provenance": "FROM_PAPER + DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "The bond's total return, not the credit excess return: KPP write \"bond return\" here and \"credit excess return\" only for Value-at-risk.",
+          "At least 12 of the 24 months. KPP state no minimum.",
+          "The sample standard deviation, divisor n - 1 (MATLAB's default, and Kelly and Pruitt's file).",
+          "Construction rule: A bond-month enters the return series when ret_vw is present, regardless of Treasury-return availability, and a bond-month that itself lacks ret_vw gets no value, however complete its earlier months are; the 24 months are calendar months ending at t, a month without a qualifying return being a gap: it is still one of the window's months but not an observation, and the value needs at least 12 months with a qualifying return inside the window."
+        ]
+      },
+      "build": {
+        "built_column": "bond_vol_m",
+        "output_file": "monthly_window_chars.parquet",
+        "build_script": "build_monthly_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Value-at-risk": {
+      "spec": {
+        "row": 28,
+        "definition": "KPP: \"the second lowest credit excess return over the past 36 months, with a minimum of 24 months\" (Appendix A, p.2003). A minimum of 12 months is used instead of KPP's 24, so that the sample opens in August 2003 as Kelly and Pruitt's (2022) does.",
+        "formula": "second lowest monthly credit excess return over the past 36 months",
+        "formula_wrds": "rx = OSBAP ret_vw - OSBAP tret\n\nValue-at-risk = second smallest value of rx over\n        the 36 months ending at t, at least 12\n        observations",
+        "window": "36 months, minimum 12; the second lowest is taken literally at every sample size",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OSBAP <b>ret_vw</b> minus <b>tret</b>",
+        "provenance": "FROM_PAPER + DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "At least 12 of the 36 months, so the sample opens in August 2003 as Kelly and Pruitt's (2022) does.",
+          "At short samples the second-lowest return is still taken, not an interpolated 5 percent quantile.",
+          "The credit excess return is the OSBAP panel's total return minus the panel's duration-matched Treasury return (the duration at the end of each past month, known at the formation month), not KPP's vendor hedge (the data's construction).",
+          "Construction rule: The 36 months are calendar months ending at t; a month without both ret_vw and tret is a gap: it is still one of the 36 months but not an observation, and the value needs at least 12 months with both inside the window; two equal returns count as two observations. A bond-month that itself lacks ret_vw or tret gets no value, however complete its earlier months are."
+        ]
+      },
+      "build": {
+        "built_column": "var_m",
+        "output_file": "monthly_window_chars.parquet",
+        "build_script": "build_monthly_chars.py",
+        "build_status": "BUILT"
+      }
+    },
+    "VIX beta": {
+      "spec": {
+        "row": 29,
+        "definition": "KPP: \"the sum of coefficients on current and lagged VIX in a regression of bond returns on Mkt-RF, HML, SMB, DEF, TERM, VIX, and lagged VIX, run over the past 60 months\" (Appendix A, p.2003). KPP do not say whether VIX enters as its level or its change; it enters as its monthly change, because the source they cite and the corporate bond literature use the innovation in VIX. Built on the bond's monthly total return, not the credit excess return, minimum 12 of the 60 months.",
+        "formula": "sum of the coefficients on the current and the lagged monthly change in VIX (this month's month-end VIX minus last month's) in an OLS of the bond's monthly total return on Mkt-RF, HML, SMB, DEF, TERM and the two VIX terms; 60 months ending at t, at least 12. DEF = the total return of the panel's bonds rated BBB- or better at the end of the previous month, weighted by their face value at the end of that month (for the panel's first month, the rating at the end of the month before it, from the FISD rating actions) with ten or more years to maturity, minus the CRSP 20-year Treasury index return; TERM = the CRSP 20-year Treasury index return minus the one-month bill rate (no other maturity is built)",
+        "formula_wrds": "r[s] = a + b1 MKTRF[s] + b2 SMB[s]\n  + b3 HML[s] + b4 DEF[s] + b5 TERM[s]\n  + b6 u[s] + b7 u[s-1] + e[s]\nr: the bond's monthly total return,\n  OSBAP ret_vw\nu[s] = VIX[s] - VIX[s-1], the monthly change\n  in the month-end VIX (VIX / 100)\nestimated over the 60 months ending at t,\nat least 12 observations\n\nVIX beta = b6 + b7\n\nMKTRF, SMB, HML: Fama-French research factors\nVIX: CBOE VIX History, month-end close / 100\nDEF: face-value-weighted total return of the\n  panel's bonds rated BBB- or better at the\n  end of the previous month, with ten years\n  or more to maturity, minus the\n  CRSP 20-year Treasury index return\nTERM: CRSP 20-year Treasury index return\n  minus the Fama-French one-month bill rate",
+        "window": "60 months, minimum 12",
+        "frequency_and_lag": "monthly, at month end t",
+        "source_data": "OSBAP <b>ret_vw</b>, Fama-French factors, VIX history, built <b>def_</b> and <b>term</b>",
+        "provenance": "DECISION",
+        "pipeline_lag": 1,
+        "decisions": [
+          "VIX enters as its monthly change, current and lagged: KPP do not say level or change; the change is the measure of Ang, Hodrick, Xing and Zhang (2006), the corporate bond literature and the OSBAP panel.",
+          "The bond's total return, not the credit excess return: KPP write \"bond return\" here and \"credit excess return\" only for Value-at-risk.",
+          "At least 12 of the 60 months.",
+          "DEF is built from the panel: the face-value-weighted return of bonds rated BBB- or better at the end of the previous month (for the panel's first month, the rating at the end of the month before it, taken from the FISD rating actions by the same rule, so that DEF starts with the panel), with 10 or more years to maturity, minus the long government bond return.",
+          "TERM is the CRSP 20-year Treasury index return minus the one-month bill rate (Fama and French's long-term government bond return); no other maturity is built.",
+          "The regression includes an intercept.",
+          "Construction rule: Months enter the regression only where Mkt-RF, SMB, HML, DEF, TERM, the month-end VIX and its lag are all present; the month-end VIX is the last daily close of the calendar month, divided by 100; the Fama-French factors are read from the monthly rows of the file and divided by 100; the 60 months are calendar months ending at t, and the regression uses the bond's months with a return among them (at least 12). The return is ret_vw alone, so a month with ret_vw counts even where tret is missing (as for Mom. 6m, Bond volatility and Bond skewness; Value-at-risk uses the credit excess return). DEF and TERM are not rebuilt: they are the columns def_ and term of the served DEF and TERM file, monthly returns in decimals dated at the month end. Where a bond's regressors are singular in its window, the minimum-norm least-squares coefficients (pseudo-inverse) are used."
+        ]
+      },
+      "build": {
+        "built_column": "vix_beta",
+        "output_file": "vix_beta.parquet",
+        "build_script": "build_vix_beta.py",
+        "build_status": "BUILT"
+      }
+    },
+    "Constant": {
+      "spec": {
+        "row": 30,
+        "definition": "A column of ones, the intercept instrument.",
+        "formula": "column of ones, excluded from rank standardisation",
+        "formula_wrds": "const = 1, excluded from the cross-sectional rank standardisation",
+        "window": "none",
+        "frequency_and_lag": "none",
+        "source_data": "none",
+        "provenance": "FROM_PAPER",
+        "pipeline_lag": 0,
+        "decisions": []
+      },
+      "build": {
+        "built_column": "const",
+        "output_file": "",
+        "build_script": "pipeline.py",
+        "build_status": "BUILT"
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+# mutmut 3 configuration.
+#
+# Reported ALONGSIDE tools/mutate.py rather than replacing it, because the two
+# mutate different code. mutmut 3 only mutates code inside function bodies. Four
+# of the ten defects found in this codebase lived in MODULE-LEVEL constants
+# (_SECTION_SCALAR_FIELDS, CONSUMED_FIELDS, _CHAR_NO_VOTE, _SKIP_SUBS), which
+# mutmut 3 does not touch and tools/mutate.py does. Neither tool subsumes the
+# other, so both scores are reported and the difference is explained.
+#
+# This file exists ONLY for mutmut. It deliberately declares no [build-system]
+# and no [project], so the package is not treated as installable and nothing
+# else changes: ruff reads ruff.toml, mypy reads mypy.ini, and pytest reads
+# pytest.ini, each of which takes precedence over a [tool.*] section here.
+[tool.mutmut]
+
+source_paths = ["llm_pipeline/stage1_extraction"]
+
+# The integration tier parses a real PDF through Docling's layout, table and OCR
+# models. Left in, every mutant would pay that cost and a full run would take
+# hours rather than minutes. Excluded for the same reason check.sh excludes it:
+# those tests exercise a third-party boundary, not this module's logic.
+pytest_add_cli_args_test_selection = ["tests/", "-m", "not integration"]
+
+# mutmut runs the suite from a COPY of the tree under mutants/. Anything the
+# suite needs that is neither source nor test must be listed here, or every
+# mutant fails at collection and is scored as KILLED. That failure mode is
+# dangerous because it inflates the score towards 100% while measuring nothing,
+# so the sanity check after the first run is that the killed count is not
+# suspiciously total.
+also_copy = [
+    "conftest.py",
+    "pytest.ini",
+    "ruff.toml",
+    "tests/fixtures/",
+]
+
+# One test is excluded from the MUTMUT run only. It is not excluded from the
+# quality gate: ./check.sh still executes it on every commit, so it continues to
+# verify the behaviour it was written for. What is lost is its contribution to
+# the mutation score, not its contribution to correctness.
+#
+# The exclusion is forced by an incompatibility between two things, neither of
+# which is a defect in this project. mutmut rewrites and re-imports the modules
+# under test within a single process. CPython refuses to load a compiled
+# extension module twice in one process. numpy is a compiled extension, and
+# retrieval.build_bm25_index imports rank_bm25 (hence numpy) LAZILY, inside the
+# function body, so the second load happens during the test run rather than at
+# collection. The result is "cannot load module more than once per process".
+#
+# Pre-importing numpy in conftest.py was tried and does not work: mutmut's
+# execution model reaches the second load regardless of what is already in
+# sys.modules at session start.
+pytest_add_cli_args = [
+    "--deselect",
+    "tests/test_evidence_v28.py::TestEvidenceSweep::test_sweep_executes_and_merges",
+]
+
+# Only mutate lines the suite actually executes. A mutation on an unreached line
+# survives by construction and reports nothing about test strength.
+mutate_only_covered_lines = true
+
+do_not_mutate_patterns = [
+    # Diagnostic output. A mutated print string is a survivor that costs triage
+    # time and means nothing, since no test should assert on log wording.
+    'print\(',
+    # Exception construction. Mutating the message rather than the condition
+    # produces the same class of uninformative survivor.
+    'raise \w+',
+]
+
+# A dependency or config change cannot be attributed to a function, so cached
+# results would silently go stale. Warn rather than rerun, so a full rerun stays
+# a deliberate act with a known cost.
+on_dependency_change = "warn"
+
+# Watched beyond mutmut's defaults because the suite reads them directly.
+cache_invalidation_files = ["environment.yml", "tests/fixtures/*"]

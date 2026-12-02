@@ -1,0 +1,9 @@
+# Development and quality-gate tooling.
+# Install with: pip install -r requirements-dev.txt
+pytest>=7.0
+pytest-cov>=4.0
+pytest-randomly>=3.12    # shuffles test order; exposes inter-test state leakage
+ruff>=0.4                # static defect detection
+mypy>=1.10,<2.0          # type checking (2.x has an internal error on this tree)
+hypothesis>=6.0          # property-based testing
+vulture>=2.10            # dead code detection

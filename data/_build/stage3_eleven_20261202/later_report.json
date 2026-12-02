@@ -1,0 +1,493 @@
+{
+ "selections_read": 156,
+ "cells": {
+  "spread|claude|random search": {
+   "mean_search": 0.6633212727272727,
+   "mean_later": 0.16868605246325882,
+   "median_later": 0.17181214372929693,
+   "lowest_later": -0.2164314388671881,
+   "highest_later": 0.4560587842657439,
+   "later_above_zero": 9
+  },
+  "spread|claude|TPE": {
+   "mean_search": 1.0416355454545454,
+   "mean_later": 0.37707942792418614,
+   "median_later": 0.4211864688043914,
+   "lowest_later": 0.20078948596933935,
+   "highest_later": 0.5174259500391087,
+   "later_above_zero": 11
+  },
+  "spread|claude|Sharpe-only Claude": {
+   "mean_search": 1.1565,
+   "mean_later": 0.39290518426154014,
+   "median_later": 0.39290518426154014,
+   "lowest_later": 0.39290518426154014,
+   "highest_later": 0.39290518426154014,
+   "later_above_zero": 11
+  },
+  "spread|random|random search": {
+   "mean_search": 0.7036832727272727,
+   "mean_later": 0.11431460999733974,
+   "median_later": 0.12810727792840595,
+   "lowest_later": -0.12694108972614804,
+   "highest_later": 0.47635373892524285,
+   "later_above_zero": 8
+  },
+  "spread|random|TPE": {
+   "mean_search": 1.0530071818181819,
+   "mean_later": 0.3836455476843366,
+   "median_later": 0.39290518426154014,
+   "lowest_later": 0.28989891409015883,
+   "highest_later": 0.43425198804231785,
+   "later_above_zero": 11
+  },
+  "spread|random|Sharpe-only Claude": {
+   "mean_search": 1.109916181818182,
+   "mean_later": 0.3890475256998513,
+   "median_later": 0.39290518426154014,
+   "lowest_later": 0.3504709400829631,
+   "highest_later": 0.39290518426154014,
+   "later_above_zero": 11
+  },
+  "spread|both openings|all three methods": {
+   "random search": {
+    "mean_search": 0.6835022727272727,
+    "mean_later": 0.1415003312302993
+   },
+   "TPE": {
+    "mean_search": 1.0473213636363636,
+    "mean_later": 0.38036248780426135
+   },
+   "Sharpe-only Claude": {
+    "mean_search": 1.133208090909091,
+    "mean_later": 0.3909763549806957
+   }
+  },
+  "spread|rank correlation of search and later score over the 66 selections": 0.45191524893017443,
+  "tangency|claude|random search": {
+   "mean_search": 0.9510395454545455,
+   "mean_later": 0.19416145184333145,
+   "median_later": 0.08816862258573492,
+   "lowest_later": -0.2270227100313997,
+   "highest_later": 0.790922952744468,
+   "later_above_zero": 8
+  },
+  "tangency|claude|TPE": {
+   "mean_search": 1.2900953636363637,
+   "mean_later": 0.18142039608984953,
+   "median_later": 0.20070505554243478,
+   "lowest_later": -0.5620859253094608,
+   "highest_later": 0.4867358184261081,
+   "later_above_zero": 9
+  },
+  "tangency|claude|Sharpe-only Claude": {
+   "mean_search": 1.247528818181818,
+   "mean_later": 0.2881688501673533,
+   "median_later": 0.21723070514426893,
+   "lowest_later": -0.11809842481609457,
+   "highest_later": 0.661790157846917,
+   "later_above_zero": 10
+  },
+  "tangency|random|random search": {
+   "mean_search": 0.9931519090909091,
+   "mean_later": 0.24047763404540545,
+   "median_later": 0.18971903574492519,
+   "lowest_later": -0.4963831949095477,
+   "highest_later": 0.7654930934977816,
+   "later_above_zero": 9
+  },
+  "tangency|random|TPE": {
+   "mean_search": 1.1654748181818182,
+   "mean_later": 0.09315062645150603,
+   "median_later": 0.1577838300772863,
+   "lowest_later": -0.4472483063803383,
+   "highest_later": 0.5200912315412178,
+   "later_above_zero": 8
+  },
+  "tangency|random|Sharpe-only Claude": {
+   "mean_search": 1.0669497272727273,
+   "mean_later": 0.09842496233557994,
+   "median_later": 0.0539433425787876,
+   "lowest_later": -0.4481286232822358,
+   "highest_later": 0.458266273909938,
+   "later_above_zero": 10
+  },
+  "tangency|both openings|all three methods": {
+   "random search": {
+    "mean_search": 0.9720957272727273,
+    "mean_later": 0.21731954294436845
+   },
+   "TPE": {
+    "mean_search": 1.2277850909090908,
+    "mean_later": 0.13728551127067778
+   },
+   "Sharpe-only Claude": {
+    "mean_search": 1.1572392727272727,
+    "mean_later": 0.19329690625146662
+   }
+  },
+  "tangency|rank correlation of search and later score over the 66 selections": 0.4547124517273772
+ },
+ "comparisons": {
+  "spread|Sharpe-only Claude minus TPE, later period": {
+   "mean": 0.010613867176434371,
+   "bootstrap_95": [
+    -0.0182485910544677,
+    0.04131528853016651
+   ],
+   "positive": 5,
+   "negative": 6,
+   "ties": 0,
+   "wilcoxon_exact_p": 0.7646484375,
+   "per_repetition": [
+    -0.013374,
+    -0.05215,
+    0.08621,
+    0.086806,
+    -0.051517,
+    -0.042911,
+    0.031695,
+    -0.00594,
+    0.012586,
+    -0.014141,
+    0.079487
+   ],
+   "holm_p": 0.9296875
+  },
+  "spread|Sharpe-only Claude minus random search, later period": {
+   "mean": 0.24947602375039643,
+   "bootstrap_95": [
+    0.2006524696758246,
+    0.2999055495396336
+   ],
+   "positive": 11,
+   "negative": 0,
+   "ties": 0,
+   "wilcoxon_exact_p": 0.0009765625,
+   "per_repetition": [
+    0.186235,
+    0.233651,
+    0.242945,
+    0.087363,
+    0.372714,
+    0.235201,
+    0.261373,
+    0.280292,
+    0.23765,
+    0.414535,
+    0.192276
+   ],
+   "holm_p": 0.001953125
+  },
+  "spread|TPE minus random search, later period": {
+   "mean": 0.2388621565739621,
+   "bootstrap_95": [
+    0.16831843752793563,
+    0.30770245951410946
+   ],
+   "positive": 11,
+   "negative": 0,
+   "ties": 0,
+   "wilcoxon_exact_p": 0.0009765625,
+   "per_repetition": [
+    0.199608,
+    0.285802,
+    0.156735,
+    0.000557,
+    0.42423,
+    0.278112,
+    0.229679,
+    0.286232,
+    0.225064,
+    0.428676,
+    0.112789
+   ],
+   "holm_p": 0.001953125
+  },
+  "tangency|Sharpe-only Claude minus TPE, later period": {
+   "mean": 0.056011394980788824,
+   "bootstrap_95": [
+    -0.050790682982496844,
+    0.17959928462150374
+   ],
+   "positive": 7,
+   "negative": 4,
+   "ties": 0,
+   "wilcoxon_exact_p": 0.46484375,
+   "per_repetition": [
+    -0.014587,
+    -0.137244,
+    0.092498,
+    0.042747,
+    0.178622,
+    -0.253598,
+    -0.074773,
+    0.008884,
+    0.026753,
+    0.509736,
+    0.237087
+   ],
+   "holm_p": 0.9296875
+  },
+  "tangency|Sharpe-only Claude minus random search, later period": {
+   "mean": -0.024022636692901833,
+   "bootstrap_95": [
+    -0.18192069540393535,
+    0.15456262528937748
+   ],
+   "positive": 5,
+   "negative": 6,
+   "ties": 0,
+   "wilcoxon_exact_p": 0.3203125,
+   "per_repetition": [
+    -0.141911,
+    -0.536577,
+    -0.144032,
+    0.0492,
+    0.691327,
+    0.062691,
+    -0.138024,
+    -0.174534,
+    0.102965,
+    0.074691,
+    -0.110046
+   ],
+   "holm_p": 0.3203125
+  },
+  "tangency|TPE minus random search, later period": {
+   "mean": -0.08003403167369066,
+   "bootstrap_95": [
+    -0.23899613672071748,
+    0.09545621617306019
+   ],
+   "positive": 4,
+   "negative": 7,
+   "ties": 0,
+   "wilcoxon_exact_p": 0.365234375,
+   "per_repetition": [
+    -0.127324,
+    -0.399333,
+    -0.23653,
+    0.006453,
+    0.512705,
+    0.316289,
+    -0.063252,
+    -0.183418,
+    0.076212,
+    -0.435045,
+    -0.347133
+   ],
+   "holm_p": 0.365234375
+  }
+ },
+ "references": {
+  "spread|reference_unsmoothed": {
+   "search": 0.624724,
+   "later": -0.2365565447255305,
+   "net_keys": [
+    "annual_mean",
+    "annual_volatility",
+    "sharpe"
+   ]
+  },
+  "spread|reference_smoothing_only": {
+   "search": 0.624724,
+   "later": -0.2365565447255305,
+   "net_keys": [
+    "annual_mean",
+    "annual_volatility",
+    "sharpe"
+   ]
+  },
+  "tangency|reference_unsmoothed": {
+   "search": 0.568373,
+   "later": -0.8042940840955757,
+   "net_keys": [
+    "annual_mean",
+    "annual_volatility",
+    "sharpe"
+   ]
+  },
+  "tangency|reference_smoothing_only": {
+   "search": 0.991149,
+   "later": 0.7110626385637013,
+   "net_keys": [
+    "annual_mean",
+    "annual_volatility",
+    "sharpe"
+   ]
+  }
+ },
+ "same_configuration": {
+  "spread|random search": {
+   "distinct_configurations": 22,
+   "most_frequent_selected_by": 1,
+   "its_later_net_sharpe": -0.06301280434769185,
+   "its_search_score": 0.593432
+  },
+  "spread|TPE": {
+   "distinct_configurations": 17,
+   "most_frequent_selected_by": 4,
+   "its_later_net_sharpe": 0.39290518426154014,
+   "its_search_score": 1.1565
+  },
+  "spread|Sharpe-only Claude": {
+   "distinct_configurations": 2,
+   "most_frequent_selected_by": 21,
+   "its_later_net_sharpe": 0.39290518426154014,
+   "its_search_score": 1.1565
+  },
+  "tangency|random search": {
+   "distinct_configurations": 22,
+   "most_frequent_selected_by": 1,
+   "its_later_net_sharpe": -0.2270227100313997,
+   "its_search_score": 1.114504
+  },
+  "tangency|TPE": {
+   "distinct_configurations": 18,
+   "most_frequent_selected_by": 4,
+   "its_later_net_sharpe": 0.20070505554243478,
+   "its_search_score": 1.421323
+  },
+  "tangency|Sharpe-only Claude": {
+   "distinct_configurations": 9,
+   "most_frequent_selected_by": 8,
+   "its_later_net_sharpe": 0.20070505554243478,
+   "its_search_score": 1.421323
+  }
+ },
+ "before_and_after_costs": {
+  "spread|reference_unsmoothed": {
+   "search": {
+    "gross_mean_annual": 0.11403361495824899,
+    "gross_sharpe": 1.4142844204590233,
+    "cost_annual": 0.06386156403884471,
+    "net_mean_annual": 0.050172050919404264,
+    "net_volatility_annual": 0.08031078526920905,
+    "net_sharpe": 0.6247236999516689,
+    "monthly_turnover": 0.642853516573845,
+    "eligible_bonds": 1546.592105263158
+   },
+   "later": {
+    "gross_mean_annual": 0.07613732219231714,
+    "gross_sharpe": 1.9133030236859387,
+    "cost_annual": 0.08521042533075167,
+    "net_mean_annual": -0.009073103138434546,
+    "net_volatility_annual": 0.038354902203030554,
+    "net_sharpe": -0.2365565447255305,
+    "monthly_turnover": 0.7520690999355842,
+    "eligible_bonds": 2653.25
+   }
+  },
+  "spread|reference_smoothing_only": {
+   "search": {
+    "gross_mean_annual": 0.11403361495824899,
+    "gross_sharpe": 1.4142844204590233,
+    "cost_annual": 0.06386156403884471,
+    "net_mean_annual": 0.050172050919404264,
+    "net_volatility_annual": 0.08031078526920905,
+    "net_sharpe": 0.6247236999516689,
+    "monthly_turnover": 0.642853516573845,
+    "eligible_bonds": 1546.592105263158
+   },
+   "later": {
+    "gross_mean_annual": 0.07613732219231714,
+    "gross_sharpe": 1.9133030236859387,
+    "cost_annual": 0.08521042533075167,
+    "net_mean_annual": -0.009073103138434546,
+    "net_volatility_annual": 0.038354902203030554,
+    "net_sharpe": -0.2365565447255305,
+    "monthly_turnover": 0.7520690999355842,
+    "eligible_bonds": 2653.25
+   }
+  },
+  "tangency|reference_unsmoothed": {
+   "search": {
+    "gross_mean_annual": 0.11776342289592995,
+    "gross_sharpe": 2.151619179411225,
+    "cost_annual": 0.08613016794567933,
+    "net_mean_annual": 0.031633254950250614,
+    "net_volatility_annual": 0.055655759788138394,
+    "net_sharpe": 0.5683734274883161,
+    "monthly_turnover": 0.6072802951726598,
+    "eligible_bonds": 1546.592105263158
+   },
+   "later": {
+    "gross_mean_annual": 0.12050984450631902,
+    "gross_sharpe": 4.2825199594553975,
+    "cost_annual": 0.14663831110920092,
+    "net_mean_annual": -0.026128466602881872,
+    "net_volatility_annual": 0.03248621010592561,
+    "net_sharpe": -0.8042940840955757,
+    "monthly_turnover": 0.7026221210365996,
+    "eligible_bonds": 2653.25
+   }
+  },
+  "tangency|reference_smoothing_only": {
+   "search": {
+    "gross_mean_annual": 0.06665510758157481,
+    "gross_sharpe": 1.9444487974047195,
+    "cost_annual": 0.03276176709413505,
+    "net_mean_annual": 0.03389334048743976,
+    "net_volatility_annual": 0.03419601158203014,
+    "net_sharpe": 0.9911489357797086,
+    "monthly_turnover": 0.29193653939624764,
+    "eligible_bonds": 1546.592105263158
+   },
+   "later": {
+    "gross_mean_annual": 0.07120432115660358,
+    "gross_sharpe": 2.780675886832923,
+    "cost_annual": 0.052776917108472,
+    "net_mean_annual": 0.018427404048131563,
+    "net_volatility_annual": 0.02591530344689981,
+    "net_sharpe": 0.7110626385637013,
+    "monthly_turnover": 0.3373686849246224,
+    "eligible_bonds": 2653.25
+   }
+  },
+  "spread|configuration selected by 21 of 22 Claude searches": {
+   "search": {
+    "gross_mean_annual": 0.12249387598500233,
+    "gross_sharpe": 2.098094069235462,
+    "cost_annual": 0.05545797834330977,
+    "net_mean_annual": 0.06703589764169257,
+    "net_volatility_annual": 0.057964476428648916,
+    "net_sharpe": 1.1564996662086662,
+    "monthly_turnover": 0.568538838630758,
+    "eligible_bonds": 1546.592105263158
+   },
+   "later": {
+    "gross_mean_annual": 0.09522850954130861,
+    "gross_sharpe": 1.5316699546132986,
+    "cost_annual": 0.07151586648246613,
+    "net_mean_annual": 0.02371264305884248,
+    "net_volatility_annual": 0.06035207477195819,
+    "net_sharpe": 0.39290518426154014,
+    "monthly_turnover": 0.6633481316402345,
+    "eligible_bonds": 2653.25
+   }
+  },
+  "tangency|configuration selected by 8 of 22 Claude searches": {
+   "search": {
+    "gross_mean_annual": 0.1136204918108294,
+    "gross_sharpe": 3.1109465110521515,
+    "cost_annual": 0.06095279208541447,
+    "net_mean_annual": 0.052667699725414935,
+    "net_volatility_annual": 0.03705540393527044,
+    "net_sharpe": 1.4213230495993663,
+    "monthly_turnover": 0.4990219295934135,
+    "eligible_bonds": 1546.592105263158
+   },
+   "later": {
+    "gross_mean_annual": 0.10684256797036046,
+    "gross_sharpe": 3.266210688657392,
+    "cost_annual": 0.09991219061264893,
+    "net_mean_annual": 0.006930377357711517,
+    "net_volatility_annual": 0.034530158390784715,
+    "net_sharpe": 0.20070505554243478,
+    "monthly_turnover": 0.6005522287463421,
+    "eligible_bonds": 2653.25
+   }
+  }
+ }
+}

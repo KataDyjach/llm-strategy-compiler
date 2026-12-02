@@ -1,0 +1,25 @@
+{
+ "spread": {
+  "mean": 0.0859,
+  "sd": 0.0834,
+  "standardised": 1.03,
+  "repetitions_for_80_percent": 8,
+  "chance_of_significance": {
+   "11": 0.93,
+   "13": 0.96,
+   "15": 0.98
+  }
+ },
+ "tangency": {
+  "mean": -0.0705,
+  "sd": 0.2388,
+  "standardised": 0.295,
+  "repetitions_for_80_percent": 90,
+  "chance_of_significance": {
+   "11": 0.16,
+   "13": 0.19,
+   "15": 0.21
+  }
+ },
+ "usd_per_repetition_both_openings": 5.11
+}

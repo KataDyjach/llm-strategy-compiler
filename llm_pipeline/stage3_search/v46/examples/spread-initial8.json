@@ -1,0 +1,206 @@
+{
+  "instructions": "Choose configurations to maximize the highest annualized net Sharpe achieved in 64 proposal slots. Every requested position, including a repeat or an invalid item, consumes one slot. The same configuration returns the same score or error. Return only the requested JSON.",
+  "model": "Each month the evaluator fits a latent factor model using historical bond returns and characteristics. A bond's lagged characteristics determine its estimated factor exposures and, when pricing alpha is unrestricted, can also enter its expected return directly.",
+  "strategy": "Rank eligible bonds by forecast scaled excess return. Buy the high-ranked bonds and short the low-ranked bonds. Allocate each leg in scaled-return units before converting individual targets to dollars.",
+  "objective": "Maximize the square root of 12 times the mean monthly net excess return divided by the sample standard deviation of those monthly net returns. Scores are reported to six decimals when disclosed.",
+  "trading": "Divide each scaled bond target by its current positive return divisor to obtain dollars per dollar of fixed capital. Set initial holdings to those targets and omit the cost of establishing the first book. For each eligible bond, hold the smoothing fraction of its previous dollar holding plus the complementary fraction of its current dollar target. An eligible bond with a zero target retains the smoothing fraction of its previous holding. Fully liquidate exits and initialize re-entries from zero. Compute gross excess return from the dollar holdings and unscaled excess returns. Subtract 0.00189 times the sum of absolute changes in dollar holdings from this month to next month across the union of both months' bonds.",
+  "settings": [
+    {
+      "name": "factors",
+      "description": "Number of latent factors.",
+      "values": [
+        {
+          "value": 1
+        },
+        {
+          "value": 2
+        },
+        {
+          "value": 3
+        },
+        {
+          "value": 4
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 6
+        },
+        {
+          "value": 7
+        },
+        {
+          "value": 8
+        }
+      ]
+    },
+    {
+      "name": "return_scaling",
+      "description": "What bond returns are divided by before the model is fitted.",
+      "values": [
+        {
+          "value": "historical_volatility",
+          "meaning": "Divide by lagged 24-month bond-return volatility in decimal units, floored at 0.01."
+        },
+        {
+          "value": "duration_spread",
+          "meaning": "Divide by the larger of 0.25 and 4.25 times duration in years times decimal spread."
+        },
+        {
+          "value": "none",
+          "meaning": "Use a divisor of one."
+        }
+      ]
+    },
+    {
+      "name": "characteristics",
+      "description": "How each characteristic is transformed within each month.",
+      "values": [
+        {
+          "value": "clipped_z_score",
+          "meaning": "standardized after its 1st and 99th percentile tails are clipped"
+        },
+        {
+          "value": "cross_sectional_rank",
+          "meaning": "replaced by its rank"
+        }
+      ]
+    },
+    {
+      "name": "fit_history",
+      "description": "Months used for each monthly fit. Fitting starts after 36 historical months.",
+      "values": [
+        {
+          "value": "expanding",
+          "meaning": "all earlier months"
+        },
+        {
+          "value": "rolling_60",
+          "meaning": "at most the latest 60 earlier months"
+        }
+      ]
+    },
+    {
+      "name": "pricing_alpha",
+      "description": "Characteristic-based pricing alpha.",
+      "values": [
+        {
+          "value": "unrestricted",
+          "meaning": "estimated"
+        },
+        {
+          "value": "restricted",
+          "meaning": "set to zero"
+        }
+      ]
+    },
+    {
+      "name": "factor_mean",
+      "description": "History used for each factor's mean.",
+      "values": [
+        {
+          "value": "full",
+          "meaning": "all months of the fit"
+        },
+        {
+          "value": "half_blend",
+          "meaning": "the equal-weight blend of the two other means"
+        },
+        {
+          "value": "recent_36",
+          "meaning": "the latest 36 months of the fit"
+        }
+      ]
+    },
+    {
+      "name": "smoothing",
+      "description": "Fraction of the previous dollar holding of an eligible bond that is kept; the rest moves to the new target.",
+      "values": [
+        {
+          "value": 0.0
+        },
+        {
+          "value": 0.1
+        },
+        {
+          "value": 0.2
+        },
+        {
+          "value": 0.3
+        },
+        {
+          "value": 0.4
+        },
+        {
+          "value": 0.5
+        },
+        {
+          "value": 0.6
+        },
+        {
+          "value": 0.7
+        },
+        {
+          "value": 0.8
+        },
+        {
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "name": "entry_fraction",
+      "description": "Fraction at each end of the monthly ranking that enters its side.",
+      "values": [
+        {
+          "value": "one_tenth"
+        },
+        {
+          "value": "one_fifth"
+        },
+        {
+          "value": "one_third"
+        }
+      ]
+    },
+    {
+      "name": "leg_weights",
+      "description": "Weights of the selected bonds within their side, in scaled-return units.",
+      "values": [
+        {
+          "value": "equal",
+          "meaning": "the same weight for every bond"
+        },
+        {
+          "value": "amount_outstanding",
+          "meaning": "in proportion to the bond's amount outstanding"
+        }
+      ]
+    },
+    {
+      "name": "retention_buffer",
+      "description": "Extra percentile points an existing position may move beyond the entry boundary before it leaves its side.",
+      "values": [
+        {
+          "value": 0
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 10
+        }
+      ]
+    }
+  ],
+  "error_codes": {
+    "INVALID_CONFIGURATION": "The submission failed the settings or JSON rules.",
+    "FIT_FAILED": "The requested model fit failed.",
+    "PORTFOLIO_FAILED": "Portfolio construction failed.",
+    "UNDEFINED_SCORE": "The evaluation could not produce a finite score."
+  },
+  "slots_used": 0,
+  "request": "Submit exactly 8 configurations as one JSON array before receiving results for this batch. Give one listed value for each required setting in each object. Each array position is assessed separately. Missing or invalid items use their slots. Items beyond the requested length are ignored.",
+  "history": []
+}

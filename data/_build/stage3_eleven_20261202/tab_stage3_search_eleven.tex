@@ -1,0 +1,25 @@
+\begin{table}[htb]
+\centering
+\small
+\caption{Best search-period net Sharpe by trial~64 over the eleven repetitions ($n=11$ searches per row). The last two columns give the searches that reached the best configuration of the search space and, for those, the median trial at which it was first proposed.}
+\label{tab:stage3-search-eleven}
+\begin{tabular}{lllrrrr}
+\toprule
+Portfolio & Opening & Method & Median & Range & Reached best & Median trial \\
+\midrule
+Spread & Claude & Random search & 0.671 & 0.590 to 0.727 & 0 of 11 &  \\
+Spread & Claude & TPE & 1.061 & 0.879 to 1.157 & 1 of 11 & 43 \\
+Spread & Claude & Sharpe-only Claude & 1.157 & 1.157 to 1.157 & 11 of 11 & 34 \\
+Spread & Random & Random search & 0.695 & 0.600 to 0.832 & 0 of 11 &  \\
+Spread & Random & TPE & 1.048 & 0.859 to 1.157 & 3 of 11 & 55 \\
+Spread & Random & Sharpe-only Claude & 1.157 & 0.644 to 1.157 & 10 of 11 & 38.5 \\
+\midrule
+Tangency & Claude & Random search & 0.937 & 0.726 to 1.210 & 0 of 11 &  \\
+Tangency & Claude & TPE & 1.376 & 0.551 to 1.421 & 0 of 11 &  \\
+Tangency & Claude & Sharpe-only Claude & 1.421 & 0.724 to 1.424 & 2 of 11 & 42.5 \\
+Tangency & Random & Random search & 0.995 & 0.696 to 1.281 & 0 of 11 &  \\
+Tangency & Random & TPE & 1.374 & 0.454 to 1.424 & 1 of 11 & 58 \\
+Tangency & Random & Sharpe-only Claude & 0.833 & 0.461 to 1.424 & 1 of 11 & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}

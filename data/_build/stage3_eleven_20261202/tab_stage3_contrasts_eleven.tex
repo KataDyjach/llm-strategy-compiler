@@ -1,0 +1,18 @@
+\begin{table}[htb]
+\centering
+\small
+\caption{Paired comparisons over the eleven repetitions. The unit is the repetition; comparisons of methods average the two openings. Intervals are 95\% percentile bootstrap intervals for the mean difference. $p$ is the exact Wilcoxon signed-rank test, corrected by the Holm method over the two portfolios.}
+\label{tab:stage3-contrasts-eleven}
+\begin{tabular}{p{0.27\linewidth}lrrrr}
+\toprule
+Comparison & Portfolio & Mean & 95\% interval & Higher / lower & $p$ \\
+\midrule
+Claude minus TPE, trial 64 & Spread & 0.086 & 0.034 to 0.126 & 10 / 1 & 0.049 \\
+ & Tangency & $-$0.071 & $-$0.193 to 0.071 & 3 / 8 & 0.278 \\
+Claude minus random search, trial 64 & Spread & 0.450 & 0.413 to 0.481 & 11 / 0 & 0.002 \\
+ & Tangency & 0.185 & 0.104 to 0.275 & 11 / 0 & 0.002 \\
+Claude opening minus random opening, first eight trials & Spread & 0.045 & $-$0.031 to 0.123 & 6 / 5 & 0.413 \\
+ & Tangency & $-$0.257 & $-$0.406 to $-$0.106 & 2 / 9 & 0.037 \\
+\bottomrule
+\end{tabular}
+\end{table}

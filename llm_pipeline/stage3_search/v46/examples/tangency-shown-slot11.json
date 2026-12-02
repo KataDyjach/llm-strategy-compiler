@@ -1,0 +1,333 @@
+{
+  "instructions": "Choose configurations to maximize the highest annualized net Sharpe achieved in 64 proposal slots. Every requested position, including a repeat or an invalid item, consumes one slot. The same configuration returns the same score or error. Return only the requested JSON.",
+  "model": "Each month the evaluator fits a latent factor model using historical bond returns and characteristics. A bond's lagged characteristics determine its estimated factor exposures and, when pricing alpha is unrestricted, can also enter its expected return directly.",
+  "strategy": "Combine factor-replicating bond portfolios using estimated payoff means and covariance. Target 1% predicted monthly volatility before converting scaled bond targets to dollars and smoothing dollar holdings.",
+  "objective": "Maximize the square root of 12 times the mean monthly net excess return divided by the sample standard deviation of those monthly net returns. Scores are reported to six decimals when disclosed.",
+  "trading": "Divide each scaled bond target by its current positive return divisor to obtain dollars per dollar of fixed capital. Set initial holdings to those targets and omit the cost of establishing the first book. For each eligible bond, hold the smoothing fraction of its previous dollar holding plus the complementary fraction of its current dollar target. An eligible bond with a zero target retains the smoothing fraction of its previous holding. Fully liquidate exits and initialize re-entries from zero. Compute gross excess return from the dollar holdings and unscaled excess returns. Subtract 0.00189 times the sum of absolute changes in dollar holdings from this month to next month across the union of both months' bonds.",
+  "settings": [
+    {
+      "name": "factors",
+      "description": "Number of latent factors.",
+      "values": [
+        {
+          "value": 1
+        },
+        {
+          "value": 2
+        },
+        {
+          "value": 3
+        },
+        {
+          "value": 4
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 6
+        },
+        {
+          "value": 7
+        },
+        {
+          "value": 8
+        }
+      ]
+    },
+    {
+      "name": "return_scaling",
+      "description": "What bond returns are divided by before the model is fitted.",
+      "values": [
+        {
+          "value": "historical_volatility",
+          "meaning": "Divide by lagged 24-month bond-return volatility in decimal units, floored at 0.01."
+        },
+        {
+          "value": "duration_spread",
+          "meaning": "Divide by the larger of 0.25 and 4.25 times duration in years times decimal spread."
+        },
+        {
+          "value": "none",
+          "meaning": "Use a divisor of one."
+        }
+      ]
+    },
+    {
+      "name": "characteristics",
+      "description": "How each characteristic is transformed within each month.",
+      "values": [
+        {
+          "value": "clipped_z_score",
+          "meaning": "standardized after its 1st and 99th percentile tails are clipped"
+        },
+        {
+          "value": "cross_sectional_rank",
+          "meaning": "replaced by its rank"
+        }
+      ]
+    },
+    {
+      "name": "fit_history",
+      "description": "Months used for each monthly fit. Fitting starts after 36 historical months.",
+      "values": [
+        {
+          "value": "expanding",
+          "meaning": "all earlier months"
+        },
+        {
+          "value": "rolling_60",
+          "meaning": "at most the latest 60 earlier months"
+        }
+      ]
+    },
+    {
+      "name": "pricing_alpha",
+      "description": "Characteristic-based pricing alpha.",
+      "values": [
+        {
+          "value": "unrestricted",
+          "meaning": "estimated"
+        },
+        {
+          "value": "restricted",
+          "meaning": "set to zero"
+        }
+      ]
+    },
+    {
+      "name": "factor_mean",
+      "description": "History used for each factor's mean.",
+      "values": [
+        {
+          "value": "full",
+          "meaning": "all months of the fit"
+        },
+        {
+          "value": "half_blend",
+          "meaning": "the equal-weight blend of the two other means"
+        },
+        {
+          "value": "recent_36",
+          "meaning": "the latest 36 months of the fit"
+        }
+      ]
+    },
+    {
+      "name": "smoothing",
+      "description": "Fraction of the previous dollar holding of an eligible bond that is kept; the rest moves to the new target.",
+      "values": [
+        {
+          "value": 0.0
+        },
+        {
+          "value": 0.1
+        },
+        {
+          "value": 0.2
+        },
+        {
+          "value": 0.3
+        },
+        {
+          "value": 0.4
+        },
+        {
+          "value": 0.5
+        },
+        {
+          "value": 0.6
+        },
+        {
+          "value": 0.7
+        },
+        {
+          "value": 0.8
+        },
+        {
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "name": "covariance_history",
+      "description": "History used for the covariance of the factor portfolios.",
+      "values": [
+        {
+          "value": "full",
+          "meaning": "all months of the fit"
+        },
+        {
+          "value": "recent_36",
+          "meaning": "the latest 36 months of the fit"
+        }
+      ]
+    },
+    {
+      "name": "covariance_estimator",
+      "description": "For one-factor tangency, omit covariance_estimator, use null, or supply either listed value. All map to sample. For two or more factors, supply exactly one listed estimator.",
+      "values": [
+        {
+          "value": "sample",
+          "meaning": "the sample covariance"
+        },
+        {
+          "value": "ledoit_wolf",
+          "meaning": "Ledoit-Wolf shrinkage toward a scaled identity"
+        }
+      ]
+    }
+  ],
+  "error_codes": {
+    "INVALID_CONFIGURATION": "The submission failed the settings or JSON rules.",
+    "FIT_FAILED": "The requested model fit failed.",
+    "PORTFOLIO_FAILED": "Portfolio construction failed.",
+    "UNDEFINED_SCORE": "The evaluation could not produce a finite score."
+  },
+  "slots_used": 10,
+  "request": "Review the ordered history and submit one JSON object for slot 11. Give one listed value for each required setting. EVALUATED denotes a completed evaluation with its numerical score withheld.",
+  "history": [
+    {
+      "slot": 1,
+      "proposal": {
+        "factors": 1,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "sample"
+      },
+      "score": "-0.258902"
+    },
+    {
+      "slot": 2,
+      "proposal": {
+        "factors": 2,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "score": "-0.206685"
+    },
+    {
+      "slot": 3,
+      "proposal": {
+        "factors": 3,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "error": "FIT_FAILED"
+    },
+    {
+      "slot": 4,
+      "proposal": {
+        "factors": 4,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "score": "-0.102251"
+    },
+    {
+      "slot": 5,
+      "proposal": {
+        "factors": 5,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "score": "-0.050034"
+    },
+    {
+      "slot": 6,
+      "proposal": {
+        "factors": 6,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "score": "0.002183"
+    },
+    {
+      "slot": 7,
+      "proposal": {
+        "factors": null
+      },
+      "error": "INVALID_CONFIGURATION"
+    },
+    {
+      "slot": 8,
+      "proposal": {
+        "factors": 8,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.0,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "score": "0.106617"
+    },
+    {
+      "slot": 9,
+      "proposal": {
+        "factors": 1,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.1,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "sample"
+      },
+      "score": "0.158834"
+    },
+    {
+      "slot": 10,
+      "proposal": {
+        "factors": 2,
+        "return_scaling": "none",
+        "characteristics": "clipped_z_score",
+        "fit_history": "rolling_60",
+        "pricing_alpha": "unrestricted",
+        "factor_mean": "recent_36",
+        "smoothing": 0.1,
+        "covariance_history": "recent_36",
+        "covariance_estimator": "ledoit_wolf"
+      },
+      "score": "0.211051"
+    }
+  ]
+}

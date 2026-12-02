@@ -1,0 +1,213 @@
+% Selective appendix from chapter5_revision_20261130/source/sec_results_codegen.tex.
+% Source SHA-256: 2de414936de05680d51436a1bb5ee6b8069995fa060c6f10381bdd4e5ffacabb
+% Numerical table entries retained; no historical grades or experimental results recomputed.
+
+
+\chapter{Supplementary results for Stage 2}
+\label{app:stage2-details}
+
+This appendix provides the detailed evidence for Section~\ref{sec:res-codegen}. Results concern the original experimental
+cohort unless replacement programs are explicitly identified.
+
+\section{Reference reproduction by task and round}
+
+Tables~\ref{tab:cg-rounds} and~\ref{tab:cg-stats} report numerical reproduction, rather than instruction compliance.
+Confidence intervals resample the 28 tasks 10,000 times, retaining their ten submissions at both levels.
+Although pass@$k$ measures whether a set of submissions contains a successful reproduction, selecting that submission
+would still require a reliable verification procedure.
+
+
+\begin{table}[H]
+  \centering
+  \caption{Number of tasks (of 28) for which the first submission reproduces the reference, by round and information level.}
+  \label{tab:cg-rounds}
+  \begin{tabular}{lrrrrrrrrrrr}
+    \toprule
+    Round & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & Total \\
+    \midrule
+    Level A & 9 & 9 & 8 & 10 & 9 & 9 & 9 & 9 & 9 & 7 & 88 \\
+    Level B & 26 & 28 & 28 & 28 & 28 & 26 & 25 & 26 & 26 & 26 & 267 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Reference reproduction across repeated submissions. The interval is the 95 per cent bootstrap interval
+  over tasks. pass@$k$ is the probability that at least one of $k$ submissions drawn from the ten of a task reproduces the
+  reference, averaged over the 28 tasks \citep{chen2021evaluating}; ``All of $k$'' is the corresponding probability that every submission reproduces it.}
+  \label{tab:cg-stats}
+  \begin{tabular}{lrr}
+    \toprule
+    Measure & Level A & Level B \\
+    \midrule
+    First-attempt pass rate, pass@1 (per cent) & 31.4 & 95.4 \\
+    \quad 95 per cent interval & 16.4 to 47.5 & 92.5 to 97.9 \\
+    pass@5 (per cent) & 40.3 & 100.0 \\
+    pass@10 (per cent) & 46.4 & 100.0 \\
+    All of five submissions (per cent) & 22.5 & 80.0 \\
+    All of ten submissions (per cent) & 17.9 & 67.9 \\
+    Tasks reproduced in no round (of 28) & 15 & 0 \\
+    First submissions without a valid output & 16 & 11 \\
+    Reproducing the reference after error repair (of 280) & 90 & 278 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\clearpage
+
+
+\begin{table}[p]
+  \centering
+  \footnotesize
+  \caption{Results by task. The columns A and B give the number of rounds (of ten) in which the first submission reproduces the
+  reference at level~A and at level~B. For the level~A submissions that run with a different output, Differ is the share of the
+  bond-months of the sample on which the value differs from the reference, in per cent, and Rank corr.\ is the Spearman rank
+  correlation with the reference within a month, as the median over the months; a range gives the lowest and the highest value
+  over the rounds. The last column gives the principal cause of the difference at level~A, from the reading of the programs. The
+  numbers of the characteristics are those of Table~\ref{tab:chars}. The principal cause describes the recorded numerical difference; it is not a judgment of compliance with every instruction.}
+  \label{tab:cg-tasks}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}rlrrllp{4.3cm}@{}}
+    \toprule
+    No. & Task & A & B & Differ & Rank corr. & Principal cause at level A \\
+    \midrule
+    2 & Coupon & 10 & 10 &  &  & none \\
+    4 & Book-to-price & 8 & 10 & 100.0 & 0.154 & handling of records; row-index alignment \\
+    5 & Debt-to-EBITDA & 7 & 8 & 1.2 & 1.000 & handling of records \\
+    7 & Mom.\ 6m equity & 0 & 9 & 100.0 & 0.995 & convention (compounded returns) \\
+    8 & Earnings-to-price & 0 & 9 & 1.6 to 3.6 & 0.994 to 1.000 & handling of records \\
+    9 & Equity market cap. & 9 & 10 & 8.6 & 0.999 & handling of records \\
+    10 & Equity volatility & 0 & 10 & 100.0 & 0.927 & convention (raw returns) \\
+    11 & Firm total debt & 1 & 10 & 1.2 to 2.5 & 1.000 & handling of records \\
+    12 & Mom.\ 6m & 0 & 10 & 100.0 & 0.999 & convention (compounded returns) \\
+    13 & Mom.\ 6m industry & 0 & 10 & 100.0 & 0.988 & convention (equal weights) \\
+    14 & Mom.\ 6m $\times$ ratings & 10 & 10 &  &  & none (the two specifications are identical) \\
+    15 & Book leverage & 2 & 9 & 0.3 to 1.2 & 0.999 to 1.000 & handling of records \\
+    16 & Market leverage & 1 & 10 & 1.2 to 3.2 & 0.997 to 0.999 & handling of records \\
+    17 & Turnover volatility & 0 & 10 & 100.0 & 0.996 & undisclosed step (average of four windows) \\
+    19 & Operating leverage & 9 & 8 &  &  & none on the sample \\
+    20 & Profitability & 0 & 10 & 5.5 to 19.3 & 0.998 to 1.000 & handling of records; rules for financial firms \\
+    21 & Profitability change & 0 & 8 & 6.5 to 19.3 & 0.993 to 1.000 & handling of records; rules for financial firms \\
+    22 & Rating & 0 & 10 & 64.4 to 95.3 & $-$0.002 to 0.977 & convention (mean over agencies); one round not explained \\
+    23 & Distance-to-default & 0 & 8 & 5.0 to 100.0 & 0.993 to 1.000 & undisclosed parameter (weight of long-term debt); handling of records \\
+    24 & Bond skewness & 1 & 10 & 100.0 & 1.000 & convention (estimator of the data library) \\
+    25 & Mom.\ 6m log(Spread) & 10 & 10 &  &  & none on the sample \\
+    26 & Spread-to-D2D & 0 & 10 & 100.0 & 0.001 & undisclosed parameter (constant) \\
+    27 & Bond volatility & 10 & 10 &  &  & none on the sample \\
+    28 & Value-at-risk & 10 & 10 &  &  & none on the sample \\
+    29 & VIX beta & 0 & 10 & 100.0 & 1.000 & undisclosed parameter (unit) \\
+    \addlinespace
+     & Panel task & 0 & 9 & & & undisclosed parameter (scaling factor); bond universe; divisor of the ranks \\
+     & Estimation task & 0 & 9 & & & numerical procedure (tolerance, starting values, final update of the factors) \\
+     & Portfolio task & 0 & 10 & & & conventions (timing of costs, quantile rule) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+\section{Instruction audit and unresolved implementation choices}
+
+The retrospective review covered all 560 original first-submission source files. It recorded 10,990 judgments about individual
+requirements, with source locations and file hashes. Each program was compared with the specification for its own condition.
+A choice left open at level~A was therefore not treated as a violation merely because it differed from the reference.
+Table~\ref{tab:cg-instruction-audit} in the main text separates identified departures from uncertain interpretations.
+The financial and operational counts can overlap and do not form an overall compliance score.
+
+The review was assisted by language models and used saved execution records and small diagnostic inputs where available.
+It was not an independent human adjudication or an exhaustive runtime test. The delivered task payloads were checked for the
+60 panel, estimation and portfolio programs. The original conversations were unavailable for the 500 characteristic programs,
+so those comparisons use the archived specifications. A departure found in the source need not have affected the historical
+output. For example, two B portfolio programs mishandle overlapping portfolio legs when ties coincide with both percentile
+boundaries, but the inspected 170-month input contains no such overlap.
+
+Thirteen B programs raise a separate ambiguity about duplicate fiscal labels and missing quarters. They remain classified as
+uncertain. Reading the instruction as requiring strict preservation of fiscal gaps would increase the number of B programs
+with a financial-rule departure from 13 to 25. This alternative reading does not change the source evidence or the historical
+grades. Because level~B supplies more requirements, the raw departure counts cannot establish better instruction adherence
+at level~A.
+
+The later experiment replaced 80 submissions across three characteristic tasks and panel preparation. Twenty-seven replacement
+sources survive and were reviewed, including all twenty panel programs. Together with the 480 unchanged sources, they cover
+507 of the corrected cohort's 560 positions. The other 53 replacement characteristic sources are unavailable. The replacement
+B panel program in round one repairs the rank denominator; the A estimation program in round seven was not replaced.
+Findings about the original and corrected cohorts are consequently kept separate.
+
+The earlier analysis of open implementation points served a different purpose. It recorded 252 points across the 28 tasks:
+78 at which every A program chose the reference option, 104 at which none did, and 50 at which the rounds differed.
+At the remaining 20 points, the option could not be determined in every round. These counts describe choices in the programs;
+they are not counts of instruction violations.
+
+
+\clearpage
+\section{Component substitutions in the reference pipeline}
+
+Table~\ref{tab:cg-performance} of the main text replaces one stage at a time. It uses the first submission when that submission produced a valid
+output, and the submission after error repair otherwise. The latter accounts for 13 of 250 characteristic programs at A and
+9 of 225 at B. One B round has no characteristic result because no bond-month has all 29 required characteristics.
+
+\clearpage
+\section{Performance of the assembled pipelines}
+
+In an assembled chain, each generated program receives the output of the preceding program.
+Table~\ref{tab:cg-chain} reports the six statistics used to assess the resulting strategy.
+The band is defined from the largest changes caused by substituting numerically reproducing programs one stage at a time.
+It is therefore a demanding test of numerical agreement, rather than a test of whether the financial conclusions have the same sign.
+
+
+\begin{table}[htb]
+  \centering
+  \footnotesize
+  \caption{End-to-end chains of the ten rounds: the six statistics on which a chain is graded, with the lowest and the highest
+  value over the chains of a group where the chains differ. A chain is within the band if all six statistics lie within the band around the value of
+  the reference. One level~B chain is incomplete and has no statistics. Turnover is the mean monthly turnover of the spread
+  portfolio.}
+  \label{tab:cg-chain}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+     & & & \multicolumn{2}{c}{Spread portfolio} & \multicolumn{2}{c}{Tangency portfolio} & \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Chains & Number & Total $R^2$ & Gross & Net & Gross & Net & Turnover \\
+    \midrule
+    Reference &  & 0.505 & 1.456 & 0.991 & 2.629 & 1.592 & 1.240 \\
+    Level B, within the band & 4 & 0.505 & 1.456 & 0.991 & 2.629 & 1.592 & 1.240 \\
+    Level B, outside the band, lowest & 5 & 0.505 & 1.453 & 0.989 & 2.625 & 1.589 & 1.240 \\
+    \quad highest &  & 0.505 & 1.455 & 0.991 & 2.630 & 1.593 & 1.240 \\
+    Level A, lowest & 10 & 0.505 & 0.627 & $-$5.115 & 0.877 & $-$15.023 & 0.967 \\
+    \quad highest &  & 0.552 & 1.400 & $-$3.113 & 2.635 & $-$4.700 & 1.024 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+Four B chains lie within the band and five complete chains fall outside it; all nine have Sharpe ratios within 0.005 of the
+reference. Four of the five differ only in the tangency Sharpe ratios, by less than $10^{-5}$ beyond the band.
+The remaining completed chain is round one, whose panel uses the wrong rank denominator. Round eight is incomplete: its
+Debt-to-EBITDA output differs throughout the sample and the estimation program produces no output.
+All ten A chains lie outside the band and have negative net Sharpe ratios for both portfolios.
+The controlled panel comparisons explain one mechanism consistent with that result, without isolating every interaction in the chains.
+
+\section{Feedback and reported reasoning}
+\label{sec:res-feedback}
+
+In a separate exercise, the model received only the number of differing values for 15 first-round A characteristic programs.
+After one revision, four reproduced the reference: Mom.\ 6m equity, Mom.\ 6m, Bond skewness and VIX beta.
+Five differed on fewer bond-months and six did not improve. None of the programs with differences in record handling, or with
+an omitted constant, recovered. This small exercise shows that numerical feedback helped resolve some familiar alternatives;
+it does not establish a general repair rate.
+
+\subsection{Interpretation of model summaries and the recognition probe}
+\label{sec:res-reasoning}
+
+The provider supplied summaries of reasoning, rather than the reasoning itself. They identify points the model discussed and
+sources it named, but cannot establish the cause of its choices \citep{turpin2023language}. For example, all ten A panel
+programs used a factor of 100, while the reference used 4.25. The summaries discussed the spread unit and the plausibility of
+the resulting floor. Their explanations are evidence of the stated rationale, not a causal account of program generation.
+
+In a separate recognition probe, the model named the study as its answer in 21 of 30 conversations and mentioned it as a candidate in all
+30. The model had been directly asked to identify the study from the system message, alone or with one of five A task payloads.
+These responses show recognition under that questioning. They do not show that the model identified or relied on the study
+in the implementation conversations, and they do not establish training-data contamination or its absence.

@@ -1,0 +1,497 @@
+{
+ "sources_agreeing_for_repetitions_1_to_6": 86,
+ "spread": {
+  "by_opening_and_method": {
+   "claude opening|random search": {
+    "searches": 11,
+    "mean": 0.6633,
+    "median": 0.6711,
+    "lowest": 0.589989,
+    "highest": 0.726817,
+    "reached_best_configuration": 0,
+    "reached_second_best_tangency_1.421323": null
+   },
+   "claude opening|TPE": {
+    "searches": 11,
+    "mean": 1.0416,
+    "median": 1.0615,
+    "lowest": 0.878605,
+    "highest": 1.1565,
+    "reached_best_configuration": 1,
+    "reached_second_best_tangency_1.421323": null
+   },
+   "claude opening|Sharpe-only Claude": {
+    "searches": 11,
+    "mean": 1.1565,
+    "median": 1.1565,
+    "lowest": 1.1565,
+    "highest": 1.1565,
+    "reached_best_configuration": 11,
+    "reached_second_best_tangency_1.421323": null
+   },
+   "random opening|random search": {
+    "searches": 11,
+    "mean": 0.7037,
+    "median": 0.6954,
+    "lowest": 0.599754,
+    "highest": 0.831582,
+    "reached_best_configuration": 0,
+    "reached_second_best_tangency_1.421323": null
+   },
+   "random opening|TPE": {
+    "searches": 11,
+    "mean": 1.053,
+    "median": 1.0483,
+    "lowest": 0.85895,
+    "highest": 1.1565,
+    "reached_best_configuration": 3,
+    "reached_second_best_tangency_1.421323": null
+   },
+   "random opening|Sharpe-only Claude": {
+    "searches": 11,
+    "mean": 1.1099,
+    "median": 1.1565,
+    "lowest": 0.644078,
+    "highest": 1.1565,
+    "reached_best_configuration": 10,
+    "reached_second_best_tangency_1.421323": null
+   }
+  },
+  "Sharpe-only Claude minus TPE, trial 64": {
+   "repetitions": 11,
+   "mean": 0.0859,
+   "positive": 10,
+   "negative": 1,
+   "ties": 0,
+   "t_interval_95": [
+    0.0299,
+    0.1419
+   ],
+   "wilcoxon_exact_p": 0.0244,
+   "per_repetition": [
+    0.109562,
+    -0.124827,
+    0.090287,
+    0.064371,
+    0.075861,
+    0.123149,
+    0.193061,
+    0.075078,
+    0.172037,
+    0.040717,
+    0.125461
+   ]
+  },
+  "Sharpe-only Claude minus TPE, trial 64, claude opening only": {
+   "repetitions": 11,
+   "mean": 0.1149,
+   "positive": 10,
+   "negative": 0,
+   "ties": 1,
+   "t_interval_95": [
+    0.0583,
+    0.1714
+   ],
+   "wilcoxon_exact_p": 0.002,
+   "per_repetition": [
+    0.109781,
+    0.046523,
+    0.095038,
+    0.095038,
+    0.151722,
+    0.108634,
+    0.277895,
+    0.0,
+    0.046523,
+    0.081433,
+    0.250922
+   ]
+  },
+  "Sharpe-only Claude minus TPE, trial 64, random opening only": {
+   "repetitions": 11,
+   "mean": 0.0569,
+   "positive": 7,
+   "negative": 1,
+   "ties": 3,
+   "t_interval_95": [
+    -0.0414,
+    0.1552
+   ],
+   "wilcoxon_exact_p": 0.1484,
+   "per_repetition": [
+    0.109342,
+    -0.296178,
+    0.085535,
+    0.033704,
+    0.0,
+    0.137663,
+    0.108227,
+    0.150156,
+    0.29755,
+    0.0,
+    0.0
+   ]
+  },
+  "Sharpe-only Claude minus random search, trial 64": {
+   "repetitions": 11,
+   "mean": 0.4497,
+   "positive": 11,
+   "negative": 0,
+   "ties": 0,
+   "t_interval_95": [
+    0.4091,
+    0.4903
+   ],
+   "wilcoxon_exact_p": 0.001,
+   "per_repetition": [
+    0.531702,
+    0.305418,
+    0.443854,
+    0.480596,
+    0.421917,
+    0.411662,
+    0.500894,
+    0.440987,
+    0.503373,
+    0.460969,
+    0.445396
+   ]
+  },
+  "Sharpe-only Claude minus random search, trial 64, claude opening only": {
+   "repetitions": 11,
+   "mean": 0.4932,
+   "positive": 11,
+   "negative": 0,
+   "ties": 0,
+   "t_interval_95": [
+    0.4606,
+    0.5258
+   ],
+   "wilcoxon_exact_p": 0.001,
+   "per_repetition": [
+    0.563068,
+    0.566511,
+    0.450287,
+    0.487639,
+    0.485441,
+    0.447716,
+    0.495793,
+    0.557055,
+    0.461786,
+    0.479987,
+    0.429683
+   ]
+  },
+  "Sharpe-only Claude minus random search, trial 64, random opening only": {
+   "repetitions": 11,
+   "mean": 0.4062,
+   "positive": 11,
+   "negative": 0,
+   "ties": 0,
+   "t_interval_95": [
+    0.314,
+    0.4985
+   ],
+   "wilcoxon_exact_p": 0.001,
+   "per_repetition": [
+    0.500335,
+    0.044324,
+    0.43742,
+    0.473552,
+    0.358393,
+    0.375607,
+    0.505994,
+    0.324918,
+    0.544959,
+    0.441951,
+    0.461109
+   ]
+  },
+  "best of first eight trials, Claude opening minus random opening": {
+   "repetitions": 11,
+   "mean": 0.0453,
+   "positive": 6,
+   "negative": 5,
+   "ties": 0,
+   "t_interval_95": [
+    -0.046,
+    0.1367
+   ],
+   "wilcoxon_exact_p": 0.4131,
+   "per_repetition": [
+    -0.04036,
+    -0.020456,
+    -0.142255,
+    0.109475,
+    -0.033897,
+    0.024267,
+    -0.146659,
+    0.136602,
+    0.163949,
+    0.178793,
+    0.269219
+   ]
+  },
+  "mean best of first eight": {
+   "claude": 0.5337,
+   "random": 0.4884
+  },
+  "gain of Sharpe-only Claude from trial 8 to trial 64": {
+   "claude": 0.6228,
+   "random": 0.6215
+  },
+  "gain of TPE from trial 8 to trial 64": {
+   "claude": 0.5079,
+   "random": 0.5646
+  }
+ },
+ "tangency": {
+  "by_opening_and_method": {
+   "claude opening|random search": {
+    "searches": 11,
+    "mean": 0.951,
+    "median": 0.9368,
+    "lowest": 0.72602,
+    "highest": 1.210418,
+    "reached_best_configuration": 0,
+    "reached_second_best_tangency_1.421323": 0
+   },
+   "claude opening|TPE": {
+    "searches": 11,
+    "mean": 1.2901,
+    "median": 1.3756,
+    "lowest": 0.550589,
+    "highest": 1.421323,
+    "reached_best_configuration": 0,
+    "reached_second_best_tangency_1.421323": 4
+   },
+   "claude opening|Sharpe-only Claude": {
+    "searches": 11,
+    "mean": 1.2475,
+    "median": 1.4213,
+    "lowest": 0.724231,
+    "highest": 1.424045,
+    "reached_best_configuration": 2,
+    "reached_second_best_tangency_1.421323": 4
+   },
+   "random opening|random search": {
+    "searches": 11,
+    "mean": 0.9932,
+    "median": 0.9946,
+    "lowest": 0.696017,
+    "highest": 1.28083,
+    "reached_best_configuration": 0,
+    "reached_second_best_tangency_1.421323": 0
+   },
+   "random opening|TPE": {
+    "searches": 11,
+    "mean": 1.1655,
+    "median": 1.3743,
+    "lowest": 0.453911,
+    "highest": 1.424045,
+    "reached_best_configuration": 1,
+    "reached_second_best_tangency_1.421323": 0
+   },
+   "random opening|Sharpe-only Claude": {
+    "searches": 11,
+    "mean": 1.0669,
+    "median": 0.8333,
+    "lowest": 0.46057,
+    "highest": 1.424045,
+    "reached_best_configuration": 1,
+    "reached_second_best_tangency_1.421323": 4
+   }
+  },
+  "Sharpe-only Claude minus TPE, trial 64": {
+   "repetitions": 11,
+   "mean": -0.0705,
+   "positive": 3,
+   "negative": 8,
+   "ties": 0,
+   "t_interval_95": [
+    -0.2309,
+    0.0899
+   ],
+   "wilcoxon_exact_p": 0.2783,
+   "per_repetition": [
+    -0.134927,
+    -0.332646,
+    0.266424,
+    -0.095757,
+    -0.258297,
+    -0.151171,
+    0.08182,
+    -0.270489,
+    -0.204746,
+    0.437645,
+    -0.11386
+   ]
+  },
+  "Sharpe-only Claude minus TPE, trial 64, claude opening only": {
+   "repetitions": 11,
+   "mean": -0.0426,
+   "positive": 5,
+   "negative": 5,
+   "ties": 1,
+   "t_interval_95": [
+    -0.3138,
+    0.2286
+   ],
+   "wilcoxon_exact_p": 0.4922,
+   "per_repetition": [
+    0.133884,
+    -0.689821,
+    0.153451,
+    -0.198136,
+    -0.210905,
+    -0.309613,
+    0.140493,
+    0.0,
+    -0.409492,
+    0.873456,
+    0.048451
+   ]
+  },
+  "Sharpe-only Claude minus TPE, trial 64, random opening only": {
+   "repetitions": 11,
+   "mean": -0.0985,
+   "positive": 6,
+   "negative": 4,
+   "ties": 1,
+   "t_interval_95": [
+    -0.2716,
+    0.0745
+   ],
+   "wilcoxon_exact_p": 0.6953,
+   "per_repetition": [
+    -0.403738,
+    0.02453,
+    0.379397,
+    0.006621,
+    -0.305689,
+    0.007271,
+    0.023148,
+    -0.540979,
+    0.0,
+    0.001834,
+    -0.276171
+   ]
+  },
+  "Sharpe-only Claude minus random search, trial 64": {
+   "repetitions": 11,
+   "mean": 0.1851,
+   "positive": 11,
+   "negative": 0,
+   "ties": 0,
+   "t_interval_95": [
+    0.0818,
+    0.2885
+   ],
+   "wilcoxon_exact_p": 0.001,
+   "per_repetition": [
+    0.072491,
+    0.060912,
+    0.197263,
+    0.459897,
+    0.26388,
+    0.39929,
+    0.318834,
+    0.089262,
+    0.116427,
+    0.014865,
+    0.043457
+   ]
+  },
+  "Sharpe-only Claude minus random search, trial 64, claude opening only": {
+   "repetitions": 11,
+   "mean": 0.2965,
+   "positive": 10,
+   "negative": 1,
+   "ties": 0,
+   "t_interval_95": [
+    0.1375,
+    0.4555
+   ],
+   "wilcoxon_exact_p": 0.0068,
+   "per_repetition": [
+    0.306819,
+    -0.236818,
+    0.497444,
+    0.194489,
+    0.484398,
+    0.245023,
+    0.210905,
+    0.613298,
+    0.089639,
+    0.457123,
+    0.399062
+   ]
+  },
+  "Sharpe-only Claude minus random search, trial 64, random opening only": {
+   "repetitions": 11,
+   "mean": 0.0738,
+   "positive": 6,
+   "negative": 5,
+   "ties": 0,
+   "t_interval_95": [
+    -0.1959,
+    0.3435
+   ],
+   "wilcoxon_exact_p": 0.7002,
+   "per_repetition": [
+    -0.161836,
+    0.358643,
+    -0.102918,
+    0.725306,
+    0.043362,
+    0.553558,
+    0.426763,
+    -0.434774,
+    0.143215,
+    -0.427394,
+    -0.312149
+   ]
+  },
+  "best of first eight trials, Claude opening minus random opening": {
+   "repetitions": 11,
+   "mean": -0.2574,
+   "positive": 2,
+   "negative": 9,
+   "ties": 0,
+   "t_interval_95": [
+    -0.4416,
+    -0.0733
+   ],
+   "wilcoxon_exact_p": 0.0186,
+   "per_repetition": [
+    -0.138878,
+    -0.667819,
+    0.148227,
+    -0.092896,
+    -0.21691,
+    -0.593889,
+    -0.522449,
+    -0.361704,
+    -0.410526,
+    -0.066101,
+    0.09109
+   ]
+  },
+  "mean best of first eight": {
+   "claude": 0.2798,
+   "random": 0.5373
+  },
+  "gain of Sharpe-only Claude from trial 8 to trial 64": {
+   "claude": 0.9677,
+   "random": 0.5297
+  },
+  "gain of TPE from trial 8 to trial 64": {
+   "claude": 1.0103,
+   "random": 0.6282
+  }
+ },
+ "holm_claude_minus_tpe": {
+  "spread": 0.0488,
+  "tangency": 0.2783
+ }
+}

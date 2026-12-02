@@ -1,0 +1,127 @@
+{
+ "spread|claude opening|random search": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.5833
+ },
+ "spread|claude opening|TPE": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.8843
+ },
+ "spread|claude opening|Sharpe-only Claude": {
+  "searches_reaching_best_configuration": 6,
+  "first_trial_reaching_it": [
+   44,
+   38,
+   29,
+   34,
+   34,
+   36
+  ],
+  "median_first_trial": 35.0,
+  "mean_best_so_far_trials_9_to_64": 0.9919
+ },
+ "spread|claude opening|expanded-feedback Claude": {
+  "searches_reaching_best_configuration": 6,
+  "first_trial_reaching_it": [
+   37,
+   38,
+   30,
+   36,
+   47,
+   36
+  ],
+  "median_first_trial": 36.5,
+  "mean_best_so_far_trials_9_to_64": 0.9869
+ },
+ "spread|random opening|random search": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.6521
+ },
+ "spread|random opening|TPE": {
+  "searches_reaching_best_configuration": 1,
+  "first_trial_reaching_it": [
+   64
+  ],
+  "median_first_trial": 64,
+  "mean_best_so_far_trials_9_to_64": 0.8518
+ },
+ "spread|random opening|Sharpe-only Claude": {
+  "searches_reaching_best_configuration": 5,
+  "first_trial_reaching_it": [
+   48,
+   18,
+   37,
+   46,
+   40
+  ],
+  "median_first_trial": 40,
+  "mean_best_so_far_trials_9_to_64": 0.9094
+ },
+ "spread|random opening|expanded-feedback Claude": {
+  "searches_reaching_best_configuration": 6,
+  "first_trial_reaching_it": [
+   46,
+   40,
+   17,
+   50,
+   51,
+   38
+  ],
+  "median_first_trial": 43.0,
+  "mean_best_so_far_trials_9_to_64": 0.9414
+ },
+ "tangency|claude opening|random search": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.7697
+ },
+ "tangency|claude opening|TPE": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 1.018
+ },
+ "tangency|claude opening|Sharpe-only Claude": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.8711
+ },
+ "tangency|claude opening|expanded-feedback Claude": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.8901
+ },
+ "tangency|random opening|random search": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.7872
+ },
+ "tangency|random opening|TPE": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.8835
+ },
+ "tangency|random opening|Sharpe-only Claude": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.9656
+ },
+ "tangency|random opening|expanded-feedback Claude": {
+  "searches_reaching_best_configuration": 0,
+  "first_trial_reaching_it": [],
+  "median_first_trial": null,
+  "mean_best_so_far_trials_9_to_64": 0.9369
+ }
+}
